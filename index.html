@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Foodie Culinary Studio：專業食材拍照辨識、雙向語音廚房助理、即時熱量與三大營養素估算，以及剩食保存急迫度管理。" />
+  <meta name="description" content="Foodie Studio: Multilingual culinary workspace with camera capture, voice assistant, live calorie & macro calculator, and zero-waste leftover tracking." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23181512'/%3E%3Ctext x='50' y='67' font-size='52' text-anchor='middle'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
   <title>Foodie Studio — 料理靈感、熱量分析與智慧剩食管理</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,8 +30,6 @@
       --sky-soft: #e0f2fe;
       --indigo: #4338ca;
       --indigo-soft: #e0e7ff;
-      --amber: #b45309;
-      --amber-soft: #fef3c7;
       --protein: #256a49;
       --carbs: #c25219;
       --fat: #d97706;
@@ -43,7 +41,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -59,12 +56,11 @@
       min-height: 100vh;
     }
 
-    /* Sticky Editorial Navigation */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(246, 243, 237, 0.86);
+      background: rgba(246, 243, 237, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(211, 200, 184, 0.65);
@@ -134,16 +130,16 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
     }
 
     .nav-pill {
       text-decoration: none;
       color: var(--ink-soft);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid transparent;
       transition: all 0.15s ease;
@@ -159,6 +155,20 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-select {
+      width: auto;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.79rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
     }
 
     .icon-btn {
@@ -170,7 +180,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
@@ -182,13 +192,6 @@
       background: var(--surface-2);
     }
 
-    .icon-btn.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    /* Main Container */
     .container {
       max-width: 1160px;
       margin: 0 auto;
@@ -198,7 +201,6 @@
       gap: 24px;
     }
 
-    /* Hero Banner & KPI Strip */
     .hero-band {
       background: linear-gradient(135deg, #1d1916 0%, #2a231e 55%, #1f2e26 100%);
       color: #f8f5f0;
@@ -236,11 +238,10 @@
 
     .hero-band h1 {
       font-family: "Noto Serif TC", Georgia, serif;
-      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-size: clamp(1.4rem, 2.4vw, 1.95rem);
       font-weight: 700;
       margin: 0 0 8px;
       line-height: 1.28;
-      letter-spacing: 0.01em;
     }
 
     .hero-band p {
@@ -267,14 +268,14 @@
     }
 
     .kpi-label {
-      font-size: 0.72rem;
-      color: rgba(248, 245, 240, 0.68);
+      font-size: 0.71rem;
+      color: rgba(248, 245, 240, 0.72);
       font-weight: 600;
     }
 
     .kpi-value {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 800;
       margin-top: 3px;
       color: #fff;
@@ -284,13 +285,12 @@
     .kpi-value small {
       font-size: 0.72rem;
       font-weight: 600;
-      opacity: 0.7;
+      opacity: 0.72;
     }
 
     .kpi-tile.alert .kpi-value { color: #fda4af; }
     .kpi-tile.sage .kpi-value { color: #86efac; }
 
-    /* Studio 2-Column Workspace */
     .studio-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -320,7 +320,7 @@
 
     .panel-title {
       font-family: "Noto Serif TC", Georgia, serif;
-      font-size: 1.16rem;
+      font-size: 1.15rem;
       font-weight: 700;
       margin: 0;
       display: flex;
@@ -334,7 +334,6 @@
       margin: 3px 0 0;
     }
 
-    /* Buttons & Inputs */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -343,57 +342,25 @@
       padding: 10px 16px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
+    .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
-
-    .btn-dark {
-      background: var(--ink);
-      color: #fff;
-    }
+    .btn-dark { background: var(--ink); color: #fff; }
     .btn-dark:hover { background: #2d2823; }
-
-    .btn-sage {
-      background: var(--sage);
-      color: #fff;
-    }
+    .btn-sage { background: var(--sage); color: #fff; }
     .btn-sage:hover { background: #1d543a; }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--border-strong);
-    }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
     .btn-outline:hover { background: var(--surface-2); border-color: var(--ink); }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 10px;
-      font-size: 0.8rem;
-    }
+    .btn-ghost { background: transparent; color: var(--muted); padding: 6px 10px; font-size: 0.8rem; }
     .btn-ghost:hover { background: #f3ede4; color: var(--ink); }
     .btn-ghost.danger:hover { background: var(--rose-soft); color: var(--rose); }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
 
     input[type="text"],
     input[type="number"],
@@ -416,18 +383,9 @@
       box-shadow: 0 0 0 3px rgba(194, 82, 25, 0.14);
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 68px;
-      line-height: 1.55;
-    }
+    textarea { resize: vertical; min-height: 68px; line-height: 1.55; }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
+    .field { display: flex; flex-direction: column; gap: 5px; }
     .field label {
       font-size: 0.78rem;
       font-weight: 700;
@@ -435,20 +393,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
     }
+    .field label span.hint { font-weight: 500; color: var(--muted); font-size: 0.73rem; }
 
-    .field label span.hint {
-      font-weight: 500;
-      color: var(--muted);
-      font-size: 0.74rem;
-    }
-
-    /* Photo & Camera Studio */
-    .capture-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .capture-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .dropzone {
       position: relative;
@@ -465,20 +414,8 @@
       justify-content: center;
       gap: 6px;
     }
-
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .dropzone input[type="file"] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-      width: 100%;
-      height: 100%;
-    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--accent-soft); }
+    .dropzone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
 
     .camera-card {
       border-radius: 14px;
@@ -492,12 +429,7 @@
       text-align: center;
       gap: 8px;
     }
-
-    .camera-card p {
-      margin: 0;
-      font-size: 0.76rem;
-      color: rgba(255, 255, 255, 0.72);
-    }
+    .camera-card p { margin: 0; font-size: 0.76rem; color: rgba(255, 255, 255, 0.74); }
 
     .preview-stage {
       display: none;
@@ -507,9 +439,7 @@
       overflow: hidden;
       background: var(--surface-2);
     }
-
     .preview-stage.active { display: block; }
-
     .preview-media {
       position: relative;
       background: #141210;
@@ -519,14 +449,7 @@
       justify-content: center;
       overflow: hidden;
     }
-
-    .preview-media img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      display: block;
-    }
-
+    .preview-media img { width: 100%; max-height: 220px; object-fit: cover; display: block; }
     .scan-beam {
       display: none;
       position: absolute;
@@ -536,25 +459,10 @@
       pointer-events: none;
     }
     .scan-beam.running { display: block; }
+    @keyframes scanMove { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+    .preview-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 
-    @keyframes scanMove {
-      0% { transform: translateY(-100%); }
-      100% { transform: translateY(100%); }
-    }
-
-    .preview-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tag-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
     .select-tag {
       padding: 4px 10px;
       border-radius: 999px;
@@ -563,17 +471,12 @@
       color: var(--ink-soft);
       font-size: 0.76rem;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       transition: all 0.14s ease;
     }
+    .select-tag.selected { background: var(--sage); border-color: var(--sage); color: #fff; }
 
-    .select-tag.selected {
-      background: var(--sage);
-      border-color: var(--sage);
-      color: #fff;
-    }
-
-    /* Voice Assistant Panel */
     .voice-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -583,65 +486,24 @@
       flex-direction: column;
       gap: 12px;
     }
-
-    .voice-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .mic-btn {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .mic-btn.listening {
-      background: var(--rose);
-      color: #fff;
-      animation: micPulse 1.3s infinite;
-    }
-
+    .voice-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .mic-btn.listening { background: var(--rose); color: #fff; animation: micPulse 1.3s infinite; }
     @keyframes micPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(190, 18, 60, 0.45); }
       50% { box-shadow: 0 0 0 10px rgba(190, 18, 60, 0); }
     }
-
-    .voice-wave {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      height: 22px;
-      padding: 0 6px;
-    }
-
-    .voice-wave span {
-      width: 3px;
-      height: 6px;
-      border-radius: 3px;
-      background: var(--border-strong);
-      transition: height 0.12s ease, background 0.15s ease;
-    }
-
-    .voice-wave.active span {
-      background: var(--accent);
-      animation: barBounce 0.7s ease-in-out infinite alternate;
-    }
-
+    .voice-wave { display: flex; align-items: center; gap: 3px; height: 22px; padding: 0 6px; }
+    .voice-wave span { width: 3px; height: 6px; border-radius: 3px; background: var(--border-strong); transition: height 0.12s ease; }
+    .voice-wave.active span { background: var(--accent); animation: barBounce 0.7s ease-in-out infinite alternate; }
     .voice-wave.active span:nth-child(2) { animation-delay: 0.12s; }
     .voice-wave.active span:nth-child(3) { animation-delay: 0.24s; }
     .voice-wave.active span:nth-child(4) { animation-delay: 0.36s; }
     .voice-wave.active span:nth-child(5) { animation-delay: 0.48s; }
+    @keyframes barBounce { from { height: 5px; } to { height: 20px; } }
 
-    @keyframes barBounce {
-      from { height: 5px; }
-      to { height: 20px; }
-    }
-
-    /* Nutrition / Calorie Studio Card */
     .nutrition-studio {
       display: grid;
-      grid-template-columns: 190px 1fr;
+      grid-template-columns: 184px 1fr;
       gap: 18px;
       align-items: center;
       background: var(--surface-2);
@@ -649,140 +511,30 @@
       border-radius: 14px;
       padding: 16px;
     }
-
-    .donut-wrap {
-      position: relative;
-      width: 156px;
-      height: 156px;
-      margin: 0 auto;
-      display: grid;
-      place-items: center;
-    }
-
-    .donut-wrap svg {
-      width: 156px;
-      height: 156px;
-      transform: rotate(-90deg);
-    }
-
-    .donut-center {
-      position: absolute;
-      text-align: center;
-    }
-
-    .donut-kcal {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 1.7rem;
-      font-weight: 800;
-      line-height: 1.05;
-      color: var(--ink);
-    }
-
-    .donut-unit {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
-
-    .macro-bars {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .macro-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .macro-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .macro-track {
-      height: 8px;
-      border-radius: 999px;
-      background: #ebe5dc;
-      overflow: hidden;
-    }
-
-    .macro-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
+    .donut-wrap { position: relative; width: 154px; height: 154px; margin: 0 auto; display: grid; place-items: center; }
+    .donut-wrap svg { width: 154px; height: 154px; transform: rotate(-90deg); }
+    .donut-center { position: absolute; text-align: center; }
+    .donut-kcal { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.65rem; font-weight: 800; line-height: 1.05; color: var(--ink); }
+    .donut-unit { font-size: 0.7rem; font-weight: 700; color: var(--muted); letter-spacing: 0.05em; }
+    .macro-bars { display: flex; flex-direction: column; gap: 10px; }
+    .macro-row { display: flex; flex-direction: column; gap: 4px; }
+    .macro-head { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 600; }
+    .macro-track { height: 8px; border-radius: 999px; background: #ebe5dc; overflow: hidden; }
+    .macro-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
     .fill-protein { background: var(--protein); }
     .fill-carbs { background: var(--carbs); }
     .fill-fat { background: var(--fat); }
-
-    .kcal-breakdown {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .kcal-chip {
-      font-size: 0.74rem;
-      padding: 3px 9px;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink-soft);
-    }
-
+    .kcal-breakdown { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .kcal-chip { font-size: 0.74rem; padding: 3px 9px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--ink-soft); }
     .kcal-chip strong { color: var(--accent); }
 
-    /* Idea Results */
-    .idea-result {
-      display: none;
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      border: 1px solid #f0cfb4;
-      font-size: 0.86rem;
-    }
-
+    .idea-result { display: none; margin-top: 12px; padding: 14px; border-radius: 12px; background: var(--accent-soft); border: 1px solid #f0cfb4; font-size: 0.85rem; }
     .idea-result.active { display: block; }
+    .idea-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .idea-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .idea-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
 
-    .idea-list {
-      list-style: none;
-      margin: 8px 0 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .idea-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .idea-item-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    /* Add Dish Form */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 12px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
     .c-12 { grid-column: span 12; }
     .c-8 { grid-column: span 8; }
     .c-6 { grid-column: span 6; }
@@ -803,52 +555,27 @@
       color: #16442d;
     }
 
-    /* Filters & Pro Recipe Cards */
-    .filters-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .filter-title {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-      min-width: 78px;
-    }
-
+    .filters-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .filter-title { font-size: 0.76rem; font-weight: 700; color: var(--muted); min-width: 86px; }
     .chip {
       padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink-soft);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       transition: all 0.14s ease;
     }
-
     .chip:hover { border-color: var(--border-strong); background: var(--surface-2); }
     .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
     .chip.status-active { background: var(--sage); border-color: var(--sage); color: #fff; }
     .chip.kcal-active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    .recipe-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 16px;
-    }
-
+    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
     .recipe-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -859,83 +586,17 @@
       justify-content: space-between;
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
-
-    .recipe-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
-
-    .recipe-card.is-urgent {
-      border-color: #fda4af;
-      box-shadow: 0 4px 16px rgba(190, 18, 60, 0.07);
-    }
-
-    .recipe-card.is-consumed {
-      opacity: 0.7;
-    }
-
-    .recipe-card.is-consumed .recipe-name {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .card-photo {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      display: block;
-      background: #1d1916;
-    }
-
-    .card-content {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      flex: 1;
-    }
-
-    .card-meta-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .badge-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .cat-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #f1ece4;
-      color: var(--ink-soft);
-    }
-
-    .cat-pill.leftover {
-      background: var(--sage-soft);
-      color: var(--sage);
-      border: 1px solid #c3e4d0;
-    }
-
-    .status-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      font-family: inherit;
-      transition: opacity 0.14s ease;
-    }
-
+    .recipe-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+    .recipe-card.is-urgent { border-color: #fda4af; box-shadow: 0 4px 16px rgba(190, 18, 60, 0.07); }
+    .recipe-card.is-consumed { opacity: 0.7; }
+    .recipe-card.is-consumed .recipe-name { text-decoration: line-through; color: var(--muted); }
+    .card-photo { width: 100%; height: 150px; object-fit: cover; display: block; background: #1d1916; }
+    .card-content { padding: 16px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+    .card-meta-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .badge-group { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .cat-pill { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #f1ece4; color: var(--ink-soft); }
+    .cat-pill.leftover { background: var(--sage-soft); color: var(--sage); border: 1px solid #c3e4d0; }
+    .status-pill { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: opacity 0.14s ease; }
     .status-pill:hover { opacity: 0.82; }
     .st-urgent { background: var(--rose-soft); color: var(--rose); border-color: #fecdd3; }
     .st-fridge_leftover { background: var(--sky-soft); color: var(--sky); border-color: #bae6fd; }
@@ -944,277 +605,93 @@
     .st-consumed { background: var(--sage-soft); color: var(--sage); border-color: #bbf7d0; }
     .st-none { background: var(--surface-2); color: var(--muted); border-color: var(--border); font-weight: 600; }
 
-    .recipe-name {
-      font-family: "Noto Serif TC", Georgia, serif;
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin: 0;
-      line-height: 1.35;
-    }
-
-    /* Calorie Strip on Card */
-    .kcal-card-strip {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .kcal-strip-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.78rem;
-    }
-
-    .kcal-number {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-weight: 800;
-      font-size: 0.96rem;
-      color: var(--accent);
-    }
-
-    .macro-mini-text {
-      color: var(--muted);
-      font-size: 0.73rem;
-      font-weight: 600;
-    }
-
-    .macro-stacked-bar {
-      height: 5px;
-      border-radius: 999px;
-      background: #e9e2d8;
-      display: flex;
-      overflow: hidden;
-    }
-
+    .recipe-name { font-family: "Noto Serif TC", Georgia, serif; font-size: 1.06rem; font-weight: 700; margin: 0; line-height: 1.35; }
+    .kcal-card-strip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 9px 11px; display: flex; flex-direction: column; gap: 6px; }
+    .kcal-strip-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 0.78rem; flex-wrap: wrap; }
+    .kcal-number { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 0.95rem; color: var(--accent); }
+    .macro-mini-text { color: var(--muted); font-size: 0.72rem; font-weight: 600; }
+    .macro-stacked-bar { height: 5px; border-radius: 999px; background: #e9e2d8; display: flex; overflow: hidden; }
     .macro-stacked-bar span { height: 100%; display: block; }
 
-    .ing-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
+    .ing-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .ing-tag { font-size: 0.75rem; padding: 3px 9px; border-radius: 7px; background: #f4efe8; color: var(--ink-soft); border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: all 0.14s ease; }
+    .ing-tag:hover { background: var(--accent-soft); border-color: #f0c29e; color: var(--accent-hover); }
+    .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; }
 
-    .ing-tag {
-      font-size: 0.75rem;
-      padding: 3px 9px;
-      border-radius: 7px;
-      background: #f4efe8;
-      color: var(--ink-soft);
-      border: 1px solid transparent;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.14s ease;
-    }
-
-    .ing-tag:hover {
-      background: var(--accent-soft);
-      border-color: #f0c29e;
-      color: var(--accent-hover);
-    }
-
-    .card-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-
-    .notes-details {
-      padding: 0 16px 14px;
-    }
-
+    .notes-details { padding: 0 16px 14px; }
     .notes-details summary {
-      cursor: pointer;
-      font-size: 0.79rem;
-      font-weight: 700;
-      color: var(--accent);
-      user-select: none;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      cursor: pointer; font-size: 0.79rem; font-weight: 700; color: var(--accent);
+      user-select: none; list-style: none; display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
     }
-
     .notes-details summary::-webkit-details-marker { display: none; }
     .notes-details summary::after { content: "▾"; transition: transform 0.15s ease; }
     .notes-details[open] summary::after { transform: rotate(180deg); }
     .notes-details summary.empty { color: var(--muted); font-weight: 600; }
+    .note-display { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #fdf9f4; border: 1px solid #ede2d4; font-size: 0.82rem; color: var(--ink-soft); white-space: pre-wrap; line-height: 1.55; }
+    .note-edit-wrap { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
 
-    .note-display {
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #fdf9f4;
-      border: 1px solid #ede2d4;
-      font-size: 0.82rem;
-      color: var(--ink-soft);
-      white-space: pre-wrap;
-      line-height: 1.55;
-    }
-
-    .note-edit-wrap {
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    /* Camera Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(15, 13, 11, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15, 13, 11, 0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
+    .modal-box { background: #1b1815; color: #fff; width: 100%; max-width: 540px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: var(--shadow-lg); }
+    .modal-head { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.92rem; font-weight: 700; }
+    .camera-viewport { position: relative; background: #000; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .camera-viewport video { width: 100%; height: 100%; object-fit: cover; }
+    .viewfinder-guide { position: absolute; inset: 16px; border: 1.5px dashed rgba(134, 239, 172, 0.55); border-radius: 14px; pointer-events: none; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; }
+    .viewfinder-guide span { font-size: 0.72rem; background: rgba(0, 0, 0, 0.65); color: #bbf7d0; padding: 3px 10px; border-radius: 999px; }
+    .modal-foot { padding: 14px 18px; display: flex; gap: 10px; justify-content: space-between; }
 
-    .modal-box {
-      background: #1b1815;
-      color: #fff;
-      width: 100%;
-      max-width: 540px;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .modal-head {
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .camera-viewport {
-      position: relative;
-      background: #000;
-      aspect-ratio: 16 / 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .camera-viewport video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .viewfinder-guide {
-      position: absolute;
-      inset: 16px;
-      border: 1.5px dashed rgba(134, 239, 172, 0.55);
-      border-radius: 14px;
-      pointer-events: none;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 10px;
-    }
-
-    .viewfinder-guide span {
-      font-size: 0.72rem;
-      background: rgba(0, 0, 0, 0.65);
-      color: #bbf7d0;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .modal-foot {
-      padding: 14px 18px;
-      display: flex;
-      gap: 10px;
-      justify-content: space-between;
-    }
-
-    /* Toast */
     .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 80;
-      background: var(--ink);
-      color: #fff;
-      padding: 11px 16px;
-      border-radius: 12px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      transform: translateY(16px);
-      pointer-events: none;
-      transition: all 0.22s ease;
-      max-width: 88vw;
+      position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--ink); color: #fff;
+      padding: 11px 16px; border-radius: 12px; font-size: 0.83rem; font-weight: 600; box-shadow: var(--shadow-lg);
+      opacity: 0; transform: translateY(16px); pointer-events: none; transition: all 0.22s ease; max-width: 88vw;
     }
-
     .toast.show { opacity: 1; transform: translateY(0); }
-
-    .site-footer {
-      text-align: center;
-      font-size: 0.76rem;
-      color: var(--muted);
-      padding-top: 8px;
-    }
+    .site-footer { text-align: center; font-size: 0.76rem; color: var(--muted); padding-top: 8px; }
 
     @media (max-width: 900px) {
       .hero-band { grid-template-columns: 1fr; }
       .studio-grid { grid-template-columns: 1fr; }
     }
-
     @media (max-width: 640px) {
       .capture-actions { grid-template-columns: 1fr; }
       .nutrition-studio { grid-template-columns: 1fr; text-align: center; }
       .c-8, .c-6, .c-4, .c-3 { grid-column: span 12; }
-      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
       .kpi-value { font-size: 1.15rem; }
       .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
-  <!-- Sticky Top Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#top" class="brand">
         <div class="brand-mark">🍳</div>
         <div>
           <div class="brand-title">Foodie Studio <span class="pro-badge">PRO</span></div>
-          <div class="brand-sub">食材拍照 · 語音廚房 · 熱量分析 · 剩食管理</div>
+          <div class="brand-sub" data-i18n="brandSub">食材拍照 · 語音廚房 · 熱量分析 · 剩食管理</div>
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="功能導覽">
-        <a class="nav-pill" href="#studioSection">📸 拍照與語音</a>
-        <a class="nav-pill" href="#calorieSection">🔥 熱量計算儀</a>
-        <a class="nav-pill" href="#addSection">✨ 新增料理</a>
-        <a class="nav-pill" href="#librarySection">📋 料理與剩食庫</a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a class="nav-pill" href="#studioSection" data-i18n="navStudio">📸 拍照與語音</a>
+        <a class="nav-pill" href="#calorieSection" data-i18n="navCalorie">🔥 熱量計算儀</a>
+        <a class="nav-pill" href="#addSection" data-i18n="navAdd">✨ 新增料理</a>
+        <a class="nav-pill" href="#librarySection" data-i18n="navLibrary">📋 料理與剩食庫</a>
       </nav>
 
       <div class="nav-controls">
-        <button id="btnToggleSpeech" type="button" class="icon-btn" aria-pressed="true" title="開啟或關閉語音朗讀">
+        <label for="langSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;">Language</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="zh-TW">🇹🇼 繁體中文</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="ko">🇰🇷 한국어</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="it">🇮🇹 Italiano</option>
+        </select>
+        <button id="btnToggleSpeech" type="button" class="icon-btn" aria-pressed="true">
           <span id="speechToggleIcon">🔊</span>
           <span id="speechToggleText">語音播報：開</span>
         </button>
@@ -1223,127 +700,110 @@
   </header>
 
   <main id="top" class="container">
-    <!-- Hero Editorial Overview -->
     <section class="hero-band">
       <div>
-        <div class="hero-eyebrow">Culinary Zero-Waste & Nutrition Workspace</div>
-        <h1>拍下食材、語音提問，即時掌握每道料理的熱量與保存節奏</h1>
-        <p>整合即時相機拍攝、語音輸入與食譜朗讀、台灣常見食材熱量與三大營養素估算，幫你把冰箱剩料變成美味又均衡的一餐。</p>
+        <div class="hero-eyebrow" data-i18n="heroEyebrow">Culinary Zero-Waste & Nutrition Workspace</div>
+        <h1 data-i18n="heroTitle">拍下食材、語音提問，即時掌握每道料理的熱量與保存節奏</h1>
+        <p data-i18n="heroDesc">整合即時相機拍攝、7 語系雙向語音輸入與食譜朗讀、常見食材熱量與三大營養素估算，幫你把冰箱剩料變成美味又均衡的一餐。</p>
       </div>
-      <div class="kpi-grid" id="heroKpis">
+      <div class="kpi-grid">
         <div class="kpi-tile">
-          <div class="kpi-label">收錄料理</div>
-          <div class="kpi-value" id="kpiTotal">0 <small>道</small></div>
+          <div class="kpi-label" data-i18n="kpiTotalLabel">收錄料理</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
         </div>
         <div class="kpi-tile alert">
-          <div class="kpi-label">🔥 優先消耗</div>
-          <div class="kpi-value" id="kpiUrgent">0 <small>項</small></div>
+          <div class="kpi-label" data-i18n="kpiUrgentLabel">🔥 優先消耗</div>
+          <div class="kpi-value" id="kpiUrgent">0</div>
         </div>
         <div class="kpi-tile sage">
-          <div class="kpi-label">平均單份熱量</div>
-          <div class="kpi-value" id="kpiAvgKcal">0 <small>kcal</small></div>
+          <div class="kpi-label" data-i18n="kpiAvgLabel">平均單份熱量</div>
+          <div class="kpi-value" id="kpiAvgKcal">0</div>
         </div>
       </div>
     </section>
 
-    <!-- Pro 2-Column Studio: Left = Photo/Camera + Voice Matcher | Right = Live Calorie & Macro Analyzer -->
     <div class="studio-grid">
-      <!-- Left: Photo Capture + Voice Kitchen Assistant -->
+      <!-- Left: Photo Capture + Voice Assistant -->
       <section id="studioSection" class="panel">
         <div class="panel-head">
           <div>
-            <h2 class="panel-title">📸 食材拍照與語音廚房助理</h2>
-            <p class="panel-sub">拍照或上傳冰箱食材，或直接用「說」的找出最省時、最需優先消耗的料理。</p>
+            <h2 class="panel-title" data-i18n="studioTitle">📸 食材拍照與語音廚房助理</h2>
+            <p class="panel-sub" data-i18n="studioSub">拍照或上傳冰箱食材，或直接用「說」的找出最省時、最需優先消耗的料理。</p>
           </div>
         </div>
 
-        <!-- Photo Upload & Live Camera -->
         <div class="capture-actions">
           <div id="dropzone" class="dropzone">
-            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" aria-label="上傳食材照片" />
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" aria-label="Upload photo" />
             <div style="font-size:1.5rem;">🖼️</div>
-            <div style="font-size:0.86rem; font-weight:700;">拖曳或點擊上傳照片</div>
-            <div style="font-size:0.74rem; color:var(--muted);">支援 JPG / PNG / WEBP，可附在料理卡上</div>
+            <div style="font-size:0.86rem; font-weight:700;" data-i18n="uploadTitle">拖曳或點擊上傳照片</div>
+            <div style="font-size:0.74rem; color:var(--muted);" data-i18n="uploadSub">支援 JPG / PNG / WEBP，可附在料理卡上</div>
           </div>
 
           <div class="camera-card">
             <div style="font-size:1.45rem;">📷</div>
-            <div style="font-size:0.86rem; font-weight:700;">即時鏡頭拍攝</div>
-            <p>開啟手機或電腦鏡頭直接拍下備料與剩食</p>
-            <button id="btnOpenCamera" type="button" class="btn btn-primary btn-sm" style="margin-top:2px;">開啟相機拍攝</button>
+            <div style="font-size:0.86rem; font-weight:700;" data-i18n="camTitle">即時鏡頭拍攝</div>
+            <p data-i18n="camSub">開啟手機或電腦鏡頭直接拍下備料與剩食</p>
+            <button id="btnOpenCamera" type="button" class="btn btn-primary btn-sm" style="margin-top:2px;" data-i18n="btnOpenCam">開啟相機拍攝</button>
           </div>
         </div>
 
-        <!-- Captured Photo Preview & Ingredient Tagging -->
         <div id="previewStage" class="preview-stage">
           <div class="preview-media">
-            <img id="previewImg" src="" alt="拍攝或上傳的食材預覽" />
+            <img id="previewImg" src="" alt="Preview" />
             <div id="scanBeam" class="scan-beam"></div>
           </div>
           <div class="preview-body">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <strong id="scanStatusText" style="font-size:0.83rem;">✅ 照片已就緒！點選畫面中的食材立即算熱量並配菜：</strong>
-              <button id="btnClearPhoto" type="button" class="btn btn-ghost btn-sm">移除照片</button>
+              <strong id="scanStatusText" style="font-size:0.83rem;"></strong>
+              <button id="btnClearPhoto" type="button" class="btn btn-ghost btn-sm" data-i18n="btnRemovePhoto">移除照片</button>
             </div>
             <div id="photoIngredientChips" class="tag-cloud"></div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button id="btnApplyPhotoToCalc" type="button" class="btn btn-sage btn-sm">🔥 帶入熱量計算與配菜</button>
-              <button id="btnAttachPhotoToForm" type="button" class="btn btn-outline btn-sm">✨ 附圖新增料理</button>
+              <button id="btnApplyPhotoToCalc" type="button" class="btn btn-sage btn-sm" data-i18n="btnPhotoCalc">🔥 帶入熱量計算與配菜</button>
+              <button id="btnAttachPhotoToForm" type="button" class="btn btn-outline btn-sm" data-i18n="btnPhotoAttach">✨ 附圖新增料理</button>
             </div>
           </div>
         </div>
 
-        <!-- Voice Input + Ingredient Matcher -->
         <div class="voice-box" style="margin-top:16px;">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-            <strong style="font-size:0.86rem;">🎙️ 語音或文字輸入手邊食材</strong>
+            <strong style="font-size:0.86rem;" data-i18n="voiceBoxTitle">🎙️ 語音或文字輸入手邊食材</strong>
             <div class="voice-wave" id="voiceWave" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span>
             </div>
           </div>
 
           <div class="voice-row">
-            <input id="ingredientInput" type="text" placeholder="說出或輸入食材，例：雞蛋、番茄、白飯、雞胸肉" style="flex:1; min-width:180px;" />
-            <button id="btnVoiceInput" type="button" class="btn btn-dark mic-btn" title="點擊開始語音輸入">🎙️ 語音輸入</button>
-            <button id="suggestBtn" type="button" class="btn btn-primary">配菜＋算熱量</button>
+            <input id="ingredientInput" type="text" data-i18n-placeholder="ingInputPh" placeholder="說出或輸入食材，例：雞蛋、番茄、白飯、雞胸肉" style="flex:1; min-width:180px;" />
+            <button id="btnVoiceInput" type="button" class="btn btn-dark mic-btn" data-i18n="btnVoice">🎙️ 語音輸入</button>
+            <button id="suggestBtn" type="button" class="btn btn-primary" data-i18n="btnSuggest">配菜＋算熱量</button>
           </div>
 
-          <div class="tag-cloud" style="align-items:center;">
-            <span style="font-size:0.74rem; color:var(--muted); font-weight:600;">快速點選：</span>
-            <button type="button" class="select-tag" data-quick-ing="雞蛋">雞蛋</button>
-            <button type="button" class="select-tag" data-quick-ing="白飯">白飯</button>
-            <button type="button" class="select-tag" data-quick-ing="雞胸肉">雞胸肉</button>
-            <button type="button" class="select-tag" data-quick-ing="番茄">番茄</button>
-            <button type="button" class="select-tag" data-quick-ing="高麗菜">高麗菜</button>
-            <button type="button" class="select-tag" data-quick-ing="板豆腐">板豆腐</button>
-            <button type="button" class="select-tag" data-quick-ing="蔬菜邊角料">蔬菜邊角料</button>
-          </div>
-
+          <div id="quickIngBar" class="tag-cloud" style="align-items:center;"></div>
           <div id="ideaBox" class="idea-result" aria-live="polite"></div>
         </div>
       </section>
 
-      <!-- Right: Pro Calorie & Macro Nutrition Analyzer -->
+      <!-- Right: Calorie & Macro Analyzer -->
       <section id="calorieSection" class="panel">
         <div class="panel-head">
           <div>
-            <h2 class="panel-title">🔥 即時熱量與三大營養素分析</h2>
-            <p class="panel-sub">輸入食材自動估算單份熱量（kcal）與蛋白質／碳水／脂肪比例。</p>
+            <h2 class="panel-title" data-i18n="calcTitle">🔥 即時熱量與三大營養素分析</h2>
+            <p class="panel-sub" data-i18n="calcSub">輸入食材自動估算單份熱量（kcal）與蛋白質／碳水／脂肪比例。</p>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
-            <label for="calcServings" style="font-size:0.76rem; font-weight:700; color:var(--muted);">份數</label>
-            <select id="calcServings" style="width:auto; padding:5px 10px; font-size:0.8rem;">
-              <option value="1" selected>1 人份</option>
-              <option value="2">2 人份</option>
-              <option value="3">3 人份</option>
-              <option value="4">4 人份</option>
-            </select>
+            <label for="calcServings" style="font-size:0.76rem; font-weight:700; color:var(--muted);" data-i18n="servingsLabel">份數</label>
+            <select id="calcServings" style="width:auto; padding:5px 10px; font-size:0.8rem;"></select>
           </div>
         </div>
 
         <div class="field" style="margin-bottom:14px;">
-          <label for="calcIngredients">分析食材清單 <span class="hint">以逗號或空白分隔</span></label>
-          <input id="calcIngredients" type="text" value="白飯、雞蛋、青蔥、醬油、橄欖油" placeholder="例如：雞胸肉、花椰菜、地瓜、橄欖油" />
+          <label for="calcIngredients">
+            <span data-i18n="calcIngLabel">分析食材清單</span>
+            <span class="hint" data-i18n="calcIngHint">以逗號或空白分隔</span>
+          </label>
+          <input id="calcIngredients" type="text" data-i18n-placeholder="calcIngPh" />
         </div>
 
         <div class="nutrition-studio">
@@ -1356,28 +816,28 @@
             </svg>
             <div class="donut-center">
               <div class="donut-kcal" id="calcTotalKcal">0</div>
-              <div class="donut-unit">KCAL / 份</div>
+              <div class="donut-unit" data-i18n="kcalPerServing">KCAL / 份</div>
             </div>
           </div>
 
           <div class="macro-bars">
             <div class="macro-row">
               <div class="macro-head">
-                <span style="color:var(--protein);">● 蛋白質 Protein</span>
+                <span style="color:var(--protein);" data-i18n="macroProtein">● 蛋白質</span>
                 <span id="calcProteinText">0 g (0%)</span>
               </div>
               <div class="macro-track"><div id="barProtein" class="macro-fill fill-protein" style="width:0%"></div></div>
             </div>
             <div class="macro-row">
               <div class="macro-head">
-                <span style="color:var(--carbs);">● 碳水化合物 Carbs</span>
+                <span style="color:var(--carbs);" data-i18n="macroCarbs">● 碳水化合物</span>
                 <span id="calcCarbsText">0 g (0%)</span>
               </div>
               <div class="macro-track"><div id="barCarbs" class="macro-fill fill-carbs" style="width:0%"></div></div>
             </div>
             <div class="macro-row">
               <div class="macro-head">
-                <span style="color:var(--fat);">● 脂肪 Fat</span>
+                <span style="color:var(--fat);" data-i18n="macroFat">● 脂肪</span>
                 <span id="calcFatText">0 g (0%)</span>
               </div>
               <div class="macro-track"><div id="barFat" class="macro-fill fill-fat" style="width:0%"></div></div>
@@ -1389,134 +849,131 @@
         <div id="calcBreakdown" class="kcal-breakdown"></div>
 
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:14px;">
-          <span style="font-size:0.72rem; color:var(--muted);">* 依常見家常單份食材熱量估算，實際數值依烹調用油與份量略有差異。</span>
-          <button id="btnSpeakNutrition" type="button" class="btn btn-outline btn-sm">🔊 語音播報熱量分析</button>
+          <span style="font-size:0.72rem; color:var(--muted);" data-i18n="calcDisclaimer">* 依常見家常單份食材估算，實際數值依用油與份量略有差異。</span>
+          <button id="btnSpeakNutrition" type="button" class="btn btn-outline btn-sm" data-i18n="btnSpeakNut">🔊 語音播報熱量分析</button>
         </div>
       </section>
     </div>
 
-    <!-- Add New Dish & Leftover Record -->
+    <!-- Add New Dish -->
     <section id="addSection" class="panel">
       <div class="panel-head">
         <div>
-          <h2 class="panel-title">✨ 新增料理與剩食紀錄</h2>
-          <p class="panel-sub">填寫食材會即時自動估算熱量，亦可附上剛剛拍攝的照片、標記保存急迫度，或直接語音口述備註。</p>
+          <h2 class="panel-title" data-i18n="addTitle">✨ 新增料理與剩食紀錄</h2>
+          <p class="panel-sub" data-i18n="addSub">填寫食材會即時自動估算熱量，亦可附圖、標記保存急迫度或直接語音口述備註。</p>
         </div>
-        <button id="btnVoiceNote" type="button" class="btn btn-outline btn-sm">🎙️ 語音口述做法備註</button>
+        <button id="btnVoiceNote" type="button" class="btn btn-outline btn-sm" data-i18n="btnVoiceNote">🎙️ 語音口述做法備註</button>
       </div>
 
       <form id="addDishForm" class="form-grid">
         <div class="field c-6">
-          <label for="dishTitle">菜名 *</label>
-          <input id="dishTitle" type="text" maxlength="60" placeholder="例如：隔夜飯泡菜炒蛋、香煎雞胸溫沙拉" required />
+          <label for="dishTitle" data-i18n="fTitleLabel">菜名 *</label>
+          <input id="dishTitle" type="text" maxlength="60" data-i18n-placeholder="fTitlePh" required />
         </div>
         <div class="field c-3">
-          <label for="dishCategory">料理分類</label>
-          <select id="dishCategory">
-            <option value="家常快手">🍳 家常快手</option>
-            <option value="剩食再製">♻️ 剩食再製</option>
-            <option value="烘焙點心">🥖 烘焙點心</option>
-            <option value="異國風味">🍝 異國風味</option>
-          </select>
+          <label for="dishCategory" data-i18n="fCatLabel">料理分類</label>
+          <select id="dishCategory"></select>
         </div>
         <div class="field c-3">
-          <label for="dishStatus">保存狀態／急迫度</label>
-          <select id="dishStatus">
-            <option value="">— 一般（不標記）</option>
-            <option value="urgent">🔥 優先消耗</option>
-            <option value="fridge_leftover">🧊 冷藏剩料</option>
-            <option value="freezer_prep">❄️ 冷凍備料</option>
-            <option value="pantry_normal">📦 常溫常備</option>
-            <option value="consumed">✅ 已完食</option>
-          </select>
+          <label for="dishStatus" data-i18n="fStatusLabel">保存狀態／急迫度</label>
+          <select id="dishStatus"></select>
         </div>
 
         <div class="field c-8">
-          <label for="dishIngredients">主要食材 <span class="hint">逗號分隔，自動估算熱量</span></label>
-          <input id="dishIngredients" type="text" maxlength="140" placeholder="例如：白飯、雞蛋、高麗菜、橄欖油、醬油" />
+          <label for="dishIngredients">
+            <span data-i18n="fIngLabel">主要食材</span>
+            <span class="hint" data-i18n="fIngHint">逗號分隔，自動估算熱量</span>
+          </label>
+          <input id="dishIngredients" type="text" maxlength="140" data-i18n-placeholder="fIngPh" />
         </div>
         <div class="field c-4">
-          <label for="dishKcalOverride">自訂熱量 (kcal) <span class="hint">留空即自動計算</span></label>
-          <input id="dishKcalOverride" type="number" min="0" max="5000" step="10" placeholder="自動估算中..." />
+          <label for="dishKcalOverride">
+            <span data-i18n="fKcalLabel">自訂熱量 (kcal)</span>
+            <span class="hint" data-i18n="fKcalHint">留空即自動計算</span>
+          </label>
+          <input id="dishKcalOverride" type="number" min="0" max="5000" step="10" data-i18n-placeholder="fKcalPh" />
         </div>
 
-        <div class="c-12 live-kcal-bar" id="formLiveNutrition">
-          <span>🔥 預估單份熱量：<strong id="formKcalVal">0 kcal</strong></span>
-          <span id="formMacroVal">輸入食材後自動估算蛋白質／碳水／脂肪</span>
+        <div class="c-12 live-kcal-bar">
+          <span>🔥 <span data-i18n="formEstLabel">預估單份熱量：</span><strong id="formKcalVal">0 kcal</strong></span>
+          <span id="formMacroVal"></span>
         </div>
 
         <div class="field c-12">
-          <label for="dishNotes">簡短做法或備註（選填）<span class="hint">關鍵火候、調味或剩食改編靈感</span></label>
-          <textarea id="dishNotes" rows="2" maxlength="320" placeholder="例如：冷飯先抓鬆、大火快炒至跳動再沿鍋邊嗆醬油；冰箱剩餘蔬菜絲可一起下鍋"></textarea>
+          <label for="dishNotes">
+            <span data-i18n="fNotesLabel">簡短做法或備註（選填）</span>
+            <span class="hint" data-i18n="fNotesHint">關鍵火候、調味或剩食改編靈感</span>
+          </label>
+          <textarea id="dishNotes" rows="2" maxlength="320" data-i18n-placeholder="fNotesPh"></textarea>
         </div>
 
         <div class="c-12" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
           <div id="attachedPhotoHint" style="font-size:0.78rem; color:var(--sage); font-weight:600;"></div>
           <div style="display:flex; gap:8px; margin-left:auto;">
-            <button type="button" id="btnClearForm" class="btn btn-outline btn-sm">清空表單</button>
-            <button type="submit" class="btn btn-primary">加入料理與剩食庫</button>
+            <button type="button" id="btnClearForm" class="btn btn-outline btn-sm" data-i18n="btnClearForm">清空表單</button>
+            <button type="submit" class="btn btn-primary" data-i18n="btnSubmitDish">加入料理與剩食庫</button>
           </div>
         </div>
       </form>
     </section>
 
-    <!-- Recipe & Leftover Library -->
+    <!-- Recipe Library -->
     <section id="librarySection" class="panel">
       <div class="panel-head">
         <div>
-          <h2 class="panel-title">📋 料理與剩食資料庫</h2>
-          <p class="panel-sub">點擊狀態徽章快速切換急迫度 · 點「🔊 朗讀」免動手聽做法與熱量 · 展開卡片編輯備註。</p>
+          <h2 class="panel-title" data-i18n="libTitle">📋 料理與剩食資料庫</h2>
+          <p class="panel-sub" data-i18n="libSub">點擊狀態徽章快速切換急迫度 · 點「🔊 朗讀」免動手聽做法與熱量 · 展開卡片編輯備註。</p>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <label for="speechRate" style="font-size:0.76rem; color:var(--muted); font-weight:600;">朗讀語速</label>
+          <label for="speechRate" style="font-size:0.76rem; color:var(--muted); font-weight:600;" data-i18n="rateLabel">朗讀語速</label>
           <select id="speechRate" style="width:auto; padding:5px 9px; font-size:0.78rem;">
             <option value="0.9">0.9x</option>
             <option value="1.0" selected>1.0x</option>
             <option value="1.15">1.15x</option>
           </select>
-          <button id="btnStopSpeech" type="button" class="btn btn-outline btn-sm">⏹ 停止朗讀</button>
+          <button id="btnStopSpeech" type="button" class="btn btn-outline btn-sm" data-i18n="btnStopSpeech">⏹ 停止朗讀</button>
         </div>
       </div>
 
       <div class="filters-stack">
-        <div class="filter-row" id="filterBar" role="group" aria-label="依料理分類篩選"></div>
-        <div class="filter-row" id="statusFilterBar" role="group" aria-label="依保存狀態篩選"></div>
-        <div class="filter-row" id="kcalFilterBar" role="group" aria-label="依熱量區間篩選"></div>
+        <div class="filter-row" id="filterBar" role="group"></div>
+        <div class="filter-row" id="statusFilterBar" role="group"></div>
+        <div class="filter-row" id="kcalFilterBar" role="group"></div>
       </div>
 
       <div class="recipe-grid" id="recipeList"></div>
 
       <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-        <span style="font-size:0.78rem; color:var(--muted);">💡 點擊任意食材標籤可立即帶入配菜與熱量計算。</span>
+        <span style="font-size:0.78rem; color:var(--muted);" data-i18n="libFooterTip">💡 點擊任意食材標籤可立即帶入配菜與熱量計算。</span>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" id="exportBtn" class="btn btn-outline btn-sm">匯出 JSON 備份</button>
-          <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">恢復預設範例</button>
+          <button type="button" id="exportBtn" class="btn btn-outline btn-sm" data-i18n="btnExport">匯出 JSON 備份</button>
+          <button type="button" id="resetBtn" class="btn btn-ghost btn-sm" data-i18n="btnReset">恢復預設範例</button>
         </div>
       </div>
     </section>
 
-    <footer class="site-footer">
-      Foodie Studio · 資料僅存於本機瀏覽器 · 支援 WebRTC 相機、Web Speech 雙向語音與智慧熱量估算（整合 cooklang/pantry、clawic/meal-planner、DedInc/chef-zero-waste 設計理念）
+    <footer class="site-footer" data-i18n="footerText">
+      Foodie Studio · 支援 7 語系介面與語音 · 資料僅存於本機瀏覽器（參考 GitHub Skills：cooklang/pantry、clawic/meal-planner、DedInc/chef-zero-waste）
     </footer>
   </main>
 
-  <!-- Live Camera Modal -->
+  <!-- Camera Modal -->
   <div id="cameraModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
     <div class="modal-box">
       <div class="modal-head">
-        <span id="cameraModalTitle">📷 實況拍攝食材</span>
-        <button id="btnCloseCamera" type="button" class="btn btn-ghost btn-sm" style="color:#d6cfc5;">✕ 關閉</button>
+        <span id="cameraModalTitle" data-i18n="camModalTitle">📷 實況拍攝食材</span>
+        <button id="btnCloseCamera" type="button" class="btn btn-ghost btn-sm" style="color:#d6cfc5;" data-i18n="btnClose">✕ 關閉</button>
       </div>
       <div class="camera-viewport">
         <video id="cameraVideo" autoplay playsinline></video>
         <canvas id="cameraCanvas" style="display:none;"></canvas>
         <div class="viewfinder-guide">
-          <span>將食材或料理置於框線內拍攝</span>
+          <span data-i18n="camGuide">將食材或料理置於框線內拍攝</span>
         </div>
       </div>
       <div class="modal-foot">
-        <button id="btnSwitchCamera" type="button" class="btn btn-outline btn-sm" style="background:#2b2622; color:#fff; border-color:rgba(255,255,255,0.2);">🔄 切換前／後鏡頭</button>
-        <button id="btnCapturePhoto" type="button" class="btn btn-primary" style="flex:1;">📸 拍攝並分析食材</button>
+        <button id="btnSwitchCamera" type="button" class="btn btn-outline btn-sm" style="background:#2b2622; color:#fff; border-color:rgba(255,255,255,0.2);" data-i18n="btnSwitchCam">🔄 切換前／後鏡頭</button>
+        <button id="btnCapturePhoto" type="button" class="btn btn-primary" style="flex:1;" data-i18n="btnSnap">📸 拍攝並分析食材</button>
       </div>
     </div>
   </div>
@@ -1525,122 +982,762 @@
 
   <script>
     /* =====================================================================
-       FOODIE STUDIO — NUTRITION DATABASE, CAMERA, VOICE & LEFTOVER ENGINE
+       FOODIE STUDIO — 7-LANGUAGE I18N, NUTRITION, CAMERA & VOICE ENGINE
+       Languages: zh-TW, en, ja, ko, es, fr, it
        ===================================================================== */
     const STORAGE_KEY = "foodie_recipes_v1";
+    const LANG_KEY = "foodie_lang_v1";
 
-    // 每份常見家常食材營養估值：{ kcal, p(蛋白質g), c(碳水g), f(脂肪g), unit }
-    const NUTRITION_DB = [
-      { keys: ["白飯", "隔夜白飯", "冷飯", "米飯"], name: "白飯", kcal: 240, p: 4.5, c: 53, f: 0.4, unit: "1 碗" },
-      { keys: ["糙米", "糙米飯"], name: "糙米飯", kcal: 215, p: 5, c: 45, f: 1.8, unit: "1 碗" },
-      { keys: ["義大利麵", "義麵", "pasta"], name: "義大利麵", kcal: 290, p: 10, c: 58, f: 1.5, unit: "80g 乾重" },
-      { keys: ["麵條", "烏龍麵", "陽春麵", "麵"], name: "麵條", kcal: 260, p: 9, c: 52, f: 1.2, unit: "1 份" },
-      { keys: ["米粉", "冬粉"], name: "米粉／冬粉", kcal: 210, p: 3, c: 48, f: 0.5, unit: "1 份" },
-      { keys: ["燕麥", "燕麥片"], name: "燕麥片", kcal: 190, p: 6.5, c: 33, f: 3.5, unit: "50g" },
-      { keys: ["高筋麵粉", "麵粉", "中筋麵粉"], name: "麵粉", kcal: 220, p: 7, c: 46, f: 0.8, unit: "60g" },
-      { keys: ["吐司", "麵包", "佛卡夏"], name: "麵包／吐司", kcal: 185, p: 6, c: 34, f: 2.8, unit: "2 片" },
-      { keys: ["地瓜", "番薯"], name: "地瓜", kcal: 140, p: 2, c: 33, f: 0.2, unit: "120g" },
-      { keys: ["馬鈴薯", "洋芋"], name: "馬鈴薯", kcal: 95, p: 2.2, c: 21, f: 0.1, unit: "120g" },
-      { keys: ["南瓜"], name: "南瓜", kcal: 65, p: 1.5, c: 15, f: 0.2, unit: "150g" },
-      { keys: ["雞蛋", "蛋", "荷包蛋"], name: "雞蛋", kcal: 145, p: 12.5, c: 1.1, f: 10, unit: "2 顆" },
-      { keys: ["雞胸肉", "雞胸"], name: "雞胸肉", kcal: 165, p: 31, c: 0, f: 3.6, unit: "100g" },
-      { keys: ["雞腿肉", "去骨雞腿", "雞腿", "雞肉"], name: "雞腿肉", kcal: 210, p: 24, c: 0, f: 12, unit: "120g" },
-      { keys: ["雞骨架", "雞骨"], name: "雞骨高湯底", kcal: 85, p: 9, c: 0.5, f: 5, unit: "1 碗" },
-      { keys: ["豬肉", "豬肉絲", "豬絞肉", "五花肉", "培根", "香腸"], name: "豬肉／肉類", kcal: 235, p: 19, c: 0.5, f: 17, unit: "100g" },
-      { keys: ["牛肉", "牛腱", "牛肉片"], name: "牛肉", kcal: 215, p: 25, c: 0, f: 12, unit: "100g" },
-      { keys: ["鮭魚", "鯖魚", "魚"], name: "鮭魚／魚類", kcal: 210, p: 22, c: 0, f: 13, unit: "100g" },
-      { keys: ["蛤蜊", "文蛤"], name: "蛤蜊", kcal: 75, p: 13, c: 2.5, f: 1, unit: "100g 肉" },
-      { keys: ["蝦仁", "蝦", "鮮蝦"], name: "蝦仁", kcal: 95, p: 20, c: 0.5, f: 1, unit: "100g" },
-      { keys: ["板豆腐", "嫩豆腐", "豆腐"], name: "豆腐", kcal: 110, p: 11, c: 3, f: 6, unit: "150g" },
-      { keys: ["豆干"], name: "豆干", kcal: 140, p: 14, c: 4, f: 7.5, unit: "80g" },
-      { keys: ["豆漿", "無糖豆漿"], name: "無糖豆漿", kcal: 95, p: 9, c: 5, f: 4, unit: "250ml" },
-      { keys: ["起司", "乳酪", "帕瑪森", "起司絲"], name: "起司", kcal: 115, p: 7, c: 1, f: 9.5, unit: "30g" },
-      { keys: ["牛奶", "鮮奶"], name: "鮮奶", kcal: 125, p: 6.5, c: 10, f: 6.5, unit: "200ml" },
-      { keys: ["番茄", "牛番茄", "小番茄"], name: "番茄", kcal: 30, p: 1.3, c: 6.5, f: 0.3, unit: "150g" },
-      { keys: ["洋蔥", "紅蔥頭"], name: "洋蔥", kcal: 35, p: 1, c: 8, f: 0.1, unit: "80g" },
-      { keys: ["高麗菜", "大白菜", "白菜"], name: "高麗菜", kcal: 35, p: 1.8, c: 7.5, f: 0.2, unit: "150g" },
-      { keys: ["花椰菜", "青花菜", "花椰菜梗"], name: "花椰菜", kcal: 40, p: 3.2, c: 7, f: 0.4, unit: "120g" },
-      { keys: ["青江菜", "空心菜", "地瓜葉", "菠菜", "青菜", "生菜"], name: "葉菜類", kcal: 28, p: 2.5, c: 4.5, f: 0.3, unit: "120g" },
-      { keys: ["紅蘿蔔", "胡蘿蔔", "紅蘿蔔皮"], name: "紅蘿蔔", kcal: 35, p: 0.8, c: 8, f: 0.2, unit: "80g" },
-      { keys: ["白蘿蔔", "蘿蔔"], name: "白蘿蔔", kcal: 25, p: 0.8, c: 5.5, f: 0.1, unit: "150g" },
-      { keys: ["小黃瓜", "黃瓜", "絲瓜", "茄子", "青椒", "甜椒"], name: "瓜果蔬菜", kcal: 25, p: 1.1, c: 5.2, f: 0.2, unit: "120g" },
-      { keys: ["香菇", "杏鮑菇", "金針菇", "蘑菇", "菇"], name: "菇類", kcal: 35, p: 3, c: 6, f: 0.3, unit: "100g" },
-      { keys: ["青蔥", "蔥", "蒜頭", "大蒜", "薑", "九層塔", "迷迭香", "香菜"], name: "辛香料", kcal: 12, p: 0.4, c: 2.5, f: 0.1, unit: "適量" },
-      { keys: ["蔬菜邊角料", "洋蔥皮", "菜梗", "邊角料", "果皮"], name: "蔬菜邊角料", kcal: 22, p: 1, c: 4.5, f: 0.1, unit: "100g" },
-      { keys: ["香蕉", "熟香蕉", "蘋果"], name: "水果", kcal: 95, p: 1, c: 24, f: 0.3, unit: "1 份" },
-      { keys: ["酪梨"], name: "酪梨", kcal: 160, p: 2, c: 8.5, f: 14.5, unit: "100g" },
-      { keys: ["毛豆", "玉米", "三色豆"], name: "豆類／玉米", kcal: 75, p: 5.5, c: 9, f: 2.2, unit: "60g" },
-      { keys: ["橄欖油", "沙拉油", "香油", "奶油"], name: "烹調油脂", kcal: 90, p: 0, c: 0, f: 10, unit: "10g" },
-      { keys: ["花生醬", "胡麻醬", "堅果", "芝麻"], name: "堅果／濃醬", kcal: 115, p: 4, c: 4, f: 9.5, unit: "1 大匙" },
-      { keys: ["醬油", "豆瓣醬", "海鹽", "鹽", "胡椒", "醋", "味醂"], name: "調味料", kcal: 12, p: 0.8, c: 2, f: 0, unit: "適量" },
-      { keys: ["咖哩塊", "咖哩"], name: "咖哩塊", kcal: 125, p: 2, c: 11, f: 8, unit: "25g" }
-    ];
-
-    const QUICK_PHOTO_TAGS = [
-      "雞蛋", "白飯", "番茄", "洋蔥", "高麗菜", "花椰菜", "雞胸肉", "板豆腐", "紅蘿蔔", "蔬菜邊角料", "起司", "橄欖油"
-    ];
-
-    const STATUS_META = {
-      urgent: { label: "🔥 優先消耗", cls: "st-urgent", priority: 0 },
-      fridge_leftover: { label: "🧊 冷藏剩料", cls: "st-fridge_leftover", priority: 1 },
-      freezer_prep: { label: "❄️ 冷凍備料", cls: "st-freezer_prep", priority: 2 },
-      pantry_normal: { label: "📦 常溫常備", cls: "st-pantry_normal", priority: 3 },
-      consumed: { label: "✅ 已完食", cls: "st-consumed", priority: 5 }
+    const LANG_SPEECH = {
+      "zh-TW": "zh-TW",
+      en: "en-US",
+      ja: "ja-JP",
+      ko: "ko-KR",
+      es: "es-ES",
+      fr: "fr-FR",
+      it: "it-IT"
     };
-    const STATUS_CYCLE = ["urgent", "fridge_leftover", "freezer_prep", "pantry_normal", "consumed", ""];
 
-    const defaultRecipes = [
-      {
-        id: "r-leftover-fried-rice",
-        title: "隔夜飯日式炒飯",
-        category: "剩食再製",
-        status: "urgent",
-        ingredients: ["白飯", "雞蛋", "青蔥", "醬油", "橄欖油"],
-        notes: "隔夜冷藏白飯水分較少最易炒鬆；先下蛋液半熟即入飯大火快炒，起鍋前沿鍋邊嗆一圈醬油與白胡椒最香，可順手清掉冰箱剩餘高麗菜絲或火腿丁。"
+    const CATEGORY_KEYS = ["家常快手", "剩食再製", "烘焙點心", "異國風味"];
+    const STATUS_CYCLE = ["urgent", "fridge_leftover", "freezer_prep", "pantry_normal", "consumed", ""];
+    const STATUS_STYLE = {
+      urgent: { cls: "st-urgent", priority: 0 },
+      fridge_leftover: { cls: "st-fridge_leftover", priority: 1 },
+      freezer_prep: { cls: "st-freezer_prep", priority: 2 },
+      pantry_normal: { cls: "st-pantry_normal", priority: 3 },
+      consumed: { cls: "st-consumed", priority: 5 }
+    };
+
+    const I18N = {
+      "zh-TW": {
+        htmlLang: "zh-Hant",
+        pageTitle: "Foodie Studio — 料理靈感、熱量分析與智慧剩食管理",
+        brandSub: "食材拍照 · 語音廚房 · 熱量分析 · 剩食管理",
+        navStudio: "📸 拍照與語音", navCalorie: "🔥 熱量計算儀", navAdd: "✨ 新增料理", navLibrary: "📋 料理與剩食庫",
+        speechOn: "語音播報：開", speechOff: "語音播報：關",
+        heroEyebrow: "Culinary Zero-Waste & Nutrition Workspace",
+        heroTitle: "拍下食材、語音提問，即時掌握每道料理的熱量與保存節奏",
+        heroDesc: "整合即時相機拍攝、7 語系雙向語音輸入與食譜朗讀、常見食材熱量與三大營養素估算，幫你把冰箱剩料變成美味又均衡的一餐。",
+        kpiTotalLabel: "收錄料理", kpiTotalUnit: "道", kpiUrgentLabel: "🔥 優先消耗", kpiUrgentUnit: "項", kpiAvgLabel: "平均單份熱量",
+        studioTitle: "📸 食材拍照與語音廚房助理", studioSub: "拍照或上傳冰箱食材，或直接用「說」的找出最省時、最需優先消耗的料理。",
+        uploadTitle: "拖曳或點擊上傳照片", uploadSub: "支援 JPG / PNG / WEBP，可附在料理卡上",
+        camTitle: "即時鏡頭拍攝", camSub: "開啟手機或電腦鏡頭直接拍下備料與剩食", btnOpenCam: "開啟相機拍攝",
+        btnRemovePhoto: "移除照片", btnPhotoCalc: "🔥 帶入熱量計算與配菜", btnPhotoAttach: "✨ 附圖新增料理",
+        scanningMsg: (s) => `🔍 正在掃描「${s}」中的食材特徵...`,
+        scanDoneMsg: "✅ 照片掃描完成！點選增減畫面食材，一鍵估算熱量或附圖存檔：",
+        liveSnapLabel: "現場即時拍攝",
+        voiceBoxTitle: "🎙️ 語音或文字輸入手邊食材", ingInputPh: "說出或輸入食材，例：雞蛋、番茄、白飯、雞胸肉",
+        btnVoice: "🎙️ 語音輸入", btnListening: "⏹ 聆聽中...", btnSuggest: "配菜＋算熱量", quickPickLabel: "快速點選：",
+        calcTitle: "🔥 即時熱量與三大營養素分析", calcSub: "輸入食材自動估算單份熱量（kcal）與蛋白質／碳水／脂肪比例。",
+        servingsLabel: "份數", servingOpt: (n) => `${n} 人份`,
+        calcIngLabel: "分析食材清單", calcIngHint: "以逗號或空白分隔", calcIngPh: "例如：雞胸肉、花椰菜、地瓜、橄欖油",
+        defaultCalcIng: "白飯、雞蛋、青蔥、醬油、橄欖油",
+        kcalPerServing: "KCAL / 份", macroProtein: "● 蛋白質", macroCarbs: "● 碳水化合物", macroFat: "● 脂肪",
+        macroShort: (p, c, f) => `蛋 ${p}g · 碳 ${c}g · 脂 ${f}g`,
+        macroFull: (p, c, f) => `蛋白質 ${p}g · 碳水 ${c}g · 脂肪 ${f}g`,
+        dailyNote: (pct, lvl) => `約佔成人每日 2,000 kcal 建議攝取量 ${pct}% · 評級：${lvl}`,
+        emptyCalcNote: "輸入食材即可即時計算單份熱量與三大營養素。",
+        lvlLight: "輕盈低卡", lvlBalanced: "均衡適中", lvlHearty: "高能量飽足",
+        calcDisclaimer: "* 依常見家常單份食材估算，實際數值依用油與份量略有差異。",
+        btnSpeakNut: "🔊 語音播報熱量分析",
+        addTitle: "✨ 新增料理與剩食紀錄", addSub: "填寫食材會即時自動估算熱量，亦可附圖、標記保存急迫度或直接語音口述備註。",
+        btnVoiceNote: "🎙️ 語音口述做法備註", fTitleLabel: "菜名 *", fTitlePh: "例如：隔夜飯泡菜炒蛋、香煎雞胸溫沙拉",
+        fCatLabel: "料理分類", fStatusLabel: "保存狀態／急迫度", fIngLabel: "主要食材", fIngHint: "逗號分隔，自動估算熱量",
+        fIngPh: "例如：白飯、雞蛋、高麗菜、橄欖油、醬油", fKcalLabel: "自訂熱量 (kcal)", fKcalHint: "留空即自動計算", fKcalPh: "自動估算中...",
+        formEstLabel: "預估單份熱量：", formEmptyMacro: "輸入食材後自動估算蛋白質／碳水／脂肪",
+        fNotesLabel: "簡短做法或備註（選填）", fNotesHint: "關鍵火候、調味或剩食改編靈感",
+        fNotesPh: "例如：冷飯先抓鬆、大火快炒至跳動再沿鍋邊嗆醬油；冰箱剩餘蔬菜絲可一起下鍋",
+        photoAttachedHint: "📷 已附加剛剛拍攝／上傳的料理照片",
+        btnClearForm: "清空表單", btnSubmitDish: "加入料理與剩食庫",
+        libTitle: "📋 料理與剩食資料庫", libSub: "點擊狀態徽章快速切換急迫度 · 點「🔊 朗讀」免動手聽做法與熱量 · 展開卡片編輯備註。",
+        rateLabel: "朗讀語速", btnStopSpeech: "⏹ 停止朗讀",
+        filterCatTitle: "料理分類", filterStatusTitle: "保存急迫度", filterKcalTitle: "熱量區間",
+        allCat: "全部", allStatus: "全部狀態", allKcal: "不限熱量",
+        kcalLight: "🥗 輕盈 <400 kcal", kcalBalanced: "🍽️ 均衡 400–650 kcal", kcalHearty: "💪 飽足 >650 kcal",
+        cats: { "家常快手": "🍳 家常快手", "剩食再製": "♻️ 剩食再製", "烘焙點心": "🥖 烘焙點心", "異國風味": "🍝 異國風味" },
+        statuses: { "": "— 一般（不標記）", urgent: "🔥 優先消耗", fridge_leftover: "🧊 冷藏剩料", freezer_prep: "❄️ 冷凍備料", pantry_normal: "📦 常溫常備", consumed: "✅ 已完食" },
+        statusAddTag: "＋ 標記保存狀態", statusNoneName: "一般（無標記）",
+        perServingSmall: "/ 份", btnSpeakCard: "🔊 朗讀做法與熱量", btnCalcCard: "🔥 詳看營養",
+        expandNotes: "📝 展開做法／備註", addNotes: "＋ 補充簡短做法或備註（選填）",
+        noteEditPh: "記錄關鍵火候、調味比例或剩食改編想法...", btnSaveNote: "儲存備註",
+        emptyList: "目前篩選條件下沒有符合的料理，可放寬條件或於上方新增。",
+        libFooterTip: "💡 點擊任意食材標籤可立即帶入配菜與熱量計算。", btnExport: "匯出 JSON 備份", btnReset: "恢復預設範例",
+        footerText: "Foodie Studio · 支援 7 語系介面與語音 · 資料僅存於本機瀏覽器（參考 GitHub Skills：cooklang/pantry、clawic/meal-planner、DedInc/chef-zero-waste）",
+        camModalTitle: "📷 實況拍攝食材", btnClose: "✕ 關閉", camGuide: "將食材或料理置於框線內拍攝",
+        btnSwitchCam: "🔄 切換前／後鏡頭", btnSnap: "📸 拍攝並分析食材",
+        quickIngs: ["雞蛋", "白飯", "雞胸肉", "番茄", "高麗菜", "板豆腐", "蔬菜邊角料"],
+        photoTags: ["雞蛋", "白飯", "番茄", "洋蔥", "高麗菜", "花椰菜", "雞胸肉", "板豆腐", "紅蘿蔔", "蔬菜邊角料", "起司", "橄欖油"],
+        ideaEmpty: "請先輸入或說出至少一項食材，我會同步估算熱量並比對推薦料理。",
+        ideaNoMatch: (nut) => `這組食材預估熱量約 <strong>${nut.kcal} kcal</strong>（蛋 ${nut.p}g / 碳 ${nut.c}g / 脂 ${nut.f}g）。目前清單中沒有直接對應的食譜，建議改做快炒、烘蛋或高湯麵！`,
+        ideaHeader: "推薦搭配（依命中食材與急迫度排序）", ideaHits: "符合食材：",
+        speakNoMatch: (k) => `已估算這組食材約 ${k} 大卡，目前清單還沒有直接對應的食譜，推薦做成快炒或烘蛋。`,
+        speakMatch: (t, k, n) => `推薦你做${t}，單份預估熱量約 ${k} 大卡。${n ? "做法重點：" + n.slice(0, 80) : ""}`,
+        speakNut: (s, n) => `這組食材分為 ${s} 人份，每份預估熱量 ${n.kcal} 大卡，包含蛋白質 ${n.p} 克、碳水化合物 ${n.c} 克、脂肪 ${n.f} 克。`,
+        speakCard: (t, st, n, ings, notes) => `${t}${st ? "，狀態為" + st : ""}。單份預估熱量 ${n.kcal} 大卡，蛋白質 ${n.p} 克，碳水 ${n.c} 克，脂肪 ${n.f} 克。主要食材：${ings}。${notes ? "做法與備註：" + notes : ""}`,
+        tSpeechMuted: "語音播報目前為關閉狀態，請先點右上角開啟",
+        tNoSpeechSynth: "此瀏覽器不支援語音朗讀功能",
+        tNoSpeechRec: "此瀏覽器不支援語音辨識（建議使用 Chrome / Edge / Safari）",
+        tVoicePromptIng: "請說出手邊的食材，例如：雞蛋、番茄、白飯",
+        tVoicePromptNote: "請口述料理做法、火候或剩食改編備註",
+        tMicDenied: "請先允許瀏覽器麥克風權限", tMicFail: "未偵測到清晰語音，請再試一次",
+        tRecognized: (s) => `🎙️ 已辨識：「${s}」`, tNoteDictated: "🎙️ 已寫入做法備註",
+        tPhotoDone: "📸 拍攝完成！", tPhotoApplied: "已將照片與食材帶入新增表單",
+        tPickOnePhoto: "請至少點選一項畫面食材", tNeedTitle: "請先填寫菜名",
+        tAdded: (t) => `✨ 已收錄「${t}」至料理與剩食庫`,
+        tStatusChanged: (t, l) => `「${t}」已切換為 ${l}`,
+        tNoteSaved: (t) => `已更新「${t}」的做法備註`, tDeleted: (t) => `已刪除「${t}」`,
+        tSentCalc: (t) => `已將「${t}」帶入熱量計算儀`, tExported: (n) => `已匯出 ${n} 筆料理資料`,
+        tResetConfirm: "確定要恢復為預設範例清單嗎？（自訂新增的紀錄將被覆蓋）", tResetDone: "已恢復預設範例清單",
+        tSpeechOn: "已開啟語音朗讀功能", tSpeechOff: "已關閉語音朗讀", tSpeechStopped: "已停止語音朗讀",
+        tCamErr: "無法開啟相機，請檢查瀏覽器相機權限設定", tNoCam: "此裝置不支援即時相機，請改用上傳照片",
+        tBadImg: "請選擇 JPG、PNG 或 WEBP 格式的照片", tBigImg: "照片檔案請小於 10MB",
+        tStorageFull: "儲存空間不足，請先刪除部分舊照片紀錄", tLangSwitched: "已切換為 繁體中文"
       },
-      {
-        id: "r-tomato-frittata",
-        title: "番茄起司烘蛋",
-        category: "家常快手",
-        status: "fridge_leftover",
-        ingredients: ["雞蛋", "番茄", "洋蔥", "起司", "橄欖油"],
-        notes: "洋蔥先中火炒軟出甜味，番茄去籽略炒收水後倒入蛋液，轉小火加蓋悶 5 分鐘至邊緣微焦、中心滑嫩，撒上剩餘起司邊角利用餘溫融化。"
+      en: {
+        htmlLang: "en",
+        pageTitle: "Foodie Studio — Recipes, Calories & Zero-Waste Kitchen",
+        brandSub: "Photo Scan · Voice Kitchen · Calorie Tracker · Zero-Waste",
+        navStudio: "📸 Photo & Voice", navCalorie: "🔥 Calories", navAdd: "✨ Add Dish", navLibrary: "📋 Recipe Library",
+        speechOn: "Voice: ON", speechOff: "Voice: OFF",
+        heroEyebrow: "Culinary Zero-Waste & Nutrition Workspace",
+        heroTitle: "Snap ingredients, speak ideas, and track calories & freshness in real time",
+        heroDesc: "Combine live camera capture, 7-language voice input & recipe readout, and instant calorie/macro estimates to turn fridge leftovers into balanced meals.",
+        kpiTotalLabel: "Saved Dishes", kpiTotalUnit: "", kpiUrgentLabel: "🔥 Use First", kpiUrgentUnit: "", kpiAvgLabel: "Avg. Calories",
+        studioTitle: "📸 Ingredient Photo & Voice Kitchen Assistant", studioSub: "Snap or upload fridge ingredients, or simply speak to find quick dishes that use expiring items first.",
+        uploadTitle: "Drop or click to upload photo", uploadSub: "Supports JPG / PNG / WEBP — attachable to recipe cards",
+        camTitle: "Live Camera Capture", camSub: "Use your phone or webcam to snap prep & leftovers", btnOpenCam: "Open Camera",
+        btnRemovePhoto: "Remove", btnPhotoCalc: "🔥 Calc Calories & Match", btnPhotoAttach: "✨ Attach to New Dish",
+        scanningMsg: (s) => `🔍 Scanning ingredients in "${s}"...`,
+        scanDoneMsg: "✅ Photo ready! Tap ingredients below to estimate calories or attach to a dish:",
+        liveSnapLabel: "Live Snapshot",
+        voiceBoxTitle: "🎙️ Speak or Type Available Ingredients", ingInputPh: "Say or type ingredients, e.g. egg, tomato, rice, chicken breast",
+        btnVoice: "🎙️ Voice Input", btnListening: "⏹ Listening...", btnSuggest: "Match & Calc", quickPickLabel: "Quick pick:",
+        calcTitle: "🔥 Live Calorie & Macro Analyzer", calcSub: "Instant per-serving kcal and Protein / Carbs / Fat breakdown.",
+        servingsLabel: "Servings", servingOpt: (n) => `${n} serving${n > 1 ? "s" : ""}`,
+        calcIngLabel: "Ingredients to Analyze", calcIngHint: "Comma or space separated", calcIngPh: "e.g. chicken breast, broccoli, sweet potato, olive oil",
+        defaultCalcIng: "white rice, egg, green onion, soy sauce, olive oil",
+        kcalPerServing: "KCAL / SERV", macroProtein: "● Protein", macroCarbs: "● Carbs", macroFat: "● Fat",
+        macroShort: (p, c, f) => `P ${p}g · C ${c}g · F ${f}g`,
+        macroFull: (p, c, f) => `Protein ${p}g · Carbs ${c}g · Fat ${f}g`,
+        dailyNote: (pct, lvl) => `~${pct}% of 2,000 kcal daily reference · ${lvl}`,
+        emptyCalcNote: "Enter ingredients to calculate per-serving calories and macros.",
+        lvlLight: "Light", lvlBalanced: "Balanced", lvlHearty: "Hearty",
+        calcDisclaimer: "* Estimated from typical home portions; actual values vary by oil and portion size.",
+        btnSpeakNut: "🔊 Read Nutrition Aloud",
+        addTitle: "✨ Add Dish & Leftover Log", addSub: "Auto-calculates calories as you type. Attach photos, tag urgency, or dictate cooking notes.",
+        btnVoiceNote: "🎙️ Dictate Notes", fTitleLabel: "Dish Name *", fTitlePh: "e.g. Leftover Rice Omelet, Seared Chicken Bowl",
+        fCatLabel: "Category", fStatusLabel: "Storage / Urgency", fIngLabel: "Main Ingredients", fIngHint: "Comma-separated, auto calories",
+        fIngPh: "e.g. white rice, egg, cabbage, olive oil, soy sauce", fKcalLabel: "Custom kcal", fKcalHint: "Blank = auto", fKcalPh: "Auto-estimating...",
+        formEstLabel: "Est. Calories/Serving: ", formEmptyMacro: "Type ingredients for live Protein / Carbs / Fat",
+        fNotesLabel: "Short Method or Notes (Optional)", fNotesHint: "Heat cues, seasoning, or leftover twists",
+        fNotesPh: "e.g. Loosen cold rice first, high heat stir-fry, splash soy sauce along the wok rim...",
+        photoAttachedHint: "📷 Photo attached to this dish",
+        btnClearForm: "Clear", btnSubmitDish: "Save to Library",
+        libTitle: "📋 Recipe & Leftover Library", libSub: "Tap status badges to cycle urgency · Tap Read Aloud for hands-free cooking · Expand cards to edit notes.",
+        rateLabel: "Speed", btnStopSpeech: "⏹ Stop Audio",
+        filterCatTitle: "Category", filterStatusTitle: "Urgency", filterKcalTitle: "Calories",
+        allCat: "All", allStatus: "All Statuses", allKcal: "Any kcal",
+        kcalLight: "🥗 Light <400", kcalBalanced: "🍽️ Balanced 400–650", kcalHearty: "💪 Hearty >650",
+        cats: { "家常快手": "🍳 Quick Home", "剩食再製": "♻️ Leftover Remix", "烘焙點心": "🥖 Baking & Treats", "異國風味": "🍝 World Cuisine" },
+        statuses: { "": "— None", urgent: "🔥 Use First", fridge_leftover: "🧊 Fridge Leftover", freezer_prep: "❄️ Freezer Prep", pantry_normal: "📦 Pantry Staple", consumed: "✅ Consumed" },
+        statusAddTag: "+ Tag Status", statusNoneName: "None",
+        perServingSmall: "/ serv", btnSpeakCard: "🔊 Read Recipe & kcal", btnCalcCard: "🔥 Inspect Macros",
+        expandNotes: "📝 Show Method / Notes", addNotes: "+ Add cooking notes (optional)",
+        noteEditPh: "Record heat cues, seasoning ratios, or leftover twists...", btnSaveNote: "Save Notes",
+        emptyList: "No dishes match the current filters. Adjust filters or add a new dish above.",
+        libFooterTip: "💡 Click any ingredient tag to search pairings & estimate calories.", btnExport: "Export JSON", btnReset: "Reset Samples",
+        footerText: "Foodie Studio · 7-Language UI & Voice · Stored locally in your browser (inspired by cooklang/pantry, clawic/meal-planner, DedInc/chef-zero-waste)",
+        camModalTitle: "📷 Live Ingredient Camera", btnClose: "✕ Close", camGuide: "Center ingredients inside the frame",
+        btnSwitchCam: "🔄 Flip Camera", btnSnap: "📸 Capture & Analyze",
+        quickIngs: ["egg", "white rice", "chicken breast", "tomato", "cabbage", "tofu", "veggie scraps"],
+        photoTags: ["egg", "white rice", "tomato", "onion", "cabbage", "broccoli", "chicken breast", "tofu", "carrot", "veggie scraps", "cheese", "olive oil"],
+        ideaEmpty: "Enter or speak at least one ingredient to estimate calories and match recipes.",
+        ideaNoMatch: (nut) => `Estimated nutrition: <strong>${nut.kcal} kcal</strong> (P ${nut.p}g / C ${nut.c}g / F ${nut.f}g). No exact match in your library yet — try a quick stir-fry, frittata, or broth noodle!`,
+        ideaHeader: "Recommended Matches (by ingredient hits & urgency)", ideaHits: "Matched: ",
+        speakNoMatch: (k) => `Estimated about ${k} kilocalories. No direct match yet, try a quick stir-fry or omelet.`,
+        speakMatch: (t, k, n) => `Try making ${t}, around ${k} kilocalories per serving. ${n ? "Tip: " + n.slice(0, 90) : ""}`,
+        speakNut: (s, n) => `For ${s} serving${s > 1 ? "s" : ""}, estimated ${n.kcal} kilocalories each: ${n.p} grams protein, ${n.c} grams carbs, and ${n.f} grams fat.`,
+        speakCard: (t, st, n, ings, notes) => `${t}${st ? ", marked " + st : ""}. About ${n.kcal} kilocalories per serving, ${n.p}g protein, ${n.c}g carbs, ${n.f}g fat. Ingredients: ${ings}. ${notes ? "Notes: " + notes : ""}`,
+        tSpeechMuted: "Voice readout is muted. Toggle it on in the top bar.",
+        tNoSpeechSynth: "Speech synthesis is not supported in this browser.",
+        tNoSpeechRec: "Voice recognition is not supported in this browser (try Chrome/Edge/Safari).",
+        tVoicePromptIng: "Speak your ingredients, e.g. egg, tomato, rice",
+        tVoicePromptNote: "Dictate your cooking method or leftover notes",
+        tMicDenied: "Please allow microphone access in your browser.", tMicFail: "Could not hear clearly. Please try again.",
+        tRecognized: (s) => `🎙️ Heard: "${s}"`, tNoteDictated: "🎙️ Notes added via voice",
+        tPhotoDone: "📸 Photo captured!", tPhotoApplied: "Photo & ingredients sent to the form",
+        tPickOnePhoto: "Select at least one ingredient tag", tNeedTitle: "Please enter a dish name",
+        tAdded: (t) => `✨ Added "${t}" to library`,
+        tStatusChanged: (t, l) => `"${t}" marked as ${l}`,
+        tNoteSaved: (t) => `Saved notes for "${t}"`, tDeleted: (t) => `Deleted "${t}"`,
+        tSentCalc: (t) => `Loaded "${t}" into calorie analyzer`, tExported: (n) => `Exported ${n} dishes`,
+        tResetConfirm: "Reset to default sample dishes? Custom entries will be replaced.", tResetDone: "Restored sample dishes",
+        tSpeechOn: "Voice readout enabled", tSpeechOff: "Voice readout muted", tSpeechStopped: "Stopped voice readout",
+        tCamErr: "Cannot access camera. Please check browser permissions.", tNoCam: "Camera unavailable on this device; upload a photo instead.",
+        tBadImg: "Please select a JPG, PNG, or WEBP image.", tBigImg: "Please choose an image under 10MB.",
+        tStorageFull: "Storage full — delete older photo entries first.", tLangSwitched: "Switched to English"
       },
-      {
-        id: "r-scrap-broth-noodle",
-        title: "蔬菜邊角黃金高湯麵",
-        category: "剩食再製",
-        status: "freezer_prep",
-        ingredients: ["蔬菜邊角料", "洋蔥皮", "紅蘿蔔皮", "麵條", "青江菜"],
-        notes: "冷凍累積的洋蔥皮、紅蘿蔔皮與芹菜梗洗淨瀝乾，先入空鍋小火乾焙 2 分鐘去生味，加水微滾慢熬 25 分鐘濾出金黃高湯，直接煮麵加少許鹽就很鮮甜。"
+      ja: {
+        htmlLang: "ja",
+        pageTitle: "Foodie Studio — レシピ発想・カロリー分析・食品ロス削減",
+        brandSub: "写真スキャン · 音声キッチン · カロリー計算 · 食材管理",
+        navStudio: "📸 写真・音声", navCalorie: "🔥 カロリー分析", navAdd: "✨ 料理を追加", navLibrary: "📋 レシピ一覧",
+        speechOn: "音声読上げ：オン", speechOff: "音声読上げ：オフ",
+        heroEyebrow: "Culinary Zero-Waste & Nutrition Workspace",
+        heroTitle: "食材を撮る・話すだけで、カロリーと消費優先度をリアルタイム把握",
+        heroDesc: "カメラ撮影、7言語対応の音声入力と読み上げ、栄養バランス自動計算をひとつに。冷蔵庫の残り物を美味しく無駄なく使い切ります。",
+        kpiTotalLabel: "登録レシピ", kpiTotalUnit: "品", kpiUrgentLabel: "🔥 優先消費", kpiUrgentUnit: "件", kpiAvgLabel: "平均カロリー",
+        studioTitle: "📸 食材カメラ＆音声キッチンアシスタント", studioSub: "写真を撮るか音声で食材を伝えると、優先消費レシピとカロリーを即提案します。",
+        uploadTitle: "写真をドラッグまたは選択", uploadSub: "JPG / PNG / WEBP対応・レシピカードに添付可能",
+        camTitle: "ライブカメラ撮影", camSub: "スマホやPCカメラで食材や残り物をそのまま撮影", btnOpenCam: "カメラを起動",
+        btnRemovePhoto: "削除", btnPhotoCalc: "🔥 カロリー計算＆提案", btnPhotoAttach: "✨ 写真付きで登録",
+        scanningMsg: (s) => `🔍 「${s}」の食材をスキャン中...`,
+        scanDoneMsg: "✅ 写真の準備完了！食材タグを選んでカロリー計算や登録ができます：",
+        liveSnapLabel: "ライブ撮影",
+        voiceBoxTitle: "🎙️ 音声または文字で手元の食材を入力", ingInputPh: "例：卵、トマト、ご飯、鶏むね肉",
+        btnVoice: "🎙️ 音声入力", btnListening: "⏹ 聞き取り中...", btnSuggest: "提案＆計算", quickPickLabel: "よく使う食材：",
+        calcTitle: "🔥 リアルタイム・カロリー＆PFC分析", calcSub: "食材から1人前カロリーとタンパク質・脂質・炭水化物を自動算出。",
+        servingsLabel: "人数", servingOpt: (n) => `${n}人前`,
+        calcIngLabel: "分析する食材", calcIngHint: "カンマまたはスペース区切り", calcIngPh: "例：鶏むね肉、ブロッコリー、さつまいも、オリーブオイル",
+        defaultCalcIng: "ご飯、卵、ねぎ、醤油、オリーブオイル",
+        kcalPerServing: "KCAL / 人前", macroProtein: "● タンパク質 (P)", macroCarbs: "● 炭水化物 (C)", macroFat: "● 脂質 (F)",
+        macroShort: (p, c, f) => `P ${p}g · C ${c}g · F ${f}g`,
+        macroFull: (p, c, f) => `タンパク質 ${p}g · 炭水化物 ${c}g · 脂質 ${f}g`,
+        dailyNote: (pct, lvl) => `1日目安2,000kcalの約${pct}% · 評価：${lvl}`,
+        emptyCalcNote: "食材を入力すると1人前カロリーとPFC比率を計算します。",
+        lvlLight: "ヘルシー", lvlBalanced: "バランス良好", lvlHearty: "しっかり満腹",
+        calcDisclaimer: "* 一般的な家庭量からの概算値です。調理油や分量により変動します。",
+        btnSpeakNut: "🔊 栄養結果を読み上げ",
+        addTitle: "✨ 料理・残り物メモを追加", addSub: "食材入力で自動カロリー計算。写真添付、保存優先度タグ、音声メモにも対応。",
+        btnVoiceNote: "🎙️ 音声で作り方を入力", fTitleLabel: "料理名 *", fTitlePh: "例：冷やご飯の和風チャーハン、トマトチーズオムレツ",
+        fCatLabel: "カテゴリ", fStatusLabel: "保存状態・優先度", fIngLabel: "主な食材", fIngHint: "カンマ区切りで自動計算",
+        fIngPh: "例：ご飯、卵、キャベツ、オリーブオイル、醤油", fKcalLabel: "カロリー手動設定", fKcalHint: "空欄で自動計算", fKcalPh: "自動計算中...",
+        formEstLabel: "推定カロリー（1人前）：", formEmptyMacro: "食材を入力するとPFC比率を自動計算します",
+        fNotesLabel: "簡単な作り方・メモ（任意）", fNotesHint: "火加減・味付け・アレンジのコツ",
+        fNotesPh: "例：冷やご飯をほぐして強火で炒め、鍋肌から醤油を回しかける",
+        photoAttachedHint: "📷 撮影した写真を添付しました",
+        btnClearForm: "クリア", btnSubmitDish: "リストに追加",
+        libTitle: "📋 レシピ＆残り物ライブラリ", libSub: "状態バッジをクリックで切替 · 音声読上げでハンズフリー調理 · カード展開でメモ編集。",
+        rateLabel: "読上げ速度", btnStopSpeech: "⏹ 停止",
+        filterCatTitle: "カテゴリ", filterStatusTitle: "保存・優先度", filterKcalTitle: "カロリー帯",
+        allCat: "すべて", allStatus: "すべての状態", allKcal: "指定なし",
+        kcalLight: "🥗 軽め <400", kcalBalanced: "🍽️ 標準 400–650", kcalHearty: "💪 満腹 >650",
+        cats: { "家常快手": "🍳 時短家庭料理", "剩食再製": "♻️ 残り物リメイク", "烘焙點心": "🥖 ベーカリー", "異國風味": "🍝 世界の料理" },
+        statuses: { "": "— 指定なし", urgent: "🔥 優先消費", fridge_leftover: "🧊 冷蔵残り物", freezer_prep: "❄️ 冷凍ストック", pantry_normal: "📦 常温常備", consumed: "✅ 消費済み" },
+        statusAddTag: "＋ 状態タグ", statusNoneName: "指定なし",
+        perServingSmall: "/ 人前", btnSpeakCard: "🔊 作り方と熱量を読上げ", btnCalcCard: "🔥 栄養詳細",
+        expandNotes: "📝 作り方・メモを開く", addNotes: "＋ 作り方・メモを追加（任意）",
+        noteEditPh: "火加減、味付け、残り物アレンジのメモを記録...", btnSaveNote: "メモを保存",
+        emptyList: "条件に合うレシピがありません。フィルターを調整するか新しく追加してください。",
+        libFooterTip: "💡 食材タグをクリックすると即座にレシピ検索＆カロリー計算できます。", btnExport: "JSON書き出し", btnReset: "サンプルに戻す",
+        footerText: "Foodie Studio · 7言語UI＆音声対応 · データはブラウザ内に保存（参考Skills：cooklang/pantry、clawic/meal-planner、DedInc/chef-zero-waste）",
+        camModalTitle: "📷 食材ライブカメラ", btnClose: "✕ 閉じる", camGuide: "枠内に食材を合わせて撮影してください",
+        btnSwitchCam: "🔄 カメラ切替", btnSnap: "📸 撮影して分析",
+        quickIngs: ["卵", "ご飯", "鶏むね肉", "トマト", "キャベツ", "豆腐", "野菜くず"],
+        photoTags: ["卵", "ご飯", "トマト", "玉ねぎ", "キャベツ", "ブロッコリー", "鶏むね肉", "豆腐", "にんじん", "野菜くず", "チーズ", "オリーブオイル"],
+        ideaEmpty: "食材を1つ以上入力または話すと、カロリー計算とレシピ提案を行います。",
+        ideaNoMatch: (nut) => `推定カロリー：約 <strong>${nut.kcal} kcal</strong>（P ${nut.p}g / C ${nut.c}g / F ${nut.f}g）。一致する登録レシピはまだありません。炒め物やオムレツがおすすめです！`,
+        ideaHeader: "おすすめレシピ（食材一致＆消費優先順）", ideaHits: "一致食材：",
+        speakNoMatch: (k) => `推定カロリーは約${k}キロカロリーです。炒め物やオムレツにするのがおすすめです。`,
+        speakMatch: (t, k, n) => `${t}がおすすめです。1人前およそ${k}キロカロリーです。${n ? "ポイント：" + n.slice(0, 80) : ""}`,
+        speakNut: (s, n) => `${s}人前あたり約${n.kcal}キロカロリー、タンパク質${n.p}グラム、炭水化物${n.c}グラム、脂質${n.f}グラムです。`,
+        speakCard: (t, st, n, ings, notes) => `${t}${st ? "、状態は" + st : ""}。1人前約${n.kcal}キロカロリー。材料は${ings}。${notes ? "作り方メモ：" + notes : ""}`,
+        tSpeechMuted: "音声読上げがオフです。右上のボタンでオンにしてください。",
+        tNoSpeechSynth: "このブラウザは音声読み上げに対応していません。",
+        tNoSpeechRec: "このブラウザは音声認識に対応していません。",
+        tVoicePromptIng: "手元の食材を話してください（例：卵、トマト、ご飯）",
+        tVoicePromptNote: "作り方や火加減のメモを話してください",
+        tMicDenied: "マイクの使用権限を許可してください。", tMicFail: "音声を認識できませんでした。もう一度お試しください。",
+        tRecognized: (s) => `🎙️ 認識結果：「${s}」`, tNoteDictated: "🎙️ 音声メモを追加しました",
+        tPhotoDone: "📸 撮影しました！", tPhotoApplied: "写真と食材をフォームに反映しました",
+        tPickOnePhoto: "食材タグを1つ以上選んでください", tNeedTitle: "料理名を入力してください",
+        tAdded: (t) => `✨ 「${t}」を追加しました`, tStatusChanged: (t, l) => `「${t}」を ${l} に変更しました`,
+        tNoteSaved: (t) => `「${t}」のメモを保存しました`, tDeleted: (t) => `「${t}」を削除しました`,
+        tSentCalc: (t) => `「${t}」をカロリー分析に読み込みました`, tExported: (n) => `${n}件のレシピを書き出しました`,
+        tResetConfirm: "サンプルリストに戻しますか？（追加したデータは上書きされます）", tResetDone: "サンプルに戻しました",
+        tSpeechOn: "音声読上げをオンにしました", tSpeechOff: "音声読上げをオフにしました", tSpeechStopped: "読み上げを停止しました",
+        tCamErr: "カメラを起動できません。ブラウザ権限を確認してください。", tNoCam: "この端末ではカメラを利用できません。",
+        tBadImg: "JPG、PNG、WEBP形式の画像を選択してください。", tBigImg: "10MB以下の画像を選択してください。",
+        tStorageFull: "保存容量が不足しています。", tLangSwitched: "日本語に切り替えました"
       },
-      {
-        id: "r-chicken-bowl",
-        title: "香煎雞胸佐花椰菜地瓜碗",
-        category: "家常快手",
-        status: "pantry_normal",
-        ingredients: ["雞胸肉", "花椰菜", "地瓜", "橄欖油"],
-        notes: "雞胸肉以鹽與黑胡椒抓醃 10 分鐘，中小火每面煎 3 分鐘後關火加蓋餘溫悶熟最嫩不柴；花椰菜梗去粗皮切薄片同炒零浪費。"
+      ko: {
+        htmlLang: "ko",
+        pageTitle: "Foodie Studio — 레시피 영감, 칼로리 분석 및 냉장고 파먹기",
+        brandSub: "사진 스캔 · 음성 주방 · 칼로리 계산 · 잔반 관리",
+        navStudio: "📸 사진·음성", navCalorie: "🔥 칼로리 분석", navAdd: "✨ 요리 추가", navLibrary: "📋 레시피 목록",
+        speechOn: "음성 읽기: 켜짐", speechOff: "음성 읽기: 꺼짐",
+        heroEyebrow: "Culinary Zero-Waste & Nutrition Workspace",
+        heroTitle: "식재료를 찍고 말하면 칼로리와 우선 소비 레시피를 즉시 확인",
+        heroDesc: "실시간 카메라 촬영, 7개 언어 음성 입력 및 낭독, 탄단지·칼로리 자동 계산으로 냉장고 속 남은 재료를 균형 잡힌 한 끼로 바꿔보세요.",
+        kpiTotalLabel: "등록 요리", kpiTotalUnit: "개", kpiUrgentLabel: "🔥 우선 소비", kpiUrgentUnit: "개", kpiAvgLabel: "평균 칼로리",
+        studioTitle: "📸 식재료 카메라 & 음성 주방 도우미", studioSub: "재료를 촬영하거나 말하면 가장 빨리 소비해야 할 요리와 칼로리를 추천합니다.",
+        uploadTitle: "사진 드래그 또는 업로드", uploadSub: "JPG / PNG / WEBP 지원 · 레시피 카드 첨부 가능",
+        camTitle: "실시간 카메라 촬영", camSub: "모바일·웹캠으로 남은 식재료를 바로 촬영하세요", btnOpenCam: "카메라 열기",
+        btnRemovePhoto: "삭제", btnPhotoCalc: "🔥 칼로리 계산 & 추천", btnPhotoAttach: "✨ 사진 첨부해 추가",
+        scanningMsg: (s) => `🔍 "${s}" 식재료를 분석 중...`,
+        scanDoneMsg: "✅ 사진 준비 완료! 아래 식재료를 선택해 칼로리를 계산하거나 등록하세요:",
+        liveSnapLabel: "실시간 촬영",
+        voiceBoxTitle: "🎙️ 음성 또는 텍스트로 식재료 입력", ingInputPh: "예: 계란, 토마토, 밥, 닭가슴살",
+        btnVoice: "🎙️ 음성 입력", btnListening: "⏹ 듣는 중...", btnSuggest: "추천 & 계산", quickPickLabel: "빠른 선택:",
+        calcTitle: "🔥 실시간 칼로리 & 탄단지 분석", calcSub: "입력한 식재료로 1인분 칼로리와 단백질·탄수화물·지방 비율을 자동 계산합니다.",
+        servingsLabel: "인분", servingOpt: (n) => `${n}인분`,
+        calcIngLabel: "분석할 식재료", calcIngHint: "쉼표 또는 공백 구분", calcIngPh: "예: 닭가슴살, 브로콜리, 고구마, 올리브오일",
+        defaultCalcIng: "밥, 계란, 대파, 간장, 올리브오일",
+        kcalPerServing: "KCAL / 인분", macroProtein: "● 단백질", macroCarbs: "● 탄수화물", macroFat: "● 지방",
+        macroShort: (p, c, f) => `단 ${p}g · 탄 ${c}g · 지 ${f}g`,
+        macroFull: (p, c, f) => `단백질 ${p}g · 탄수화물 ${c}g · 지방 ${f}g`,
+        dailyNote: (pct, lvl) => `성인 하루 2,000 kcal 기준 약 ${pct}% · ${lvl}`,
+        emptyCalcNote: "식재료를 입력하면 1인분 칼로리와 탄단지 비율이 계산됩니다.",
+        lvlLight: "가벼운 식사", lvlBalanced: "균형 잡힘", lvlHearty: "든든한 한 끼",
+        calcDisclaimer: "* 일반 가정 1인분 기준 추정치이며 조리유와 양에 따라 달라질 수 있습니다.",
+        btnSpeakNut: "🔊 영양 정보 음성 듣기",
+        addTitle: "✨ 요리 및 남은 재료 기록 추가", addSub: "재료를 입력하면 칼로리가 자동 계산되며 사진 첨부, 우선 소비 태그, 음성 메모를 지원합니다.",
+        btnVoiceNote: "🎙️ 음성으로 메모 입력", fTitleLabel: "요리 이름 *", fTitlePh: "예: 찬밥 계란 볶음밥, 토마토 치즈 프리타타",
+        fCatLabel: "카테고리", fStatusLabel: "보관 상태 / 시급도", fIngLabel: "주요 식재료", fIngHint: "쉼표 구분, 자동 칼로리",
+        fIngPh: "예: 밥, 계란, 양배추, 올리브오일, 간장", fKcalLabel: "직접 칼로리 입력", fKcalHint: "비워두면 자동 계산", fKcalPh: "자동 계산...",
+        formEstLabel: "예상 1인분 칼로리: ", formEmptyMacro: "재료를 입력하면 탄단지가 자동 계산됩니다",
+        fNotesLabel: "간단 조리법 또는 메모 (선택)", fNotesHint: "불 조절, 간 맞추기, 잔반 활용 팁",
+        fNotesPh: "예: 찬밥을 먼저 풀어 센 불에 볶고 팬 가장자리로 간장을 둘러 풍미 살리기",
+        photoAttachedHint: "📷 촬영한 사진이 첨부되었습니다",
+        btnClearForm: "초기화", btnSubmitDish: "목록에 추가",
+        libTitle: "📋 요리 & 남은 식재료 목록", libSub: "상태 배지를 눌러 즉시 전환 · 음성 읽기로 손대지 않고 조리 · 카드 펼쳐 메모 편집.",
+        rateLabel: "속도", btnStopSpeech: "⏹ 읽기 중지",
+        filterCatTitle: "카테고리", filterStatusTitle: "보관·시급도", filterKcalTitle: "칼로리 구간",
+        allCat: "전체", allStatus: "전체 상태", allKcal: "전체 칼로리",
+        kcalLight: "🥗 가볍게 <400", kcalBalanced: "🍽️ 균형 400–650", kcalHearty: "💪 든든 >650",
+        cats: { "家常快手": "🍳 간편 집밥", "剩食再製": "♻️ 남은 재료 활용", "烘焙點心": "🥖 베이킹·간식", "異國風味": "🍝 세계 요리" },
+        statuses: { "": "— 지정 안 함", urgent: "🔥 우선 소비", fridge_leftover: "🧊 냉장 잔반", freezer_prep: "❄️ 냉동 보관", pantry_normal: "📦 상온 상비", consumed: "✅ 소비 완료" },
+        statusAddTag: "+ 상태 태그", statusNoneName: "지정 안 함",
+        perServingSmall: "/ 인분", btnSpeakCard: "🔊 조리법·칼로리 듣기", btnCalcCard: "🔥 영양 보기",
+        expandNotes: "📝 조리법 / 메모 펼치기", addNotes: "+ 조리법 / 메모 추가 (선택)",
+        noteEditPh: "불 조절, 양념 비율, 남은 재료 활용 아이디어를 기록하세요...", btnSaveNote: "메모 저장",
+        emptyList: "선택한 조건에 맞는 요리가 없습니다. 필터를 변경하거나 새 요리를 추가해 보세요.",
+        libFooterTip: "💡 식재료 태그를 클릭하면 바로 추천 검색 및 칼로리 계산으로 연결됩니다.", btnExport: "JSON 백업", btnReset: "기본 예시 복원",
+        footerText: "Foodie Studio · 7개 언어 UI 및 음성 지원 · 데이터는 브라우저에만 저장됩니다",
+        camModalTitle: "📷 식재료 실시간 카메라", btnClose: "✕ 닫기", camGuide: "프레임 안에 식재료를 맞춰 촬영하세요",
+        btnSwitchCam: "🔄 카메라 전환", btnSnap: "📸 촬영 및 분석",
+        quickIngs: ["계란", "밥", "닭가슴살", "토마토", "양배추", "두부", "채소 자투리"],
+        photoTags: ["계란", "밥", "토마토", "양파", "양배추", "브로콜리", "닭가슴살", "두부", "당근", "채소 자투리", "치즈", "올리브오일"],
+        ideaEmpty: "식재료를 하나 이상 입력하거나 말하면 칼로리 계산과 요리 추천을 도와드립니다.",
+        ideaNoMatch: (nut) => `예상 열량 약 <strong>${nut.kcal} kcal</strong> (단 ${nut.p}g / 탄 ${nut.c}g / 지 ${nut.f}g). 일치하는 레시피가 아직 없어요. 볶음이나 오믈렛으로 만들어 보세요!`,
+        ideaHeader: "추천 요리 (식재료 일치 및 시급도 순)", ideaHits: "일치 재료: ",
+        speakNoMatch: (k) => `예상 칼로리는 약 ${k}킬로칼로리입니다. 볶음이나 오믈렛으로 추천합니다.`,
+        speakMatch: (t, k, n) => `${t} 요리를 추천합니다. 1인분 약 ${k}킬로칼로리입니다. ${n ? "팁: " + n.slice(0, 80) : ""}`,
+        speakNut: (s, n) => `${s}인분 기준 1인당 약 ${n.kcal}킬로칼로리, 단백질 ${n.p}그램, 탄수화물 ${n.c}그램, 지방 ${n.f}그램입니다.`,
+        speakCard: (t, st, n, ings, notes) => `${t}${st ? ", 상태는 " + st : ""}. 1인분 약 ${n.kcal}킬로칼로리. 재료는 ${ings}. ${notes ? "메모: " + notes : ""}`,
+        tSpeechMuted: "음성 읽기가 꺼져 있습니다. 상단에서 켜 주세요.",
+        tNoSpeechSynth: "이 브라우저는 음성 읽기를 지원하지 않습니다.",
+        tNoSpeechRec: "이 브라우저는 음성 인식을 지원하지 않습니다.",
+        tVoicePromptIng: "가지고 있는 식재료를 말씀해 주세요 (예: 계란, 토마토, 밥)",
+        tVoicePromptNote: "조리법이나 메모를 말씀해 주세요",
+        tMicDenied: "브라우저 마이크 권한을 허용해 주세요.", tMicFail: "음성이 잘 들리지 않았습니다. 다시 시도해 주세요.",
+        tRecognized: (s) => `🎙️ 인식됨: "${s}"`, tNoteDictated: "🎙️ 음성 메모가 입력되었습니다",
+        tPhotoDone: "📸 촬영 완료!", tPhotoApplied: "사진과 식재료를 입력 폼에 적용했습니다",
+        tPickOnePhoto: "식재료 태그를 1개 이상 선택해 주세요", tNeedTitle: "요리 이름을 입력해 주세요",
+        tAdded: (t) => `✨ "${t}" 요리가 추가되었습니다`, tStatusChanged: (t, l) => `"${t}" 상태가 ${l}(으)로 변경되었습니다`,
+        tNoteSaved: (t) => `"${t}" 메모를 저장했습니다`, tDeleted: (t) => `"${t}" 삭제됨`,
+        tSentCalc: (t) => `"${t}" 칼로리 분석기에 불러왔습니다`, tExported: (n) => `${n}개 요리 백업 완료`,
+        tResetConfirm: "기본 예시 목록으로 복원할까요? 직접 추가한 항목이 덮어씌워집니다.", tResetDone: "예시 목록으로 복원되었습니다",
+        tSpeechOn: "음성 읽기를 켰습니다", tSpeechOff: "음성 읽기를 껐습니다", tSpeechStopped: "음성 읽기를 중지했습니다",
+        tCamErr: "카메라를 열 수 없습니다. 권한 설정을 확인해 주세요.", tNoCam: "카메라를 지원하지 않는 기기입니다.",
+        tBadImg: "JPG, PNG, WEBP 이미지를 선택해 주세요.", tBigImg: "10MB 이하 이미지를 선택해 주세요.",
+        tStorageFull: "저장 공간이 부족합니다.", tLangSwitched: "한국어로 전환되었습니다"
       },
-      {
-        id: "r-vongole",
-        title: "蒜香白酒蛤蜊義大利麵",
-        category: "異國風味",
-        status: "urgent",
-        ingredients: ["義大利麵", "蛤蜊", "蒜頭", "橄欖油"],
-        notes: "煮麵水每公升加 10g 鹽，麵煮至比包裝少 1–2 分鐘；蒜片冷油小火慢煸至淡金黃，蛤蜊開殼即撈出避免縮水，留 2 大匙煮麵澱粉水在鍋中搖勻乳化醬汁。"
+      es: {
+        htmlLang: "es",
+        pageTitle: "Foodie Studio — Recetas, Calorías y Cocina Sin Desperdicio",
+        brandSub: "Escáner Foto · Voz · Calorías · Sobras",
+        navStudio: "📸 Foto y Voz", navCalorie: "🔥 Calorías", navAdd: "✨ Añadir", navLibrary: "📋 Recetario",
+        speechOn: "Voz: SÍ", speechOff: "Voz: NO",
+        heroEyebrow: "Espacio Culinario Cero Desperdicio y Nutrición",
+        heroTitle: "Fotografía ingredientes, pregunta por voz y controla calorías al instante",
+        heroDesc: "Combina cámara en vivo, voz en 7 idiomas y cálculo instantáneo de calorías y macros para transformar sobras en platos equilibrados.",
+        kpiTotalLabel: "Recetas", kpiTotalUnit: "", kpiUrgentLabel: "🔥 Usar Pronto", kpiUrgentUnit: "", kpiAvgLabel: "Media kcal",
+        studioTitle: "📸 Cámara de Ingredientes y Asistente de Voz", studioSub: "Sube o toma una foto, o dicta tus ingredientes para encontrar recetas y priorizar sobras.",
+        uploadTitle: "Arrastra o sube una foto", uploadSub: "JPG / PNG / WEBP — adjuntable a tus recetas",
+        camTitle: "Cámara en Vivo", camSub: "Captura directamente ingredientes y sobras", btnOpenCam: "Abrir Cámara",
+        btnRemovePhoto: "Quitar", btnPhotoCalc: "🔥 Calcular y Sugerir", btnPhotoAttach: "✨ Adjuntar a Receta",
+        scanningMsg: (s) => `🔍 Analizando ingredientes en "${s}"...`,
+        scanDoneMsg: "✅ Foto lista. Selecciona los ingredientes para calcular calorías o guardar:",
+        liveSnapLabel: "Captura en vivo",
+        voiceBoxTitle: "🎙️ Dicta o Escribe tus Ingredientes", ingInputPh: "Ej.: huevo, tomate, arroz, pollo",
+        btnVoice: "🎙️ Dictar", btnListening: "⏹ Escuchando...", btnSuggest: "Sugerir + kcal", quickPickLabel: "Selección rápida:",
+        calcTitle: "🔥 Analizador de Calorías y Macros", calcSub: "Calcula kcal por ración y proporción de Proteína, Carbohidratos y Grasas.",
+        servingsLabel: "Raciones", servingOpt: (n) => `${n} rac.`,
+        calcIngLabel: "Ingredientes a analizar", calcIngHint: "Separados por coma", calcIngPh: "Ej.: pechuga de pollo, brócoli, boniato, aceite de oliva",
+        defaultCalcIng: "arroz, huevo, cebolla, salsa de soja, aceite de oliva",
+        kcalPerServing: "KCAL / RAC", macroProtein: "● Proteína", macroCarbs: "● Carbohidratos", macroFat: "● Grasas",
+        macroShort: (p, c, f) => `P ${p}g · C ${c}g · G ${f}g`,
+        macroFull: (p, c, f) => `Proteína ${p}g · Carbs ${c}g · Grasas ${f}g`,
+        dailyNote: (pct, lvl) => `~${pct}% de referencia diaria (2.000 kcal) · ${lvl}`,
+        emptyCalcNote: "Introduce ingredientes para ver calorías y macros.",
+        lvlLight: "Ligero", lvlBalanced: "Equilibrado", lvlHearty: "Energético",
+        calcDisclaimer: "* Estimación casera aproximada; varía según aceite y porción.",
+        btnSpeakNut: "🔊 Leer Nutrición",
+        addTitle: "✨ Añadir Receta o Registro de Sobras", addSub: "Calcula calorías en vivo. Añade foto, prioridad de consumo o dicta notas.",
+        btnVoiceNote: "🎙️ Dictar Notas", fTitleLabel: "Nombre del plato *", fTitlePh: "Ej.: Arroz salteado de aprovechamiento",
+        fCatLabel: "Categoría", fStatusLabel: "Estado / Urgencia", fIngLabel: "Ingredientes principales", fIngHint: "Separados por coma",
+        fIngPh: "Ej.: arroz, huevo, repollo, aceite de oliva", fKcalLabel: "Kcal manual", fKcalHint: "Vacío = automático", fKcalPh: "Automático...",
+        formEstLabel: "Calorías est./ración: ", formEmptyMacro: "Escribe ingredientes para ver macros",
+        fNotesLabel: "Preparación breve o notas (opcional)", fNotesHint: "Fuego, sazón o ideas de aprovechamiento",
+        fNotesPh: "Ej.: Saltear el arroz frío a fuego vivo y añadir salsa de soja por el borde...",
+        photoAttachedHint: "📷 Foto adjunta a este plato",
+        btnClearForm: "Limpiar", btnSubmitDish: "Guardar en Recetario",
+        libTitle: "📋 Biblioteca de Recetas y Sobras", libSub: "Pulsa el estado para cambiar urgencia · Escucha sin usar manos · Despliega para editar notas.",
+        rateLabel: "Velocidad", btnStopSpeech: "⏹ Detener",
+        filterCatTitle: "Categoría", filterStatusTitle: "Urgencia", filterKcalTitle: "Calorías",
+        allCat: "Todas", allStatus: "Todos", allKcal: "Cualquiera",
+        kcalLight: "🥗 Ligero <400", kcalBalanced: "🍽️ Medio 400–650", kcalHearty: "💪 Alto >650",
+        cats: { "家常快手": "🍳 Cocina rápida", "剩食再製": "♻️ Reaprovechamiento", "烘焙點心": "🥖 Repostería", "異國風味": "🍝 Cocina del mundo" },
+        statuses: { "": "— Ninguno", urgent: "🔥 Usar pronto", fridge_leftover: "🧊 Sobras nevera", freezer_prep: "❄️ Congelador", pantry_normal: "📦 Despensa", consumed: "✅ Consumido" },
+        statusAddTag: "+ Estado", statusNoneName: "Ninguno",
+        perServingSmall: "/ rac", btnSpeakCard: "🔊 Leer receta y kcal", btnCalcCard: "🔥 Ver macros",
+        expandNotes: "📝 Ver notas / pasos", addNotes: "+ Añadir notas (opcional)",
+        noteEditPh: "Anota fuego, condimentos o ideas con sobras...", btnSaveNote: "Guardar",
+        emptyList: "No hay recetas con estos filtros.",
+        libFooterTip: "💡 Haz clic en cualquier ingrediente para buscar combinaciones.", btnExport: "Exportar JSON", btnReset: "Restaurar ejemplos",
+        footerText: "Foodie Studio · Interfaz y voz en 7 idiomas · Guardado local en tu navegador",
+        camModalTitle: "📷 Cámara de Ingredientes", btnClose: "✕ Cerrar", camGuide: "Centra los ingredientes en el marco",
+        btnSwitchCam: "🔄 Cambiar cámara", btnSnap: "📸 Capturar y analizar",
+        quickIngs: ["huevo", "arroz", "pollo", "tomate", "repollo", "tofu", "restos de verdura"],
+        photoTags: ["huevo", "arroz", "tomate", "cebolla", "repollo", "brócoli", "pollo", "tofu", "zanahoria", "restos de verdura", "queso", "aceite de oliva"],
+        ideaEmpty: "Escribe o dicta al menos un ingrediente.",
+        ideaNoMatch: (nut) => `Estimación: <strong>${nut.kcal} kcal</strong> (P ${nut.p}g / C ${nut.c}g / G ${nut.f}g). Aún no hay coincidencia directa; prueba un salteado o tortilla.`,
+        ideaHeader: "Sugerencias (por coincidencia y urgencia)", ideaHits: "Coincide: ",
+        speakNoMatch: (k) => `Aproximadamente ${k} kilocalorías. Prueba un salteado rápido o tortilla.`,
+        speakMatch: (t, k, n) => `Te recomiendo ${t}, unas ${k} kilocalorías por ración. ${n ? "Nota: " + n.slice(0, 80) : ""}`,
+        speakNut: (s, n) => `Para ${s} raciones, unas ${n.kcal} kilocalorías por ración: ${n.p} gramos de proteína, ${n.c} de carbohidratos y ${n.f} de grasa.`,
+        speakCard: (t, st, n, ings, notes) => `${t}${st ? ", estado " + st : ""}. Unas ${n.kcal} kilocalorías. Ingredientes: ${ings}. ${notes ? "Notas: " + notes : ""}`,
+        tSpeechMuted: "La lectura por voz está silenciada.", tNoSpeechSynth: "Tu navegador no soporta lectura por voz.",
+        tNoSpeechRec: "Tu navegador no soporta reconocimiento de voz.",
+        tVoicePromptIng: "Di tus ingredientes, ej.: huevo, tomate, arroz", tVoicePromptNote: "Dicta tus notas de cocina",
+        tMicDenied: "Permite el acceso al micrófono.", tMicFail: "No se escuchó con claridad. Intenta de nuevo.",
+        tRecognized: (s) => `🎙️ Escuchado: "${s}"`, tNoteDictated: "🎙️ Notas añadidas por voz",
+        tPhotoDone: "📸 ¡Foto capturada!", tPhotoApplied: "Foto e ingredientes enviados al formulario",
+        tPickOnePhoto: "Elige al menos un ingrediente", tNeedTitle: "Introduce el nombre del plato",
+        tAdded: (t) => `✨ "${t}" añadido`, tStatusChanged: (t, l) => `"${t}" marcado como ${l}`,
+        tNoteSaved: (t) => `Notas guardadas para "${t}"`, tDeleted: (t) => `"${t}" eliminado`,
+        tSentCalc: (t) => `"${t}" cargado en el calculador`, tExported: (n) => `${n} recetas exportadas`,
+        tResetConfirm: "¿Restaurar los ejemplos predeterminados?", tResetDone: "Ejemplos restaurados",
+        tSpeechOn: "Voz activada", tSpeechOff: "Voz silenciada", tSpeechStopped: "Lectura detenida",
+        tCamErr: "No se puede abrir la cámara.", tNoCam: "Cámara no disponible en este dispositivo.",
+        tBadImg: "Selecciona una imagen JPG, PNG o WEBP.", tBigImg: "La imagen debe pesar menos de 10MB.",
+        tStorageFull: "Almacenamiento lleno.", tLangSwitched: "Idioma cambiado a Español"
       },
-      {
-        id: "r-focaccia",
-        title: "香草佛卡夏麵包",
-        category: "烘焙點心",
-        status: "pantry_normal",
-        ingredients: ["高筋麵粉", "橄欖油", "迷迭香", "海鹽"],
-        notes: "高水合麵糰冷藏低溫發酵 12 小時風味最佳，入爐前手指深壓氣孔淋橄欖油；吃不完切片冷凍，或切丁 160°C 烤脆當濃湯／沙拉麵包丁。"
+      fr: {
+        htmlLang: "fr",
+        pageTitle: "Foodie Studio — Recettes, Calories & Cuisine Anti-Gaspi",
+        brandSub: "Scan Photo · Voix · Calories · Anti-Gaspi",
+        navStudio: "📸 Photo & Voix", navCalorie: "🔥 Calories", navAdd: "✨ Ajouter", navLibrary: "📋 Recettes",
+        speechOn: "Voix : ON", speechOff: "Voix : OFF",
+        heroEyebrow: "Atelier Culinaire Anti-Gaspi & Nutrition",
+        heroTitle: "Photographiez vos ingrédients, parlez et suivez calories et fraîcheur en direct",
+        heroDesc: "Caméra en direct, commande et lecture vocale en 7 langues, calcul instantané des calories et macros pour sublimer vos restes.",
+        kpiTotalLabel: "Recettes", kpiTotalUnit: "", kpiUrgentLabel: "🔥 À consommer", kpiUrgentUnit: "", kpiAvgLabel: "Moy. kcal",
+        studioTitle: "📸 Caméra d'Ingrédients & Assistant Vocal", studioSub: "Prenez une photo ou dictez vos ingrédients pour trouver quoi cuisiner en priorité.",
+        uploadTitle: "Déposer ou choisir une photo", uploadSub: "JPG / PNG / WEBP — joignable aux fiches",
+        camTitle: "Caméra en Direct", camSub: "Capturez vos ingrédients et restes instantanément", btnOpenCam: "Ouvrir la caméra",
+        btnRemovePhoto: "Retirer", btnPhotoCalc: "🔥 Calculer & Associer", btnPhotoAttach: "✨ Joindre à un plat",
+        scanningMsg: (s) => `🔍 Analyse des ingrédients dans « ${s} »...`,
+        scanDoneMsg: "✅ Photo prête ! Sélectionnez les ingrédients pour estimer les calories :",
+        liveSnapLabel: "Capture directe",
+        voiceBoxTitle: "🎙️ Dictez ou saisissez vos ingrédients", ingInputPh: "Ex. : œuf, tomate, riz, poulet",
+        btnVoice: "🎙️ Dicter", btnListening: "⏹ Écoute...", btnSuggest: "Idées + kcal", quickPickLabel: "Accès rapide :",
+        calcTitle: "🔥 Analyseur Calories & Macros", calcSub: "Estimation instantanée des kcal par portion et Protéines / Glucides / Lipides.",
+        servingsLabel: "Portions", servingOpt: (n) => `${n} pers.`,
+        calcIngLabel: "Ingrédients à analyser", calcIngHint: "Séparés par virgule", calcIngPh: "Ex. : poulet, brocoli, patate douce, huile d'olive",
+        defaultCalcIng: "riz, œuf, oignon, sauce soja, huile d'olive",
+        kcalPerServing: "KCAL / PORT", macroProtein: "● Protéines", macroCarbs: "● Glucides", macroFat: "● Lipides",
+        macroShort: (p, c, f) => `P ${p}g · G ${c}g · L ${f}g`,
+        macroFull: (p, c, f) => `Protéines ${p}g · Glucides ${c}g · Lipides ${f}g`,
+        dailyNote: (pct, lvl) => `~${pct}% de l'apport quotidien (2 000 kcal) · ${lvl}`,
+        emptyCalcNote: "Saisissez des ingrédients pour estimer calories et macros.",
+        lvlLight: "Léger", lvlBalanced: "Équilibré", lvlHearty: "Généreux",
+        calcDisclaimer: "* Estimation maison ; varie selon l'huile et les portions.",
+        btnSpeakNut: "🔊 Lire la nutrition",
+        addTitle: "✨ Ajouter un Plat ou un Reste", addSub: "Calories calculées en direct. Ajoutez photo, urgence ou dictez vos notes.",
+        btnVoiceNote: "🎙️ Dicter les notes", fTitleLabel: "Nom du plat *", fTitlePh: "Ex. : Riz sauté anti-gaspi, Omelette tomate",
+        fCatLabel: "Catégorie", fStatusLabel: "Conservation / Urgence", fIngLabel: "Ingrédients principaux", fIngHint: "Séparés par virgule",
+        fIngPh: "Ex. : riz, œuf, chou, huile d'olive", fKcalLabel: "Kcal manuel", fKcalHint: "Vide = auto", fKcalPh: "Auto...",
+        formEstLabel: "Calories est./portion : ", formEmptyMacro: "Saisissez des ingrédients pour voir les macros",
+        fNotesLabel: "Méthode ou notes (optionnel)", fNotesHint: "Cuisson, assaisonnement, idées anti-gaspi",
+        fNotesPh: "Ex. : Saisir à feu vif, déglacer à la sauce soja en fin de cuisson...",
+        photoAttachedHint: "📷 Photo jointe à ce plat",
+        btnClearForm: "Effacer", btnSubmitDish: "Enregistrer",
+        libTitle: "📋 Bibliothèque Recettes & Restes", libSub: "Cliquez le badge pour changer l'urgence · Écoutez les mains libres · Dépliez pour éditer.",
+        rateLabel: "Vitesse", btnStopSpeech: "⏹ Arrêter",
+        filterCatTitle: "Catégorie", filterStatusTitle: "Urgence", filterKcalTitle: "Calories",
+        allCat: "Toutes", allStatus: "Tous", allKcal: "Toutes kcal",
+        kcalLight: "🥗 Léger <400", kcalBalanced: "🍽️ Moyen 400–650", kcalHearty: "💪 Riche >650",
+        cats: { "家常快手": "🍳 Cuisine rapide", "剩食再製": "♻️ Anti-gaspi", "烘焙點心": "🥖 Boulangerie", "異國風味": "🍝 Cuisine du monde" },
+        statuses: { "": "— Aucun", urgent: "🔥 À consommer vite", fridge_leftover: "🧊 Restes frigo", freezer_prep: "❄️ Congélateur", pantry_normal: "📦 Placard", consumed: "✅ Consommé" },
+        statusAddTag: "+ Statut", statusNoneName: "Aucun",
+        perServingSmall: "/ port", btnSpeakCard: "🔊 Lire recette & kcal", btnCalcCard: "🔥 Voir macros",
+        expandNotes: "📝 Voir notes / étapes", addNotes: "+ Ajouter des notes (optionnel)",
+        noteEditPh: "Notez la cuisson, l'assaisonnement ou vos astuces anti-gaspi...", btnSaveNote: "Enregistrer",
+        emptyList: "Aucune recette ne correspond à ces filtres.",
+        libFooterTip: "💡 Cliquez un ingrédient pour lancer une recherche et calculer les calories.", btnExport: "Exporter JSON", btnReset: "Réinitialiser",
+        footerText: "Foodie Studio · Interface & voix en 7 langues · Stockage local dans le navigateur",
+        camModalTitle: "📷 Caméra Ingrédients", btnClose: "✕ Fermer", camGuide: "Placez les ingrédients dans le cadre",
+        btnSwitchCam: "🔄 Inverser caméra", btnSnap: "📸 Capturer et analyser",
+        quickIngs: ["œuf", "riz", "poulet", "tomate", "chou", "tofu", "épluchures"],
+        photoTags: ["œuf", "riz", "tomate", "oignon", "chou", "brocoli", "poulet", "tofu", "carotte", "épluchures", "fromage", "huile d'olive"],
+        ideaEmpty: "Saisissez ou dictez au moins un ingrédient.",
+        ideaNoMatch: (nut) => `Estimation : <strong>${nut.kcal} kcal</strong> (P ${nut.p}g / G ${nut.c}g / L ${nut.f}g). Pas de correspondance directe ; essayez une poêlée ou omelette.`,
+        ideaHeader: "Suggestions (par ingrédients & urgence)", ideaHits: "Ingrédients : ",
+        speakNoMatch: (k) => `Environ ${k} kilocalories estimées. Essayez une poêlée rapide ou une omelette.`,
+        speakMatch: (t, k, n) => `Essayez ${t}, environ ${k} kilocalories par portion. ${n ? "Astuce : " + n.slice(0, 80) : ""}`,
+        speakNut: (s, n) => `Pour ${s} portion${s > 1 ? "s" : ""}, environ ${n.kcal} kilocalories chacune : ${n.p}g de protéines, ${n.c}g de glucides et ${n.f}g de lipides.`,
+        speakCard: (t, st, n, ings, notes) => `${t}${st ? ", statut " + st : ""}. Environ ${n.kcal} kilocalories. Ingrédients : ${ings}. ${notes ? "Notes : " + notes : ""}`,
+        tSpeechMuted: "La lecture vocale est désactivée.", tNoSpeechSynth: "Synthèse vocale non prise en charge.",
+        tNoSpeechRec: "Reconnaissance vocale non prise en charge.",
+        tVoicePromptIng: "Dictez vos ingrédients, ex. : œuf, tomate, riz", tVoicePromptNote: "Dictez vos notes de cuisson",
+        tMicDenied: "Veuillez autoriser le microphone.", tMicFail: "Voix non reconnue. Veuillez réessayer.",
+        tRecognized: (s) => `🎙️ Reconnu : « ${s} »`, tNoteDictated: "🎙️ Notes ajoutées par la voix",
+        tPhotoDone: "📸 Photo capturée !", tPhotoApplied: "Photo et ingrédients transférés au formulaire",
+        tPickOnePhoto: "Sélectionnez au moins un ingrédient", tNeedTitle: "Veuillez saisir un nom de plat",
+        tAdded: (t) => `✨ « ${t} » ajouté`, tStatusChanged: (t, l) => `« ${t} » marqué : ${l}`,
+        tNoteSaved: (t) => `Notes enregistrées pour « ${t} »`, tDeleted: (t) => `« ${t} » supprimé`,
+        tSentCalc: (t) => `« ${t} » chargé dans l'analyseur`, tExported: (n) => `${n} recettes exportées`,
+        tResetConfirm: "Restaurer les exemples par défaut ?", tResetDone: "Exemples restaurés",
+        tSpeechOn: "Lecture vocale activée", tSpeechOff: "Lecture vocale désactivée", tSpeechStopped: "Lecture arrêtée",
+        tCamErr: "Impossible d'ouvrir la caméra.", tNoCam: "Caméra indisponible sur cet appareil.",
+        tBadImg: "Choisissez une image JPG, PNG ou WEBP.", tBigImg: "L'image doit faire moins de 10 Mo.",
+        tStorageFull: "Espace de stockage plein.", tLangSwitched: "Langue changée en Français"
+      },
+      it: {
+        htmlLang: "it",
+        pageTitle: "Foodie Studio — Ricette, Calorie e Cucina Anti-Spreco",
+        brandSub: "Foto Scan · Voce · Calorie · Anti-Spreco",
+        navStudio: "📸 Foto e Voce", navCalorie: "🔥 Calorie", navAdd: "✨ Aggiungi", navLibrary: "📋 Ricettario",
+        speechOn: "Voce: ON", speechOff: "Voce: OFF",
+        heroEyebrow: "Studio Culinario Anti-Spreco e Nutrizione",
+        heroTitle: "Scatta gli ingredienti, chiedi a voce e monitora calorie e freschezza in tempo reale",
+        heroDesc: "Fotocamera dal vivo, comandi e lettura vocale in 7 lingue, calcolo immediato di calorie e macro per valorizzare ogni avanzo in frigo.",
+        kpiTotalLabel: "Ricette", kpiTotalUnit: "", kpiUrgentLabel: "🔥 Da usare subito", kpiUrgentUnit: "", kpiAvgLabel: "Media kcal",
+        studioTitle: "📸 Fotocamera Ingredienti e Assistente Vocale", studioSub: "Scatta o carica una foto, oppure parla per trovare ricette veloci e consumare gli avanzi.",
+        uploadTitle: "Trascina o carica una foto", uploadSub: "JPG / PNG / WEBP — allegabile alle schede",
+        camTitle: "Fotocamera Live", camSub: "Inquadra subito ingredienti e avanzi dal telefono o PC", btnOpenCam: "Apri Fotocamera",
+        btnRemovePhoto: "Rimuovi", btnPhotoCalc: "🔥 Calcola e Abbina", btnPhotoAttach: "✨ Allega a Ricetta",
+        scanningMsg: (s) => `🔍 Analisi ingredienti in "${s}"...`,
+        scanDoneMsg: "✅ Foto pronta! Tocca gli ingredienti per calcolare le calorie o salvare:",
+        liveSnapLabel: "Scatto live",
+        voiceBoxTitle: "🎙️ Detta o Scrivi gli Ingredienti", ingInputPh: "Es.: uovo, pomodoro, riso, petto di pollo",
+        btnVoice: "🎙️ Voce", btnListening: "⏹ Ascolto...", btnSuggest: "Abbina + kcal", quickPickLabel: "Scelta rapida:",
+        calcTitle: "🔥 Analisi Calorie e Macronutrienti", calcSub: "Stima immediata delle kcal per porzione e di Proteine / Carboidrati / Grassi.",
+        servingsLabel: "Porzioni", servingOpt: (n) => `${n} porz.`,
+        calcIngLabel: "Ingredienti da analizzare", calcIngHint: "Separati da virgola", calcIngPh: "Es.: petto di pollo, broccoli, patata dolce, olio d'oliva",
+        defaultCalcIng: "riso, uovo, cipolla, salsa di soia, olio d'oliva",
+        kcalPerServing: "KCAL / PORZ", macroProtein: "● Proteine", macroCarbs: "● Carboidrati", macroFat: "● Grassi",
+        macroShort: (p, c, f) => `P ${p}g · C ${c}g · G ${f}g`,
+        macroFull: (p, c, f) => `Proteine ${p}g · Carboidrati ${c}g · Grassi ${f}g`,
+        dailyNote: (pct, lvl) => `~${pct}% del fabbisogno giornaliero (2.000 kcal) · ${lvl}`,
+        emptyCalcNote: "Inserisci ingredienti per calcolare calorie e macronutrienti.",
+        lvlLight: "Leggero", lvlBalanced: "Equilibrato", lvlHearty: "Sostanzioso",
+        calcDisclaimer: "* Stima casalinga per porzione; può variare in base a olio e dosi.",
+        btnSpeakNut: "🔊 Leggi Valori Nutrizionali",
+        addTitle: "✨ Aggiungi Ricetta o Avanzo", addSub: "Calcolo calorie automatico. Allega foto, segna l'urgenza o detta le note di cottura.",
+        btnVoiceNote: "🎙️ Detta Note", fTitleLabel: "Nome del piatto *", fTitlePh: "Es.: Frittata di pomodori e avanzi, Riso saltato",
+        fCatLabel: "Categoria", fStatusLabel: "Conservazione / Urgenza", fIngLabel: "Ingredienti principali", fIngHint: "Separati da virgola",
+        fIngPh: "Es.: riso, uovo, cavolo, olio d'oliva", fKcalLabel: "Kcal manuale", fKcalHint: "Vuoto = auto", fKcalPh: "Calcolo auto...",
+        formEstLabel: "Calorie stimate/porz.: ", formEmptyMacro: "Inserisci ingredienti per calcolare i macro",
+        fNotesLabel: "Procedimento breve o note (opzionale)", fNotesHint: "Fiamma, condimento o idee anti-spreco",
+        fNotesPh: "Es.: Manteca la pasta in padella con acqua di cottura per un'emulsione cremosa...",
+        photoAttachedHint: "📷 Foto allegata a questa ricetta",
+        btnClearForm: "Pulisci", btnSubmitDish: "Salva nel Ricettario",
+        libTitle: "📋 Archivio Ricette e Avanzi", libSub: "Tocca il badge per cambiare stato · Ascolta a mani libere · Apri la scheda per modificare le note.",
+        rateLabel: "Velocità", btnStopSpeech: "⏹ Ferma audio",
+        filterCatTitle: "Categoria", filterStatusTitle: "Urgenza", filterKcalTitle: "Calorie",
+        allCat: "Tutte", allStatus: "Tutti", allKcal: "Tutte kcal",
+        kcalLight: "🥗 Leggero <400", kcalBalanced: "🍽️ Medio 400–650", kcalHearty: "💪 Ricco >650",
+        cats: { "家常快手": "🍳 Cucina veloce", "剩食再製": "♻️ Cucina anti-spreco", "烘焙點心": "🥖 Dolci e forno", "異國風味": "🍝 Cucina dal mondo" },
+        statuses: { "": "— Nessuno", urgent: "🔥 Da usare subito", fridge_leftover: "🧊 Avanzi in frigo", freezer_prep: "❄️ Nel freezer", pantry_normal: "📦 Dispensa", consumed: "✅ Consumato" },
+        statusAddTag: "+ Stato", statusNoneName: "Nessuno",
+        perServingSmall: "/ porz", btnSpeakCard: "🔊 Leggi ricetta e kcal", btnCalcCard: "🔥 Vedi macro",
+        expandNotes: "📝 Apri note / cottura", addNotes: "+ Aggiungi note (opzionale)",
+        noteEditPh: "Annota fiamma, dosi o varianti anti-spreco...", btnSaveNote: "Salva note",
+        emptyList: "Nessuna ricetta corrisponde ai filtri selezionati.",
+        libFooterTip: "💡 Tocca un ingrediente per cercare abbinamenti e calcolare le calorie.", btnExport: "Esporta JSON", btnReset: "Ripristina esempi",
+        footerText: "Foodie Studio · Interfaccia e voce in 7 lingue · Salvato localmente nel browser",
+        camModalTitle: "📷 Fotocamera Ingredienti", btnClose: "✕ Chiudi", camGuide: "Inquadra gli ingredienti nel riquadro",
+        btnSwitchCam: "🔄 Cambia camera", btnSnap: "📸 Scatta e analizza",
+        quickIngs: ["uovo", "riso", "petto di pollo", "pomodoro", "cavolo", "tofu", "scarti di verdure"],
+        photoTags: ["uovo", "riso", "pomodoro", "cipolla", "cavolo", "broccoli", "petto di pollo", "tofu", "carota", "scarti di verdure", "formaggio", "olio d'oliva"],
+        ideaEmpty: "Inserisci o pronuncia almeno un ingrediente.",
+        ideaNoMatch: (nut) => `Stima: <strong>${nut.kcal} kcal</strong> (P ${nut.p}g / C ${nut.c}g / G ${nut.f}g). Nessuna corrispondenza diretta; prova una frittata o un salto in padella!`,
+        ideaHeader: "Abbinamenti consigliati (per ingredienti e urgenza)", ideaHits: "Abbinati: ",
+        speakNoMatch: (k) => `Circa ${k} chilocalorie stimate. Prova una frittata veloce o un salto in padella.`,
+        speakMatch: (t, k, n) => `Ti consiglio ${t}, circa ${k} chilocalorie a porzione. ${n ? "Consiglio: " + n.slice(0, 80) : ""}`,
+        speakNut: (s, n) => `Per ${s} porzioni, circa ${n.kcal} chilocalorie ciascuna: ${n.p} grammi di proteine, ${n.c} di carboidrati e ${n.f} di grassi.`,
+        speakCard: (t, st, n, ings, notes) => `${t}${st ? ", stato " + st : ""}. Circa ${n.kcal} chilocalorie. Ingredienti: ${ings}. ${notes ? "Note: " + notes : ""}`,
+        tSpeechMuted: "La lettura vocale è disattivata.", tNoSpeechSynth: "Sintesi vocale non supportata dal browser.",
+        tNoSpeechRec: "Riconoscimento vocale non supportato dal browser.",
+        tVoicePromptIng: "Pronuncia gli ingredienti, es.: uovo, pomodoro, riso", tVoicePromptNote: "Detta le note di preparazione",
+        tMicDenied: "Consenti l'accesso al microfono.", tMicFail: "Audio non chiaro. Riprova.",
+        tRecognized: (s) => `🎙️ Riconosciuto: "${s}"`, tNoteDictated: "🎙️ Note aggiunte a voce",
+        tPhotoDone: "📸 Foto scattata!", tPhotoApplied: "Foto e ingredienti inseriti nel modulo",
+        tPickOnePhoto: "Seleziona almeno un ingrediente", tNeedTitle: "Inserisci il nome del piatto",
+        tAdded: (t) => `✨ "${t}" salvato nel ricettario`, tStatusChanged: (t, l) => `"${t}" impostato su ${l}`,
+        tNoteSaved: (t) => `Note salvate per "${t}"`, tDeleted: (t) => `"${t}" eliminato`,
+        tSentCalc: (t) => `"${t}" caricato nell'analizzatore`, tExported: (n) => `${n} ricette esportate`,
+        tResetConfirm: "Ripristinare le ricette di esempio?", tResetDone: "Esempi ripristinati",
+        tSpeechOn: "Voce attivata", tSpeechOff: "Voce disattivata", tSpeechStopped: "Lettura interrotta",
+        tCamErr: "Impossibile aprire la fotocamera.", tNoCam: "Fotocamera non disponibile.",
+        tBadImg: "Scegli un'immagine JPG, PNG o WEBP.", tBigImg: "L'immagine deve essere inferiore a 10MB.",
+        tStorageFull: "Memoria piena.", tLangSwitched: "Lingua cambiata in Italiano"
       }
+    };
+
+    // Multilingual Nutrition DB (7 languages per ingredient!)
+    const NUTRITION_DB = [
+      { keys: ["白飯", "隔夜白飯", "冷飯", "米飯", "rice", "white rice", "ご飯", "白米", "밥", "흰밥", "arroz", "riz", "riso"], kcal: 240, p: 4.5, c: 53, f: 0.4 },
+      { keys: ["糙米", "brown rice", "玄米", "현미", "arroz integral", "riz complet", "riso integrale"], kcal: 215, p: 5, c: 45, f: 1.8 },
+      { keys: ["義大利麵", "義麵", "pasta", "spaghetti", "パスタ", "파스타", "pâtes", "spagetti"], kcal: 290, p: 10, c: 58, f: 1.5 },
+      { keys: ["麵條", "烏龍麵", "麵", "noodle", "noodles", "udon", "麺", "うどん", "면", "국수", "fideos", "nouilles", "tagliatelle"], kcal: 260, p: 9, c: 52, f: 1.2 },
+      { keys: ["燕麥", "燕麥片", "oats", "oatmeal", "オートミール", "오트밀", "avena", "avoine", "avena"], kcal: 190, p: 6.5, c: 33, f: 3.5 },
+      { keys: ["高筋麵粉", "麵粉", "flour", "小麦粉", "밀가루", "harina", "farine", "farina"], kcal: 220, p: 7, c: 46, f: 0.8 },
+      { keys: ["吐司", "麵包", "佛卡夏", "bread", "toast", "focaccia", "パン", "빵", "pan", "pain", "pane"], kcal: 185, p: 6, c: 34, f: 2.8 },
+      { keys: ["地瓜", "番薯", "sweet potato", "さつまいも", "고구마", "boniato", "batata", "patate douce", "patata dolce"], kcal: 140, p: 2, c: 33, f: 0.2 },
+      { keys: ["馬鈴薯", "洋芋", "potato", "じゃがいも", "감자", "patata", "papa", "pomme de terre"], kcal: 95, p: 2.2, c: 21, f: 0.1 },
+      { keys: ["南瓜", "pumpkin", "かぼちゃ", "호박", "calabaza", "potiron", "zucca"], kcal: 65, p: 1.5, c: 15, f: 0.2 },
+      { keys: ["雞蛋", "蛋", "egg", "eggs", "卵", "たまご", "계란", "달걀", "huevo", "huevos", "oeuf", "œuf", "uovo", "uova"], kcal: 145, p: 12.5, c: 1.1, f: 10 },
+      { keys: ["雞胸肉", "雞胸", "chicken breast", "chicken", "鶏むね肉", "鶏肉", "닭가슴살", "닭고기", "pechuga de pollo", "pollo", "poulet", "petto di pollo"], kcal: 165, p: 31, c: 0, f: 3.6 },
+      { keys: ["雞腿肉", "雞腿", "chicken thigh", "鶏もも肉", "닭다리", "muslo de pollo", "cuisse de poulet", "coscia di pollo"], kcal: 210, p: 24, c: 0, f: 12 },
+      { keys: ["豬肉", "培根", "香腸", "pork", "bacon", "豚肉", "돼지고기", "cerdo", "porc", "maiale"], kcal: 235, p: 19, c: 0.5, f: 17 },
+      { keys: ["牛肉", "牛腱", "beef", "牛肉", "소고기", "ternera", "res", "bœuf", "boeuf", "manzo"], kcal: 215, p: 25, c: 0, f: 12 },
+      { keys: ["鮭魚", "鯖魚", "魚", "salmon", "fish", "サーモン", "鮭", "연어", "생선", "salmón", "pescado", "saumon", "poisson", "salmone", "pesce"], kcal: 210, p: 22, c: 0, f: 13 },
+      { keys: ["蛤蜊", "文蛤", "clam", "clams", "あさり", "바지락", "조개", "almejas", "palourdes", "vongole"], kcal: 75, p: 13, c: 2.5, f: 1 },
+      { keys: ["蝦仁", "蝦", "shrimp", "prawn", "えび", "새우", "gambas", "camarón", "crevettes", "gamberi"], kcal: 95, p: 20, c: 0.5, f: 1 },
+      { keys: ["板豆腐", "豆腐", "tofu", "豆腐", "두부"], kcal: 110, p: 11, c: 3, f: 6 },
+      { keys: ["起司", "乳酪", "cheese", "parmesan", "チーズ", "치즈", "queso", "fromage", "formaggio", "parmigiano"], kcal: 115, p: 7, c: 1, f: 9.5 },
+      { keys: ["牛奶", "鮮奶", "milk", "牛乳", "우유", "leche", "lait", "latte"], kcal: 125, p: 6.5, c: 10, f: 6.5 },
+      { keys: ["番茄", "tomato", "tomatoes", "トマト", "토마토", "tomate", "tomates", "pomodoro", "pomodori"], kcal: 30, p: 1.3, c: 6.5, f: 0.3 },
+      { keys: ["洋蔥", "onion", "玉ねぎ", "양파", "cebolla", "oignon", "cipolla"], kcal: 35, p: 1, c: 8, f: 0.1 },
+      { keys: ["高麗菜", "白菜", "cabbage", "キャベツ", "양배추", "repollo", "col", "chou", "cavolo"], kcal: 35, p: 1.8, c: 7.5, f: 0.2 },
+      { keys: ["花椰菜", "青花菜", "broccoli", "ブロッコリー", "브로콜리", "brócoli", "brocoli"], kcal: 40, p: 3.2, c: 7, f: 0.4 },
+      { keys: ["青江菜", "空心菜", "菠菜", "青菜", "spinach", "greens", "bok choy", "青梗菜", "ほうれん草", "시금치", "청경채", "espinaca", "épinards", "spinaci"], kcal: 28, p: 2.5, c: 4.5, f: 0.3 },
+      { keys: ["紅蘿蔔", "胡蘿蔔", "carrot", "にんじん", "당근", "zanahoria", "carotte", "carota"], kcal: 35, p: 0.8, c: 8, f: 0.2 },
+      { keys: ["香菇", "杏鮑菇", "蘑菇", "mushroom", "きのこ", "버섯", "champiñón", "champignon", "funghi"], kcal: 35, p: 3, c: 6, f: 0.3 },
+      { keys: ["青蔥", "蔥", "蒜頭", "大蒜", "薑", "迷迭香", "garlic", "green onion", "scallion", "ginger", "rosemary", "ねぎ", "にんにく", "대파", "마늘", "ajo", "romero", "ail", "romarin", "aglio", "rosmarino"], kcal: 12, p: 0.4, c: 2.5, f: 0.1 },
+      { keys: ["蔬菜邊角料", "洋蔥皮", "菜梗", "邊角料", "veggie scraps", "vegetable scraps", "scraps", "野菜くず", "채소 자투리", "restos de verdura", "épluchures", "scarti di verdure"], kcal: 22, p: 1, c: 4.5, f: 0.1 },
+      { keys: ["香蕉", "蘋果", "banana", "apple", "バナナ", "바나나", "plátano", "banane"], kcal: 95, p: 1, c: 24, f: 0.3 },
+      { keys: ["酪梨", "avocado", "アボカド", "아보카도", "aguacate", "avocat"], kcal: 160, p: 2, c: 8.5, f: 14.5 },
+      { keys: ["橄欖油", "沙拉油", "奶油", "olive oil", "oil", "butter", "オリーブオイル", "バター", "올리브오일", "버터", "aceite de oliva", "aceite", "huile d'olive", "beurre", "olio d'oliva", "olio", "burro"], kcal: 90, p: 0, c: 0, f: 10 },
+      { keys: ["醬油", "海鹽", "鹽", "胡椒", "soy sauce", "salt", "sea salt", "醤油", "塩", "간장", "소금", "salsa de soja", "sal", "sauce soja", "sel", "salsa di soia", "sale"], kcal: 12, p: 0.8, c: 2, f: 0 },
+      { keys: ["咖哩塊", "咖哩", "curry", "カレー", "카레"], kcal: 125, p: 2, c: 11, f: 8 }
     ];
 
-    /* ---------- Nutrition Estimation Engine ---------- */
+    // 7-language localized built-in demo recipes
+    const DEMO_LOCALIZED = {
+      "r-leftover-fried-rice": {
+        category: "剩食再製", status: "urgent",
+        locales: {
+          "zh-TW": { title: "隔夜飯日式炒飯", ingredients: ["白飯", "雞蛋", "青蔥", "醬油", "橄欖油"], notes: "隔夜冷藏白飯水分較少最易炒鬆；先下蛋液半熟即入飯大火快炒，起鍋前沿鍋邊嗆一圈醬油與白胡椒最香，可順手清掉冰箱剩餘高麗菜絲或火腿丁。" },
+          en: { title: "Leftover Rice Japanese Fried Rice", ingredients: ["white rice", "egg", "green onion", "soy sauce", "olive oil"], notes: "Day-old chilled rice separates easily. Stir-fry over high heat right as eggs begin to set, splash soy sauce along the hot wok rim for aroma, and toss in any leftover veggies." },
+          ja: { title: "冷やご飯の和風チャーハン", ingredients: ["ご飯", "卵", "ねぎ", "醤油", "オリーブオイル"], notes: "冷やご飯は水分が少なくパラパラに仕上がります。卵が半熟のうちにご飯を入れて強火で炒め、仕上げに鍋肌から醤油を回しかけると香ばしく仕上がります。" },
+          ko: { title: "찬밥 일본식 계란 볶음밥", ingredients: ["밥", "계란", "대파", "간장", "올리브오일"], notes: "냉장 보관한 찬밥은 수분이 적어 고슬고슬하게 볶입니다. 계란이 반숙일 때 밥을 넣어 센 불에 볶고, 팬 가장자리로 간장을 둘러 불향을 살려보세요." },
+          es: { title: "Arroz Salteado de Aprovechamiento", ingredients: ["arroz", "huevo", "cebolla", "salsa de soja", "aceite de oliva"], notes: "El arroz frío del día anterior queda suelto al instante. Saltea a fuego vivo cuando el huevo esté semicuajado y añade salsa de soja por el borde de la sartén." },
+          fr: { title: "Riz Sauté Anti-Gaspi à la Japonaise", ingredients: ["riz", "œuf", "oignon", "sauce soja", "huile d'olive"], notes: "Le riz froid de la veille se détache parfaitement. Saisissez à feu vif dès que l'œuf prend et déglacez avec la sauce soja sur le bord chaud de la poêle." },
+          it: { title: "Riso Saltato Anti-Spreco", ingredients: ["riso", "uovo", "cipolla", "salsa di soia", "olio d'oliva"], notes: "Il riso avanzato dal giorno prima resta ben sgranato. Salta a fiamma viva appena l'uovo si rapprende e sfuma con salsa di soia sul bordo caldo della padella." }
+        }
+      },
+      "r-tomato-frittata": {
+        category: "家常快手", status: "fridge_leftover",
+        locales: {
+          "zh-TW": { title: "番茄起司烘蛋", ingredients: ["雞蛋", "番茄", "洋蔥", "起司", "橄欖油"], notes: "洋蔥先中火炒軟出甜味，番茄去籽略炒收水後倒入蛋液，轉小火加蓋悶 5 分鐘至邊緣微焦、中心滑嫩，撒上剩餘起司邊角利用餘溫融化。" },
+          en: { title: "Tomato & Cheese Frittata", ingredients: ["egg", "tomato", "onion", "cheese", "olive oil"], notes: "Sweat onions gently until sweet, cook down tomatoes to remove excess water, pour in beaten eggs, cover on low heat for 5 min, and melt leftover cheese off heat." },
+          ja: { title: "トマトとチーズのフリッタータ", ingredients: ["卵", "トマト", "玉ねぎ", "チーズ", "オリーブオイル"], notes: "玉ねぎを甘みが出るまで炒め、トマトの水分を飛ばしてから卵液を投入。弱火で蓋をして5分蒸し焼きにし、余熱でチーズを溶かします。" },
+          ko: { title: "토마토 치즈 프리타타", ingredients: ["계란", "토마토", "양파", "치즈", "올리브오일"], notes: "양파를 중불에서 달큰하게 볶고 토마토 수분을 날린 뒤 계란물을 부어 약불 뚜껑 덮고 5분 익혀주세요. 남은 치즈 자투리는 잔열로 녹이면 딱 좋습니다." },
+          es: { title: "Frittata de Tomate y Queso", ingredients: ["huevo", "tomate", "cebolla", "queso", "aceite de oliva"], notes: "Pocha la cebolla hasta dorar suavemente, reduce el agua del tomate, vierte el huevo y cuece tapado a fuego suave 5 min; funde restos de queso con el calor residual." },
+          fr: { title: "Frittata Tomate & Fromage", ingredients: ["œuf", "tomate", "oignon", "fromage", "huile d'olive"], notes: "Faites suer l'oignon, réduisez l'eau des tomates, versez les œufs battus et couvrez 5 min à feu doux. Faites fondre vos restes de fromage hors du feu." },
+          it: { title: "Frittata di Pomodoro e Formaggio", ingredients: ["uovo", "pomodoro", "cipolla", "formaggio", "olio d'oliva"], notes: "Stufa la cipolla finché dolce, asciuga i pomodori, versa le uova sbattute e cuoci coperto a fiamma dolce per 5 minuti; sciogli gli avanzi di formaggio a fuoco spento." }
+        }
+      },
+      "r-scrap-broth-noodle": {
+        category: "剩食再製", status: "freezer_prep",
+        locales: {
+          "zh-TW": { title: "蔬菜邊角黃金高湯麵", ingredients: ["蔬菜邊角料", "洋蔥", "紅蘿蔔", "麵條", "青江菜"], notes: "冷凍累積的洋蔥皮、紅蘿蔔皮與芹菜梗洗淨瀝乾，先入空鍋小火乾焙 2 分鐘去生味，加水微滾慢熬 25 分鐘濾出金黃高湯，直接煮麵加少許鹽就很鮮甜。" },
+          en: { title: "Golden Veggie-Scrap Broth Noodles", ingredients: ["veggie scraps", "onion", "carrot", "noodles", "greens"], notes: "Dry-toast washed frozen onion skins, carrot peels, and stems for 2 min to deepen aroma, simmer gently 25 min, strain golden broth, and cook noodles right inside." },
+          ja: { title: "野菜くずの黄金だし麺", ingredients: ["野菜くず", "玉ねぎ", "にんじん", "麺", "青梗菜"], notes: "冷凍保存した玉ねぎの皮や人参の皮を乾煎り2分で香ばしくし、水を加えて25分弱火で煮出すと甘みたっぷりの黄金スープに。" },
+          ko: { title: "채소 자투리 황금 육수 국수", ingredients: ["채소 자투리", "양파", "당근", "국수", "청경채"], notes: "냉동해 둔 양파 껍질과 당근 껍질을 마른 냄비에 2분 덖어 풋내를 날린 뒤 물을 붓고 25분 끓여 육수를 내면 깊은 감칠맛이 납니다." },
+          es: { title: "Fideos en Caldo Dorado de Aprovechamiento", ingredients: ["restos de verdura", "cebolla", "zanahoria", "fideos", "espinaca"], notes: "Tuesta en seco 2 min las pieles limpias de cebolla y zanahoria, hierve a fuego lento 25 min, cuela el caldo dorado y cuece los fideos." },
+          fr: { title: "Nouilles au Bouillon Doré d'Épluchures", ingredients: ["épluchures", "oignon", "carotte", "nouilles", "épinards"], notes: "Torréfiez à sec 2 min les pelures propres d'oignon et de carotte, laissez frémir 25 min, filtrez ce bouillon doré et cuisez vos nouilles dedans." },
+          it: { title: "Tagliolini in Brodo Dorato di Scarti", ingredients: ["scarti di verdure", "cipolla", "carota", "tagliatelle", "spinaci"], notes: "Tosta a secco per 2 min bucce pulite di cipolla e carota, sobbolli 25 min per un brodo dorato naturale e cuoci direttamente la pasta." }
+        }
+      },
+      "r-chicken-bowl": {
+        category: "家常快手", status: "pantry_normal",
+        locales: {
+          "zh-TW": { title: "香煎雞胸佐花椰菜地瓜碗", ingredients: ["雞胸肉", "花椰菜", "地瓜", "橄欖油"], notes: "雞胸肉以鹽與黑胡椒抓醃 10 分鐘，中小火每面煎 3 分鐘後關火加蓋餘溫悶熟最嫩不柴；花椰菜梗去粗皮切薄片同炒零浪費。" },
+          en: { title: "Seared Chicken, Broccoli & Sweet Potato Bowl", ingredients: ["chicken breast", "broccoli", "sweet potato", "olive oil"], notes: "Sear seasoned chicken breast 3 min per side on medium-low, then turn off heat and cover to finish juicy. Peel and thinly slice broccoli stems to sauté zero-waste." },
+          ja: { title: "鶏むね肉とブロッコリーのさつまいもボウル", ingredients: ["鶏むね肉", "ブロッコリー", "さつまいも", "オリーブオイル"], notes: "鶏むね肉は中弱火で片面3分ずつ焼き、火を止めて蓋をし余熱で仕上げるとしっとり。ブロッコリーの茎も皮をむいて一緒に炒めます。" },
+          ko: { title: "닭가슴살 브로콜리 고구마 볼", ingredients: ["닭가슴살", "브로콜리", "고구마", "올리브오일"], notes: "닭가슴살을 중약불에 앞뒤 3분씩 굽고 불을 끈 뒤 뚜껑을 덮어 잔열로 익히면 촉촉합니다. 브로콜리 줄기도 껍질을 벗겨 함께 볶아보세요." },
+          es: { title: "Bol de Pollo, Brócoli y Boniato", ingredients: ["pechuga de pollo", "brócoli", "boniato", "aceite de oliva"], notes: "Dora la pechuga 3 min por lado a fuego medio-bajo y termina tapada fuera del fuego para mantenerla jugosa. Aprovecha el tallo del brócoli pelado en láminas." },
+          fr: { title: "Bol Poulet Poêlé, Brocoli & Patate Douce", ingredients: ["poulet", "brocoli", "patate douce", "huile d'olive"], notes: "Saisissez le poulet 3 min par face à feu moyen-doux puis laissez reposer à couvert hors du feu. Émincez les tiges de brocoli pelées pour zéro déchet." },
+          it: { title: "Bowl di Pollo, Broccoli e Patata Dolce", ingredients: ["petto di pollo", "broccoli", "patata dolce", "olio d'oliva"], notes: "Rosola il petto di pollo 3 min per lato a fiamma dolce e lascia riposare coperto a fuoco spento per restare succoso. Usa anche i gambi dei broccoli pelati." }
+        }
+      },
+      "r-vongole": {
+        category: "異國風味", status: "urgent",
+        locales: {
+          "zh-TW": { title: "蒜香白酒蛤蜊義大利麵", ingredients: ["義大利麵", "蛤蜊", "蒜頭", "橄欖油"], notes: "煮麵水每公升加 10g 鹽，麵煮至比包裝少 1–2 分鐘；蒜片冷油小火慢煸至淡金黃，蛤蜊開殼即撈出避免縮水，留 2 大匙煮麵澱粉水在鍋中搖勻乳化醬汁。" },
+          en: { title: "Spaghetti alle Vongole (Garlic Clam Pasta)", ingredients: ["pasta", "clams", "garlic", "olive oil"], notes: "Salt pasta water 10 g/L and pull pasta 1–2 min early. Gently infuse garlic in cool olive oil, remove clams as they open, and toss pasta in the pan with starchy water to emulsify." },
+          ja: { title: "ボンゴレ・ビアンコ（あさりの白ワインパスタ）", ingredients: ["パスタ", "あさり", "にんにく", "オリーブオイル"], notes: "茹で湯は塩1%で表示より1〜2分早めに上げ、弱火でニンニクの香りを引き出します。ゆで汁大さじ2を加えてフライパンで乳化させるのがコツ。" },
+          ko: { title: "봉골레 파스타 (마늘 바지락 파스타)", ingredients: ["파스타", "바지락", "마늘", "올리브오일"], notes: "면수에 소금을 충분히 넣고 표기 시간보다 1~2분 덜 삶아주세요. 면수 2큰술을 팬에 넣고 흔들어 유화시키면 크리미한 레스토랑 풍미가 납니다." },
+          es: { title: "Espaguetis alle Vongole con Ajo", ingredients: ["pasta", "almejas", "ajo", "aceite de oliva"], notes: "Cuece la pasta 1–2 min menos con agua bien salada (10 g/L). Emulsiona en la sartén con 2 cucharadas de agua de cocción para lograr una salsa sedosa." },
+          fr: { title: "Spaghetti alle Vongole à l'Ail", ingredients: ["pâtes", "palourdes", "ail", "huile d'olive"], notes: "Salez l'eau à 10 g/L et égouttez les pâtes 1–2 min avant la fin. Émulsionnez à la poêle avec 2 cuillères d'eau de cuisson riche en amidon." },
+          it: { title: "Spaghetti alle Vongole Veraci", ingredients: ["pasta", "vongole", "aglio", "olio d'oliva"], notes: "Sala l'acqua 10 g/L e scola la pasta 1–2 min al dente. Manteca in padella con 2 cucchiai di acqua di cottura per un'emulsione lucida e cremosa, senza panna." }
+        }
+      },
+      "r-focaccia": {
+        category: "烘焙點心", status: "pantry_normal",
+        locales: {
+          "zh-TW": { title: "香草佛卡夏麵包", ingredients: ["高筋麵粉", "橄欖油", "迷迭香", "海鹽"], notes: "高水合麵糰冷藏低溫發酵 12 小時風味最佳，入爐前手指深壓氣孔淋橄欖油；吃不完切片冷凍，或切丁 160°C 烤脆當濃湯／沙拉麵包丁。" },
+          en: { title: "Rosemary Sea-Salt Focaccia", ingredients: ["flour", "olive oil", "rosemary", "sea salt"], notes: "Cold-ferment high-hydration dough 12 h for deep flavor. Dimple generously with olive oil before baking; freeze leftover slices or bake cubes at 160°C into crisp croutons." },
+          ja: { title: "ローズマリーと海塩のフォカッチャ", ingredients: ["小麦粉", "オリーブオイル", "にんにく", "塩"], notes: "冷蔵で12時間低温発酵させると風味豊か。余った分はスライス冷凍、または角切りにして160°Cで焼くとサラダ用クルトンになります。" },
+          ko: { title: "로즈마리 포카치아", ingredients: ["밀가루", "올리브오일", "마늘", "소금"], notes: "12시간 저온 숙성하면 풍미가 깊어집니다. 남은 빵은 슬라이스 냉동하거나 깍둑 썰어 160°C에 구워 샐러드 크루통으로 활용하세요." },
+          es: { title: "Focaccia de Romero y Sal Marina", ingredients: ["harina", "aceite de oliva", "romero", "sal"], notes: "Fermenta en frío 12 h para más aroma. Si sobra, congela en rebanadas o hornea en dados a 160°C para picatostes crujientes." },
+          fr: { title: "Focaccia au Romarin & Fleur de Sel", ingredients: ["farine", "huile d'olive", "romarin", "sel"], notes: "Fermentation lente 12 h au frais pour un parfum optimal. Congelez les restes en tranches ou passez-les en dés à 160°C pour des croûtons." },
+          it: { title: "Focaccia al Rosmarino e Sale Marino", ingredients: ["farina", "olio d'oliva", "rosmarino", "sale"], notes: "Maturazione in frigo 12 ore per profumo e leggerezza. Se avanza, congelala a fette o tostala a cubetti a 160°C per crostini da zuppa o panzanella." }
+        }
+      }
+    };
+
+    function detectInitialLang() {
+      try {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved && I18N[saved]) return saved;
+      } catch {}
+      const nav = (navigator.language || "zh-TW").toLowerCase();
+      if (nav.startsWith("zh")) return "zh-TW";
+      if (nav.startsWith("ja")) return "ja";
+      if (nav.startsWith("ko")) return "ko";
+      if (nav.startsWith("es")) return "es";
+      if (nav.startsWith("fr")) return "fr";
+      if (nav.startsWith("it")) return "it";
+      if (nav.startsWith("en")) return "en";
+      return "zh-TW";
+    }
+
+    let currentLang = detectInitialLang();
+    function T() { return I18N[currentLang] || I18N["zh-TW"]; }
+
+    function buildDefaultRecipesForLang(lang) {
+      return Object.entries(DEMO_LOCALIZED).map(([id, def]) => {
+        const loc = def.locales[lang] || def.locales["zh-TW"];
+        return normalizeRecipe({
+          id,
+          title: loc.title,
+          category: def.category,
+          status: def.status,
+          ingredients: [...loc.ingredients],
+          notes: loc.notes,
+          isDemo: true
+        });
+      });
+    }
+
+    /* ---------- Nutrition Estimator ---------- */
     function estimateNutrition(ingredientsList, servings = 1, overrideKcal = null) {
       const items = (Array.isArray(ingredientsList) ? ingredientsList : [])
         .map((s) => String(s || "").trim())
@@ -1651,21 +1748,17 @@
       items.forEach((raw) => {
         const lower = raw.toLowerCase();
         const found = NUTRITION_DB.find((entry) =>
-          entry.keys.some((k) => lower.includes(k.toLowerCase()) || k.toLowerCase().includes(lower))
+          entry.keys.some((k) => {
+            const kl = k.toLowerCase();
+            return lower.includes(kl) || (lower.length >= 2 && kl.includes(lower));
+          })
         );
         if (found) {
-          totalKcal += found.kcal;
-          totalP += found.p;
-          totalC += found.c;
-          totalF += found.f;
-          breakdown.push({ label: raw, kcal: found.kcal, unit: found.unit, matched: true });
+          totalKcal += found.kcal; totalP += found.p; totalC += found.c; totalF += found.f;
+          breakdown.push({ label: raw, kcal: found.kcal });
         } else {
-          // 未知食材採保守家常均值估算（55 kcal）
-          totalKcal += 55;
-          totalP += 2;
-          totalC += 7;
-          totalF += 2;
-          breakdown.push({ label: raw, kcal: 55, unit: "約 1 份", matched: false });
+          totalKcal += 55; totalP += 2; totalC += 7; totalF += 2;
+          breakdown.push({ label: raw, kcal: 55 });
         }
       });
 
@@ -1677,55 +1770,46 @@
       const c = Math.round((totalC / div) * 10) / 10;
       const f = Math.round((totalF / div) * 10) / 10;
 
-      const macroKcalSum = Math.max(1, p * 4 + c * 4 + f * 9);
-      const pPct = Math.round(((p * 4) / macroKcalSum) * 100);
-      const cPct = Math.round(((c * 4) / macroKcalSum) * 100);
+      const macroSum = Math.max(1, p * 4 + c * 4 + f * 9);
+      const pPct = Math.round(((p * 4) / macroSum) * 100);
+      const cPct = Math.round(((c * 4) / macroSum) * 100);
       const fPct = Math.max(0, 100 - pPct - cPct);
-
       return { kcal: perKcal, p, c, f, pPct, cPct, fPct, breakdown };
     }
 
     function parseIngredientsText(str) {
-      return String(str || "")
-        .split(/[,，、\s]+/)
-        .map((s) => s.trim())
-        .filter(Boolean);
+      return String(str || "").split(/[,，、]+/).map((s) => s.trim()).filter(Boolean);
     }
 
-    /* ---------- State & Storage ---------- */
     function genId() {
-      return (window.crypto && crypto.randomUUID)
-        ? crypto.randomUUID()
-        : `r-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
+      return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `r-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
     }
 
     function normalizeRecipe(item) {
-      const ings = Array.isArray(item.ingredients) && item.ingredients.length ? item.ingredients : ["自訂食材"];
-      const customKcal = (item.customKcal !== undefined && item.customKcal !== null && item.customKcal !== "")
-        ? Number(item.customKcal)
-        : null;
+      const ings = Array.isArray(item.ingredients) && item.ingredients.length ? item.ingredients : ["—"];
+      const customKcal = (item.customKcal !== undefined && item.customKcal !== null && item.customKcal !== "") ? Number(item.customKcal) : null;
       return {
         id: item.id || genId(),
-        title: String(item.title || "").trim() || "未命名料理",
-        category: item.category || "家常快手",
-        status: item.status && STATUS_META[item.status] ? item.status : "",
+        title: String(item.title || "").trim() || "Untitled",
+        category: CATEGORY_KEYS.includes(item.category) ? item.category : "家常快手",
+        status: item.status && STATUS_STYLE[item.status] ? item.status : "",
         ingredients: ings,
         notes: String(item.notes || "").trim(),
         customKcal: Number.isFinite(customKcal) && customKcal >= 0 ? Math.round(customKcal) : null,
-        photo: typeof item.photo === "string" && item.photo.startsWith("data:image/") ? item.photo : ""
+        photo: typeof item.photo === "string" && item.photo.startsWith("data:image/") ? item.photo : "",
+        isDemo: Boolean(item.isDemo || DEMO_LOCALIZED[item.id]),
+        userEditedNotes: Boolean(item.userEditedNotes)
       };
     }
 
     function loadRecipes() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultRecipes.map(normalizeRecipe);
+        if (!raw) return buildDefaultRecipesForLang(currentLang);
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length
-          ? parsed.map(normalizeRecipe)
-          : defaultRecipes.map(normalizeRecipe);
+        return Array.isArray(parsed) && parsed.length ? parsed.map(normalizeRecipe) : buildDefaultRecipesForLang(currentLang);
       } catch {
-        return defaultRecipes.map(normalizeRecipe);
+        return buildDefaultRecipesForLang(currentLang);
       }
     }
 
@@ -1734,7 +1818,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
         return true;
       } catch {
-        showToast("儲存空間不足（若附圖過多，可先刪除舊圖片紀錄）");
+        showToast(T().tStorageFull);
         return false;
       }
     }
@@ -1763,34 +1847,113 @@
 
     function escapeHtml(str) {
       return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
-    function getStatusPriority(status) {
-      return STATUS_META[status] ? STATUS_META[status].priority : 4;
+    function getStatusPriority(status) { return STATUS_STYLE[status] ? STATUS_STYLE[status].priority : 4; }
+
+    function getDisplayRecipe(item) {
+      // Built-in demo cards seamlessly adapt to active language unless user customized notes
+      const demoDef = DEMO_LOCALIZED[item.id];
+      if (demoDef) {
+        const loc = demoDef.locales[currentLang] || demoDef.locales["zh-TW"];
+        return {
+          ...item,
+          title: loc.title,
+          ingredients: loc.ingredients,
+          notes: item.userEditedNotes ? item.notes : loc.notes
+        };
+      }
+      return item;
     }
 
-    /* ---------- Speech Synthesis (Voice Readout) ---------- */
+    /* ---------- Apply Language Across Entire UI ---------- */
+    function applyLanguage(lang, notify = false) {
+      if (!I18N[lang]) lang = "zh-TW";
+      currentLang = lang;
+      try { localStorage.setItem(LANG_KEY, lang); } catch {}
+
+      const t = T();
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.pageTitle;
+      const sel = document.getElementById("langSelect");
+      if (sel && sel.value !== lang) sel.value = lang;
+
+      // Static text & placeholders
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (typeof t[key] === "string") el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (typeof t[key] === "string") el.setAttribute("placeholder", t[key]);
+      });
+
+      // Speech toggle button text
+      document.getElementById("speechToggleIcon").textContent = speechEnabled ? "🔊" : "🔇";
+      document.getElementById("speechToggleText").textContent = speechEnabled ? t.speechOn : t.speechOff;
+
+      // Servings select
+      const servEl = document.getElementById("calcServings");
+      const curServ = servEl.value || "1";
+      servEl.innerHTML = [1, 2, 3, 4].map((n) => `<option value="${n}">${t.servingOpt(n)}</option>`).join("");
+      servEl.value = curServ;
+
+      // Category & status selects in form
+      const catEl = document.getElementById("dishCategory");
+      const curCat = catEl.value || "家常快手";
+      catEl.innerHTML = CATEGORY_KEYS.map((k) => `<option value="${k}">${escapeHtml(t.cats[k])}</option>`).join("");
+      catEl.value = CATEGORY_KEYS.includes(curCat) ? curCat : "家常快手";
+
+      const stEl = document.getElementById("dishStatus");
+      const curSt = stEl.value || "";
+      stEl.innerHTML = ["", "urgent", "fridge_leftover", "freezer_prep", "pantry_normal", "consumed"]
+        .map((k) => `<option value="${k}">${escapeHtml(t.statuses[k])}</option>`).join("");
+      stEl.value = curSt;
+
+      // Quick pick ingredients bar
+      const qBar = document.getElementById("quickIngBar");
+      qBar.innerHTML = `<span style="font-size:0.74rem; color:var(--muted); font-weight:600;">${escapeHtml(t.quickPickLabel)}</span>` +
+        t.quickIngs.map((ing) => `<button type="button" class="select-tag" data-quick-ing="${escapeHtml(ing)}">${escapeHtml(ing)}</button>`).join("");
+
+      // Update default calorie input if it matches another language's default sample
+      const calcInput = document.getElementById("calcIngredients");
+      const allDefaults = Object.values(I18N).map((x) => x.defaultCalcIng);
+      if (!calcInput.value.trim() || allDefaults.includes(calcInput.value.trim())) {
+        calcInput.value = t.defaultCalcIng;
+      }
+
+      if (attachedFormPhoto) {
+        document.getElementById("attachedPhotoHint").textContent = t.photoAttachedHint;
+      }
+      if (currentPhotoDataUrl) {
+        document.getElementById("scanStatusText").textContent = t.scanDoneMsg;
+        renderPhotoIngredientChips();
+      }
+
+      renderAll();
+      renderCalorieStudio();
+      updateFormLiveNutrition();
+      if (notify) showToast(t.tLangSwitched);
+    }
+
+    /* ---------- Speech Synthesis & Recognition ---------- */
     function speakText(text) {
-      if (!speechEnabled) {
-        showToast("語音播報目前為關閉狀態，請先點右上角開啟");
-        return;
-      }
-      if (!("speechSynthesis" in window)) {
-        showToast("此瀏覽器不支援語音朗讀功能");
-        return;
-      }
+      const t = T();
+      if (!speechEnabled) { showToast(t.tSpeechMuted); return; }
+      if (!("speechSynthesis" in window)) { showToast(t.tNoSpeechSynth); return; }
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "zh-TW";
+      const locale = LANG_SPEECH[currentLang] || "zh-TW";
+      utter.lang = locale;
       utter.rate = parseFloat(document.getElementById("speechRate").value) || 1.0;
+
       const voices = window.speechSynthesis.getVoices();
-      const twVoice = voices.find((v) => v.lang === "zh-TW" || v.lang === "zh-HK" || v.name.includes("Taiwan"));
-      if (twVoice) utter.voice = twVoice;
+      const prefix = locale.split("-")[0].toLowerCase();
+      const exactVoice = voices.find((v) => v.lang.toLowerCase() === locale.toLowerCase()) ||
+                         voices.find((v) => v.lang.toLowerCase().startsWith(prefix));
+      if (exactVoice) utter.voice = exactVoice;
 
       const wave = document.getElementById("voiceWave");
       utter.onstart = () => wave.classList.add("active");
@@ -1804,19 +1967,14 @@
       document.getElementById("voiceWave").classList.remove("active");
     }
 
-    /* ---------- Speech Recognition (Voice Input) ---------- */
     function startVoiceCapture({ onResult, triggerBtn, promptMsg }) {
+      const t = T();
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        showToast("此瀏覽器不支援語音辨識（建議使用 Chrome / Edge / Safari）");
-        return;
-      }
-      if (activeRecognition) {
-        activeRecognition.stop();
-        return;
-      }
+      if (!SpeechRec) { showToast(t.tNoSpeechRec); return; }
+      if (activeRecognition) { activeRecognition.stop(); return; }
+
       const rec = new SpeechRec();
-      rec.lang = "zh-TW";
+      rec.lang = LANG_SPEECH[currentLang] || "zh-TW";
       rec.interimResults = false;
       rec.maxAlternatives = 1;
       activeRecognition = rec;
@@ -1824,9 +1982,9 @@
       const wave = document.getElementById("voiceWave");
       const origText = triggerBtn.textContent;
       triggerBtn.classList.add("listening");
-      triggerBtn.textContent = "⏹ 聆聽中...";
+      triggerBtn.textContent = t.btnListening;
       wave.classList.add("active");
-      showToast(promptMsg || "請開始說話...");
+      showToast(promptMsg);
 
       const cleanup = () => {
         activeRecognition = null;
@@ -1842,21 +2000,14 @@
       };
       rec.onerror = (e) => {
         cleanup();
-        showToast(e.error === "not-allowed" ? "請先允許瀏覽器麥克風權限" : "未偵測到清晰語音，請再試一次");
+        showToast(e.error === "not-allowed" ? t.tMicDenied : t.tMicFail);
       };
-      rec.onend = () => {
-        if (activeRecognition === rec) cleanup();
-      };
+      rec.onend = () => { if (activeRecognition === rec) cleanup(); };
 
-      try {
-        rec.start();
-      } catch {
-        cleanup();
-        showToast("無法啟動語音辨識，請再試一次");
-      }
+      try { rec.start(); } catch { cleanup(); showToast(t.tMicFail); }
     }
 
-    /* ---------- Live Camera & Photo Compression ---------- */
+    /* ---------- Camera & Photo ---------- */
     function compressImageDataUrl(dataUrl, maxDim = 760, quality = 0.78) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -1874,38 +2025,27 @@
     }
 
     function showPhotoPreview(dataUrl, sourceLabel) {
+      const t = T();
       currentPhotoDataUrl = dataUrl;
-      const stage = document.getElementById("previewStage");
-      const img = document.getElementById("previewImg");
+      document.getElementById("previewImg").src = dataUrl;
+      document.getElementById("previewStage").classList.add("active");
       const beam = document.getElementById("scanBeam");
       const statusText = document.getElementById("scanStatusText");
-
-      img.src = dataUrl;
-      stage.classList.add("active");
       beam.classList.add("running");
-      statusText.textContent = `🔍 正在掃描「${sourceLabel}」中的食材特徵...`;
+      statusText.textContent = t.scanningMsg(sourceLabel);
 
-      selectedPhotoIngredients = new Set();
-      // 若檔名含食材關鍵字則自動預選
-      QUICK_PHOTO_TAGS.forEach((tag) => {
-        if (sourceLabel.includes(tag)) selectedPhotoIngredients.add(tag);
-      });
-      if (selectedPhotoIngredients.size === 0) {
-        selectedPhotoIngredients.add("雞蛋");
-        selectedPhotoIngredients.add("番茄");
-      }
-
+      selectedPhotoIngredients = new Set([t.photoTags[0], t.photoTags[2]]);
       renderPhotoIngredientChips();
-
       setTimeout(() => {
         beam.classList.remove("running");
-        statusText.textContent = "✅ 照片掃描完成！可點擊增減畫面食材，一鍵估算熱量或附圖存檔：";
-      }, 950);
+        statusText.textContent = T().scanDoneMsg;
+      }, 900);
     }
 
     function renderPhotoIngredientChips() {
       const box = document.getElementById("photoIngredientChips");
-      box.innerHTML = QUICK_PHOTO_TAGS.map((tag) => `
+      const tags = T().photoTags;
+      box.innerHTML = tags.map((tag) => `
         <button type="button" class="select-tag ${selectedPhotoIngredients.has(tag) ? "selected" : ""}" data-photo-tag="${escapeHtml(tag)}">
           ${selectedPhotoIngredients.has(tag) ? "✓ " : "+ "}${escapeHtml(tag)}
         </button>
@@ -1913,14 +2053,9 @@
     }
 
     async function handlePhotoFile(file) {
-      if (!file || !file.type.startsWith("image/")) {
-        showToast("請選擇 JPG、PNG 或 WEBP 格式的照片");
-        return;
-      }
-      if (file.size > 10 * 1024 * 1024) {
-        showToast("照片檔案請小於 10MB");
-        return;
-      }
+      const t = T();
+      if (!file || !file.type.startsWith("image/")) { showToast(t.tBadImg); return; }
+      if (file.size > 10 * 1024 * 1024) { showToast(t.tBigImg); return; }
       const reader = new FileReader();
       reader.onload = async (ev) => {
         const compressed = await compressImageDataUrl(ev.target.result);
@@ -1930,10 +2065,8 @@
     }
 
     async function openCameraModal() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast("此裝置或瀏覽器不支援即時相機，請改用照片上傳");
-        return;
-      }
+      const t = T();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast(t.tNoCam); return; }
       try {
         stopCameraStream();
         cameraStream = await navigator.mediaDevices.getUserMedia({
@@ -1942,16 +2075,11 @@
         });
         document.getElementById("cameraVideo").srcObject = cameraStream;
         document.getElementById("cameraModal").classList.add("open");
-      } catch {
-        showToast("無法開啟相機，請檢查瀏覽器相機權限設定");
-      }
+      } catch { showToast(t.tCamErr); }
     }
 
     function stopCameraStream() {
-      if (cameraStream) {
-        cameraStream.getTracks().forEach((t) => t.stop());
-        cameraStream = null;
-      }
+      if (cameraStream) { cameraStream.getTracks().forEach((tr) => tr.stop()); cameraStream = null; }
       document.getElementById("cameraVideo").srcObject = null;
     }
 
@@ -1969,12 +2097,13 @@
       const rawUrl = canvas.toDataURL("image/jpeg", 0.85);
       closeCameraModal();
       const compressed = await compressImageDataUrl(rawUrl);
-      showPhotoPreview(compressed, "現場即時拍攝");
-      showToast("📸 拍攝完成！");
+      showPhotoPreview(compressed, T().liveSnapLabel);
+      showToast(T().tPhotoDone);
     }
 
-    /* ---------- Calorie & Macro Studio Renderer ---------- */
+    /* ---------- Calorie & Macro Renderer ---------- */
     function renderCalorieStudio() {
+      const t = T();
       const ings = parseIngredientsText(document.getElementById("calcIngredients").value);
       const servings = parseInt(document.getElementById("calcServings").value, 10) || 1;
       const nut = estimateNutrition(ings, servings);
@@ -1988,54 +2117,49 @@
       document.getElementById("barCarbs").style.width = `${nut.cPct}%`;
       document.getElementById("barFat").style.width = `${nut.fPct}%`;
 
-      // SVG Donut (r=48, circumference ≈ 301.59)
       const C = 301.59;
       const pLen = (nut.pPct / 100) * C;
       const cLen = (nut.cPct / 100) * C;
       const fLen = (nut.fPct / 100) * C;
 
-      const rP = document.getElementById("ringProtein");
-      const rC = document.getElementById("ringCarbs");
-      const rF = document.getElementById("ringFat");
-
-      rP.setAttribute("stroke-dasharray", `${pLen} ${C}`);
-      rP.setAttribute("stroke-dashoffset", "0");
-      rC.setAttribute("stroke-dasharray", `${cLen} ${C}`);
-      rC.setAttribute("stroke-dashoffset", `${-pLen}`);
-      rF.setAttribute("stroke-dasharray", `${fLen} ${C}`);
-      rF.setAttribute("stroke-dashoffset", `${-(pLen + cLen)}`);
+      document.getElementById("ringProtein").setAttribute("stroke-dasharray", `${pLen} ${C}`);
+      document.getElementById("ringProtein").setAttribute("stroke-dashoffset", "0");
+      document.getElementById("ringCarbs").setAttribute("stroke-dasharray", `${cLen} ${C}`);
+      document.getElementById("ringCarbs").setAttribute("stroke-dashoffset", `${-pLen}`);
+      document.getElementById("ringFat").setAttribute("stroke-dasharray", `${fLen} ${C}`);
+      document.getElementById("ringFat").setAttribute("stroke-dashoffset", `${-(pLen + cLen)}`);
 
       const dailyPct = Math.round((nut.kcal / 2000) * 100);
-      const level = nut.kcal === 0 ? "請輸入食材" : (nut.kcal < 400 ? "輕盈低卡" : nut.kcal <= 650 ? "均衡適中" : "高能量飽足");
-      document.getElementById("calcDailyNote").textContent = nut.kcal > 0
-        ? `約佔成人每日 2,000 kcal 建議攝取量 ${dailyPct}% · 評級：${level}`
-        : "輸入食材即可即時計算單份熱量與三大營養素。";
+      const lvl = nut.kcal < 400 ? t.lvlLight : (nut.kcal <= 650 ? t.lvlBalanced : t.lvlHearty);
+      document.getElementById("calcDailyNote").textContent = nut.kcal > 0 ? t.dailyNote(dailyPct, lvl) : t.emptyCalcNote;
 
-      const bd = document.getElementById("calcBreakdown");
-      bd.innerHTML = nut.breakdown.length
+      document.getElementById("calcBreakdown").innerHTML = nut.breakdown.length
         ? nut.breakdown.map((b) => `<span class="kcal-chip">${escapeHtml(b.label)} <strong>${Math.round(b.kcal / servings)} kcal</strong></span>`).join("")
         : "";
     }
 
     function updateFormLiveNutrition() {
+      const t = T();
       const ings = parseIngredientsText(document.getElementById("dishIngredients").value);
       const overrideVal = document.getElementById("dishKcalOverride").value;
       const nut = estimateNutrition(ings, 1, overrideVal !== "" ? Number(overrideVal) : null);
       document.getElementById("formKcalVal").textContent = `${nut.kcal} kcal`;
-      document.getElementById("formMacroVal").textContent = ings.length
-        ? `蛋白質 ${nut.p}g · 碳水 ${nut.c}g · 脂肪 ${nut.f}g`
-        : "輸入食材後自動估算蛋白質／碳水／脂肪";
+      document.getElementById("formMacroVal").textContent = ings.length ? t.macroFull(nut.p, nut.c, nut.f) : t.formEmptyMacro;
     }
 
-    /* ---------- Hero KPIs, Filters & Library Rendering ---------- */
+    /* ---------- KPIs, Filters & Library ---------- */
     function renderKPIs() {
+      const t = T();
       const total = recipes.length;
       const urgent = recipes.filter((r) => r.status === "urgent").length;
       const avgKcal = total
-        ? Math.round(recipes.reduce((sum, r) => sum + estimateNutrition(r.ingredients, 1, r.customKcal).kcal, 0) / total)
+        ? Math.round(recipes.reduce((sum, r) => {
+            const d = getDisplayRecipe(r);
+            return sum + estimateNutrition(d.ingredients, 1, d.customKcal).kcal;
+          }, 0) / total)
         : 0;
-      document.getElementById("kpiTotal").innerHTML = `${total} <small>道</small>`;
-      document.getElementById("kpiUrgent").innerHTML = `${urgent} <small>項</small>`;
+      document.getElementById("kpiTotal").innerHTML = `${total}${t.kpiTotalUnit ? ` <small>${t.kpiTotalUnit}</small>` : ""}`;
+      document.getElementById("kpiUrgent").innerHTML = `${urgent}${t.kpiUrgentUnit ? ` <small>${t.kpiUrgentUnit}</small>` : ""}`;
       document.getElementById("kpiAvgKcal").innerHTML = `${avgKcal} <small>kcal</small>`;
     }
 
@@ -2048,86 +2172,68 @@
     }
 
     function renderFilters() {
-      const categories = ["全部", "家常快手", "剩食再製", "烘焙點心", "異國風味"];
+      const t = T();
       const catBar = document.getElementById("filterBar");
-      catBar.innerHTML = '<span class="filter-title">料理分類</span>';
-      categories.forEach((cat) => {
+      catBar.innerHTML = `<span class="filter-title">${escapeHtml(t.filterCatTitle)}</span>`;
+      ["全部", ...CATEGORY_KEYS].forEach((cat) => {
         const count = cat === "全部" ? recipes.length : recipes.filter((r) => r.category === cat).length;
+        const label = cat === "全部" ? t.allCat : t.cats[cat].replace(/^[^\s]+\s/, "");
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `chip ${activeCategory === cat ? "active" : ""}`;
-        btn.textContent = `${cat} (${count})`;
-        btn.addEventListener("click", () => {
-          activeCategory = cat;
-          renderFilters();
-          renderRecipes();
-        });
+        btn.textContent = `${label} (${count})`;
+        btn.addEventListener("click", () => { activeCategory = cat; renderFilters(); renderRecipes(); });
         catBar.appendChild(btn);
       });
 
       const statusBar = document.getElementById("statusFilterBar");
-      statusBar.innerHTML = '<span class="filter-title">保存急迫度</span>';
-      const statusOpts = [
-        { key: "all", label: "全部狀態" },
-        { key: "urgent", label: "🔥 優先消耗" },
-        { key: "fridge_leftover", label: "🧊 冷藏剩料" },
-        { key: "freezer_prep", label: "❄️ 冷凍備料" },
-        { key: "pantry_normal", label: "📦 常溫常備" },
-        { key: "consumed", label: "✅ 已完食" }
-      ];
-      statusOpts.forEach((opt) => {
-        const count = opt.key === "all" ? recipes.length : recipes.filter((r) => r.status === opt.key).length;
+      statusBar.innerHTML = `<span class="filter-title">${escapeHtml(t.filterStatusTitle)}</span>`;
+      ["all", "urgent", "fridge_leftover", "freezer_prep", "pantry_normal", "consumed"].forEach((key) => {
+        const count = key === "all" ? recipes.length : recipes.filter((r) => r.status === key).length;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `chip ${activeStatus === opt.key ? "status-active" : ""}`;
-        btn.textContent = opt.key === "all" ? opt.label : `${opt.label} (${count})`;
-        btn.addEventListener("click", () => {
-          activeStatus = opt.key;
-          renderFilters();
-          renderRecipes();
-        });
+        btn.className = `chip ${activeStatus === key ? "status-active" : ""}`;
+        btn.textContent = key === "all" ? t.allStatus : `${t.statuses[key]} (${count})`;
+        btn.addEventListener("click", () => { activeStatus = key; renderFilters(); renderRecipes(); });
         statusBar.appendChild(btn);
       });
 
       const kcalBar = document.getElementById("kcalFilterBar");
-      kcalBar.innerHTML = '<span class="filter-title">熱量區間</span>';
-      const kcalOpts = [
-        { key: "all", label: "不限熱量" },
-        { key: "light", label: "🥗 輕盈 <400 kcal" },
-        { key: "balanced", label: "🍽️ 均衡 400–650 kcal" },
-        { key: "hearty", label: "💪 飽足 >650 kcal" }
-      ];
-      kcalOpts.forEach((opt) => {
+      kcalBar.innerHTML = `<span class="filter-title">${escapeHtml(t.filterKcalTitle)}</span>`;
+      [
+        { key: "all", label: t.allKcal },
+        { key: "light", label: t.kcalLight },
+        { key: "balanced", label: t.kcalBalanced },
+        { key: "hearty", label: t.kcalHearty }
+      ].forEach((opt) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `chip ${activeKcalBand === opt.key ? "kcal-active" : ""}`;
         btn.textContent = opt.label;
-        btn.addEventListener("click", () => {
-          activeKcalBand = opt.key;
-          renderFilters();
-          renderRecipes();
-        });
+        btn.addEventListener("click", () => { activeKcalBand = opt.key; renderFilters(); renderRecipes(); });
         kcalBar.appendChild(btn);
       });
     }
 
     function renderRecipes() {
+      const t = T();
       const list = document.getElementById("recipeList");
       const filtered = recipes
+        .map(getDisplayRecipe)
         .filter((item) => activeCategory === "全部" || item.category === activeCategory)
         .filter((item) => activeStatus === "all" || item.status === activeStatus)
         .filter((item) => matchesKcalBand(estimateNutrition(item.ingredients, 1, item.customKcal).kcal, activeKcalBand))
         .sort((a, b) => getStatusPriority(a.status) - getStatusPriority(b.status));
 
       if (!filtered.length) {
-        list.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px 0; font-size:0.88rem;">目前篩選條件下沒有符合的料理，可放寬條件或於上方新增。</p>`;
+        list.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px 0; font-size:0.88rem;">${escapeHtml(t.emptyList)}</p>`;
         return;
       }
 
       list.innerHTML = filtered.map((item) => {
-        const st = STATUS_META[item.status];
-        const statusLabel = st ? st.label : "＋ 標記保存狀態";
-        const statusCls = st ? st.cls : "st-none";
+        const stStyle = STATUS_STYLE[item.status];
+        const statusLabel = stStyle ? t.statuses[item.status] : t.statusAddTag;
+        const statusCls = stStyle ? stStyle.cls : "st-none";
         const cardState = item.status === "urgent" ? "is-urgent" : (item.status === "consumed" ? "is-consumed" : "");
         const nut = estimateNutrition(item.ingredients, 1, item.customKcal);
         const hasNotes = Boolean(item.notes);
@@ -2138,20 +2244,20 @@
             <div class="card-content">
               <div class="card-meta-top">
                 <div class="badge-group">
-                  <span class="cat-pill ${item.category === "剩食再製" ? "leftover" : ""}">${item.category === "剩食再製" ? "♻️ " : ""}${escapeHtml(item.category)}</span>
-                  <button type="button" class="status-pill ${statusCls}" data-action="cycle-status" title="點擊切換保存狀態／急迫度">${statusLabel}</button>
+                  <span class="cat-pill ${item.category === "剩食再製" ? "leftover" : ""}">${escapeHtml(t.cats[item.category] || item.category)}</span>
+                  <button type="button" class="status-pill ${statusCls}" data-action="cycle-status">${escapeHtml(statusLabel)}</button>
                 </div>
-                <button type="button" class="btn btn-ghost danger btn-sm" data-action="delete" aria-label="刪除 ${escapeHtml(item.title)}" title="刪除">✕</button>
+                <button type="button" class="btn btn-ghost danger btn-sm" data-action="delete" aria-label="Delete ${escapeHtml(item.title)}">✕</button>
               </div>
 
               <h3 class="recipe-name">${escapeHtml(item.title)}</h3>
 
               <div class="kcal-card-strip">
                 <div class="kcal-strip-top">
-                  <span class="kcal-number">🔥 ${nut.kcal} kcal <small style="font-weight:600; color:var(--muted); font-size:0.7rem;">/ 份</small></span>
-                  <span class="macro-mini-text">蛋 ${nut.p}g · 碳 ${nut.c}g · 脂 ${nut.f}g</span>
+                  <span class="kcal-number">🔥 ${nut.kcal} kcal <small style="font-weight:600; color:var(--muted); font-size:0.7rem;">${escapeHtml(t.perServingSmall)}</small></span>
+                  <span class="macro-mini-text">${escapeHtml(t.macroShort(nut.p, nut.c, nut.f))}</span>
                 </div>
-                <div class="macro-stacked-bar" title="蛋白質 ${nut.pPct}% / 碳水 ${nut.cPct}% / 脂肪 ${nut.fPct}%">
+                <div class="macro-stacked-bar">
                   <span style="width:${nut.pPct}%; background:var(--protein);"></span>
                   <span style="width:${nut.cPct}%; background:var(--carbs);"></span>
                   <span style="width:${nut.fPct}%; background:var(--fat);"></span>
@@ -2163,20 +2269,18 @@
               </div>
 
               <div class="card-actions">
-                <button type="button" class="btn btn-outline btn-sm" data-action="speak-recipe">🔊 朗讀做法與熱量</button>
-                <button type="button" class="btn btn-ghost btn-sm" data-action="send-to-calc">🔥 詳看營養</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="speak-recipe">${escapeHtml(t.btnSpeakCard)}</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="send-to-calc">${escapeHtml(t.btnCalcCard)}</button>
               </div>
             </div>
 
             <details class="notes-details">
-              <summary class="${hasNotes ? "" : "empty"}">
-                ${hasNotes ? "📝 展開做法／備註" : "＋ 補充簡短做法或備註（選填）"}
-              </summary>
+              <summary class="${hasNotes ? "" : "empty"}">${escapeHtml(hasNotes ? t.expandNotes : t.addNotes)}</summary>
               ${hasNotes ? `<div class="note-display">${escapeHtml(item.notes)}</div>` : ""}
               <div class="note-edit-wrap">
-                <textarea data-note-input rows="2" maxlength="320" placeholder="記錄關鍵火候、調味比例或剩食改編想法...">${escapeHtml(item.notes)}</textarea>
+                <textarea data-note-input rows="2" maxlength="320" placeholder="${escapeHtml(t.noteEditPh)}">${escapeHtml(item.notes)}</textarea>
                 <div style="display:flex; justify-content:flex-end;">
-                  <button type="button" class="btn btn-dark btn-sm" data-action="save-note">儲存備註</button>
+                  <button type="button" class="btn btn-dark btn-sm" data-action="save-note">${escapeHtml(t.btnSaveNote)}</button>
                 </div>
               </div>
             </details>
@@ -2185,58 +2289,55 @@
       }).join("");
     }
 
-    function renderAll() {
-      renderKPIs();
-      renderFilters();
-      renderRecipes();
+    function renderAll() { renderKPIs(); renderFilters(); renderRecipes(); }
+
+    /* ---------- Multilingual Ingredient Matcher ---------- */
+    function ingredientMatchesToken(ing, token) {
+      const a = ing.toLowerCase();
+      const b = token.toLowerCase();
+      if (a.includes(b) || b.includes(a)) return true;
+      // Cross-language semantic match via NUTRITION_DB!
+      const entryA = NUTRITION_DB.find((e) => e.keys.some((k) => a.includes(k.toLowerCase()) || k.toLowerCase().includes(a)));
+      const entryB = NUTRITION_DB.find((e) => e.keys.some((k) => b.includes(k.toLowerCase()) || k.toLowerCase().includes(b)));
+      return Boolean(entryA && entryB && entryA === entryB);
     }
 
-    /* ---------- Smart Ingredient Suggestion + Calorie Sync ---------- */
     function runIngredientSuggestion(autoSpeak = false) {
+      const t = T();
       const raw = document.getElementById("ingredientInput").value.trim();
       const ideaBox = document.getElementById("ideaBox");
       ideaBox.classList.add("active");
 
-      if (!raw) {
-        ideaBox.innerHTML = "請先輸入或說出至少一項食材，我會同步估算熱量並比對推薦料理。";
-        return;
-      }
+      if (!raw) { ideaBox.innerHTML = escapeHtml(t.ideaEmpty); return; }
 
-      // Sync right-hand Calorie Studio
       document.getElementById("calcIngredients").value = raw;
       renderCalorieStudio();
 
       const tokens = parseIngredientsText(raw);
       const matched = recipes
+        .map(getDisplayRecipe)
         .filter((r) => r.status !== "consumed")
         .map((r) => {
-          const hits = r.ingredients.filter((ing) =>
-            tokens.some((t) => ing.includes(t) || t.includes(ing))
-          );
+          const hits = r.ingredients.filter((ing) => tokens.some((tok) => ingredientMatchesToken(ing, tok)));
           return { recipe: r, hits, nut: estimateNutrition(r.ingredients, 1, r.customKcal) };
         })
         .filter((m) => m.hits.length > 0)
-        .sort((a, b) => {
-          if (b.hits.length !== a.hits.length) return b.hits.length - a.hits.length;
-          return getStatusPriority(a.recipe.status) - getStatusPriority(b.recipe.status);
-        });
+        .sort((a, b) => (b.hits.length - a.hits.length) || (getStatusPriority(a.recipe.status) - getStatusPriority(b.recipe.status)));
 
       const currentNut = estimateNutrition(tokens, 1);
 
       if (!matched.length) {
-        ideaBox.innerHTML = `這組食材預估熱量約 <strong>${currentNut.kcal} kcal</strong>（蛋 ${currentNut.p}g / 碳 ${currentNut.c}g / 脂 ${currentNut.f}g）。目前清單中沒有直接對應的食譜，建議改做快炒、烘蛋或高湯麵並收錄到下方清單！`;
-        if (autoSpeak && speechEnabled) {
-          speakText(`已為你估算這組食材約 ${currentNut.kcal} 大卡，目前清單還沒有直接對應的食譜，推薦做成快炒或烘蛋。`);
-        }
+        ideaBox.innerHTML = t.ideaNoMatch(currentNut);
+        if (autoSpeak && speechEnabled) speakText(t.speakNoMatch(currentNut.kcal));
         return;
       }
 
       ideaBox.innerHTML = `
-        <div><strong>推薦搭配（依命中食材與急迫度排序）</strong></div>
+        <div><strong>${escapeHtml(t.ideaHeader)}</strong></div>
         <ul class="idea-list">
           ${matched.slice(0, 3).map((m) => {
-            const st = STATUS_META[m.recipe.status];
-            const stBadge = st ? `<span class="status-pill ${st.cls}" style="cursor:default;">${st.label}</span>` : "";
+            const stStyle = STATUS_STYLE[m.recipe.status];
+            const stBadge = stStyle ? `<span class="status-pill ${stStyle.cls}" style="cursor:default;">${escapeHtml(t.statuses[m.recipe.status])}</span>` : "";
             return `
               <li class="idea-item">
                 <div class="idea-item-head">
@@ -2246,7 +2347,7 @@
                   </div>
                   <strong style="color:var(--accent); font-size:0.82rem;">🔥 ${m.nut.kcal} kcal</strong>
                 </div>
-                <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">符合食材：${m.hits.map(escapeHtml).join("、")}</div>
+                <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">${escapeHtml(t.ideaHits)}${m.hits.map(escapeHtml).join(", ")}</div>
                 ${m.recipe.notes ? `<div style="font-size:0.78rem; color:var(--ink-soft); margin-top:5px;">📝 ${escapeHtml(m.recipe.notes)}</div>` : ""}
               </li>
             `;
@@ -2256,41 +2357,37 @@
 
       if (autoSpeak && speechEnabled) {
         const top = matched[0];
-        speakText(`推薦你做${top.recipe.title}，單份預估熱量約 ${top.nut.kcal} 大卡。${top.recipe.notes ? "做法重點：" + top.recipe.notes.slice(0, 80) : ""}`);
+        speakText(t.speakMatch(top.recipe.title, top.nut.kcal, top.recipe.notes));
       }
     }
 
     /* ---------- Event Bindings ---------- */
-    // Speech toggle
-    document.getElementById("btnToggleSpeech").addEventListener("click", (e) => {
-      speechEnabled = !speechEnabled;
-      const btn = e.currentTarget;
-      btn.setAttribute("aria-pressed", String(speechEnabled));
-      document.getElementById("speechToggleIcon").textContent = speechEnabled ? "🔊" : "🔇";
-      document.getElementById("speechToggleText").textContent = speechEnabled ? "語音播報：開" : "語音播報：關";
-      if (!speechEnabled) stopSpeech();
-      showToast(speechEnabled ? "已開啟語音朗讀功能" : "已關閉語音朗讀");
-    });
-
-    document.getElementById("btnStopSpeech").addEventListener("click", () => {
+    document.getElementById("langSelect").addEventListener("change", (e) => {
       stopSpeech();
-      showToast("已停止語音朗讀");
+      applyLanguage(e.target.value, true);
     });
 
-    // Photo Upload & Drag-Drop
+    document.getElementById("btnToggleSpeech").addEventListener("click", (e) => {
+      const t = T();
+      speechEnabled = !speechEnabled;
+      e.currentTarget.setAttribute("aria-pressed", String(speechEnabled));
+      document.getElementById("speechToggleIcon").textContent = speechEnabled ? "🔊" : "🔇";
+      document.getElementById("speechToggleText").textContent = speechEnabled ? t.speechOn : t.speechOff;
+      if (!speechEnabled) stopSpeech();
+      showToast(speechEnabled ? t.tSpeechOn : t.tSpeechOff);
+    });
+
+    document.getElementById("btnStopSpeech").addEventListener("click", () => { stopSpeech(); showToast(T().tSpeechStopped); });
+
     const dropzone = document.getElementById("dropzone");
-    const photoInput = document.getElementById("photoInput");
-    photoInput.addEventListener("change", (e) => {
+    document.getElementById("photoInput").addEventListener("change", (e) => {
       if (e.target.files && e.target.files[0]) handlePhotoFile(e.target.files[0]);
       e.target.value = "";
     });
     ["dragenter", "dragover"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add("dragover"); }));
     ["dragleave", "drop"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove("dragover"); }));
-    dropzone.addEventListener("drop", (e) => {
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) handlePhotoFile(e.dataTransfer.files[0]);
-    });
+    dropzone.addEventListener("drop", (e) => { if (e.dataTransfer.files && e.dataTransfer.files[0]) handlePhotoFile(e.dataTransfer.files[0]); });
 
-    // Camera Modal Controls
     document.getElementById("btnOpenCamera").addEventListener("click", openCameraModal);
     document.getElementById("btnCloseCamera").addEventListener("click", closeCameraModal);
     document.getElementById("btnCapturePhoto").addEventListener("click", captureCameraPhoto);
@@ -2298,14 +2395,9 @@
       cameraFacing = cameraFacing === "environment" ? "user" : "environment";
       openCameraModal();
     });
-    document.getElementById("cameraModal").addEventListener("click", (e) => {
-      if (e.target.id === "cameraModal") closeCameraModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && document.getElementById("cameraModal").classList.contains("open")) closeCameraModal();
-    });
+    document.getElementById("cameraModal").addEventListener("click", (e) => { if (e.target.id === "cameraModal") closeCameraModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.getElementById("cameraModal").classList.contains("open")) closeCameraModal(); });
 
-    // Photo Preview Actions
     document.getElementById("photoIngredientChips").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-photo-tag]");
       if (!btn) return;
@@ -2316,17 +2408,16 @@
     });
 
     document.getElementById("btnClearPhoto").addEventListener("click", () => {
-      currentPhotoDataUrl = "";
-      attachedFormPhoto = "";
+      currentPhotoDataUrl = ""; attachedFormPhoto = "";
       document.getElementById("previewStage").classList.remove("active");
       document.getElementById("attachedPhotoHint").textContent = "";
     });
 
     document.getElementById("btnApplyPhotoToCalc").addEventListener("click", () => {
       const list = [...selectedPhotoIngredients];
-      if (!list.length) { showToast("請至少點選一項畫面食材"); return; }
-      const joined = list.join("、");
-      document.getElementById("ingredientInput").value = joined;
+      if (!list.length) { showToast(T().tPickOnePhoto); return; }
+      const sep = currentLang === "zh-TW" || currentLang === "ja" ? "、" : ", ";
+      document.getElementById("ingredientInput").value = list.join(sep);
       runIngredientSuggestion(true);
     });
 
@@ -2334,23 +2425,23 @@
       const list = [...selectedPhotoIngredients];
       attachedFormPhoto = currentPhotoDataUrl;
       if (list.length) {
-        document.getElementById("dishIngredients").value = list.join("、");
+        const sep = currentLang === "zh-TW" || currentLang === "ja" ? "、" : ", ";
+        document.getElementById("dishIngredients").value = list.join(sep);
         updateFormLiveNutrition();
       }
-      document.getElementById("attachedPhotoHint").textContent = "📷 已附加剛剛拍攝／上傳的料理照片";
+      document.getElementById("attachedPhotoHint").textContent = T().photoAttachedHint;
       document.getElementById("addSection").scrollIntoView({ behavior: "smooth", block: "start" });
       document.getElementById("dishTitle").focus();
-      showToast("已將照片與食材帶入新增表單");
+      showToast(T().tPhotoApplied);
     });
 
-    // Voice Input (Ingredients & Notes)
     document.getElementById("btnVoiceInput").addEventListener("click", (e) => {
       startVoiceCapture({
         triggerBtn: e.currentTarget,
-        promptMsg: "請說出手邊的食材，例如：雞蛋、番茄、白飯",
+        promptMsg: T().tVoicePromptIng,
         onResult: (transcript) => {
           document.getElementById("ingredientInput").value = transcript;
-          showToast(`🎙️ 已辨識：「${transcript}」`);
+          showToast(T().tRecognized(transcript));
           runIngredientSuggestion(true);
         }
       });
@@ -2359,41 +2450,39 @@
     document.getElementById("btnVoiceNote").addEventListener("click", (e) => {
       startVoiceCapture({
         triggerBtn: e.currentTarget,
-        promptMsg: "請口述料理做法、火候或剩食改編備註",
+        promptMsg: T().tVoicePromptNote,
         onResult: (transcript) => {
           const ta = document.getElementById("dishNotes");
           ta.value = ta.value ? `${ta.value}\n${transcript}` : transcript;
-          showToast("🎙️ 已寫入做法備註");
+          showToast(T().tNoteDictated);
         }
       });
     });
 
-    // Matcher & Quick Ingredient Buttons
     document.getElementById("suggestBtn").addEventListener("click", () => runIngredientSuggestion(false));
     document.getElementById("ingredientInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); runIngredientSuggestion(false); }
     });
-    document.querySelectorAll("[data-quick-ing]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const input = document.getElementById("ingredientInput");
-        const val = btn.dataset.quickIng;
-        const cur = input.value.trim();
-        input.value = !cur ? val : (cur.includes(val) ? cur : `${cur}、${val}`);
-        runIngredientSuggestion(false);
-      });
+    document.getElementById("quickIngBar").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-quick-ing]");
+      if (!btn) return;
+      const input = document.getElementById("ingredientInput");
+      const val = btn.dataset.quickIng;
+      const sep = currentLang === "zh-TW" || currentLang === "ja" ? "、" : ", ";
+      const cur = input.value.trim();
+      input.value = !cur ? val : (cur.includes(val) ? cur : `${cur}${sep}${val}`);
+      runIngredientSuggestion(false);
     });
 
-    // Calorie Studio Live Updates
     document.getElementById("calcIngredients").addEventListener("input", renderCalorieStudio);
     document.getElementById("calcServings").addEventListener("change", renderCalorieStudio);
     document.getElementById("btnSpeakNutrition").addEventListener("click", () => {
       const ings = parseIngredientsText(document.getElementById("calcIngredients").value);
       const servings = parseInt(document.getElementById("calcServings").value, 10) || 1;
       const nut = estimateNutrition(ings, servings);
-      speakText(`這組食材分為 ${servings} 人份，每份預估熱量 ${nut.kcal} 大卡，包含蛋白質 ${nut.p} 克、碳水化合物 ${nut.c} 克、脂肪 ${nut.f} 克。`);
+      speakText(T().speakNut(servings, nut));
     });
 
-    // Add Dish Form
     document.getElementById("dishIngredients").addEventListener("input", updateFormLiveNutrition);
     document.getElementById("dishKcalOverride").addEventListener("input", updateFormLiveNutrition);
     document.getElementById("dishStatus").addEventListener("change", () => { statusManuallyPicked = true; });
@@ -2405,16 +2494,16 @@
 
     document.getElementById("btnClearForm").addEventListener("click", () => {
       document.getElementById("addDishForm").reset();
-      attachedFormPhoto = "";
-      statusManuallyPicked = false;
+      attachedFormPhoto = ""; statusManuallyPicked = false;
       document.getElementById("attachedPhotoHint").textContent = "";
       updateFormLiveNutrition();
     });
 
     document.getElementById("addDishForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const t = T();
       const title = document.getElementById("dishTitle").value.trim();
-      if (!title) { showToast("請先填寫菜名"); return; }
+      if (!title) { showToast(t.tNeedTitle); return; }
 
       const category = document.getElementById("dishCategory").value;
       const status = document.getElementById("dishStatus").value;
@@ -2423,34 +2512,25 @@
       const overrideRaw = document.getElementById("dishKcalOverride").value;
 
       recipes.unshift(normalizeRecipe({
-        title,
-        category,
-        status,
-        ingredients: ingredients.length ? ingredients : ["自訂食材"],
+        title, category, status,
+        ingredients: ingredients.length ? ingredients : ["—"],
         notes,
         customKcal: overrideRaw !== "" ? Number(overrideRaw) : null,
-        photo: attachedFormPhoto
+        photo: attachedFormPhoto,
+        isDemo: false
       }));
 
-      if (!saveRecipes()) {
-        recipes.shift();
-        return;
-      }
+      if (!saveRecipes()) { recipes.shift(); return; }
 
-      activeCategory = "全部";
-      activeStatus = "all";
-      activeKcalBand = "all";
+      activeCategory = "全部"; activeStatus = "all"; activeKcalBand = "all";
       renderAll();
-
       e.target.reset();
-      attachedFormPhoto = "";
-      statusManuallyPicked = false;
+      attachedFormPhoto = ""; statusManuallyPicked = false;
       document.getElementById("attachedPhotoHint").textContent = "";
       updateFormLiveNutrition();
-      showToast(`✨ 已收錄「${title}」至料理與剩食庫`);
+      showToast(t.tAdded(title));
     });
 
-    // Recipe Library Actions
     document.getElementById("recipeList").addEventListener("click", (e) => {
       const actionEl = e.target.closest("[data-action]");
       if (!actionEl) return;
@@ -2459,71 +2539,65 @@
       if (!card) return;
       const idx = recipes.findIndex((r) => r.id === card.dataset.id);
       if (idx === -1) return;
-      const item = recipes[idx];
+      const rawItem = recipes[idx];
+      const disp = getDisplayRecipe(rawItem);
+      const t = T();
 
       if (action === "cycle-status") {
-        const curIdx = STATUS_CYCLE.indexOf(item.status || "");
-        item.status = STATUS_CYCLE[(curIdx + 1) % STATUS_CYCLE.length];
-        saveRecipes();
-        renderAll();
-        const meta = STATUS_META[item.status];
-        showToast(`「${item.title}」已切換為 ${meta ? meta.label : "一般（無標記）"}`);
+        const curIdx = STATUS_CYCLE.indexOf(rawItem.status || "");
+        rawItem.status = STATUS_CYCLE[(curIdx + 1) % STATUS_CYCLE.length];
+        saveRecipes(); renderAll();
+        showToast(t.tStatusChanged(disp.title, rawItem.status ? t.statuses[rawItem.status] : t.statusNoneName));
       } else if (action === "save-note") {
         const ta = card.querySelector("[data-note-input]");
-        item.notes = ta ? ta.value.trim().slice(0, 320) : "";
-        saveRecipes();
-        renderAll();
-        showToast(`已更新「${item.title}」的做法備註`);
+        rawItem.notes = ta ? ta.value.trim().slice(0, 320) : "";
+        rawItem.userEditedNotes = true;
+        saveRecipes(); renderAll();
+        showToast(t.tNoteSaved(disp.title));
       } else if (action === "delete") {
         recipes.splice(idx, 1);
-        saveRecipes();
-        renderAll();
-        showToast(`已刪除「${item.title}」`);
+        saveRecipes(); renderAll();
+        showToast(t.tDeleted(disp.title));
       } else if (action === "pick-ing") {
         document.getElementById("ingredientInput").value = actionEl.dataset.ing;
         runIngredientSuggestion(false);
         document.getElementById("studioSection").scrollIntoView({ behavior: "smooth", block: "start" });
       } else if (action === "send-to-calc") {
-        document.getElementById("calcIngredients").value = item.ingredients.join("、");
+        const sep = currentLang === "zh-TW" || currentLang === "ja" ? "、" : ", ";
+        document.getElementById("calcIngredients").value = disp.ingredients.join(sep);
         document.getElementById("calcServings").value = "1";
         renderCalorieStudio();
         document.getElementById("calorieSection").scrollIntoView({ behavior: "smooth", block: "start" });
-        showToast(`已將「${item.title}」帶入熱量計算儀`);
+        showToast(t.tSentCalc(disp.title));
       } else if (action === "speak-recipe") {
-        const nut = estimateNutrition(item.ingredients, 1, item.customKcal);
-        const stLabel = STATUS_META[item.status] ? `，狀態為${STATUS_META[item.status].label.replace(/[^\u4e00-\u9fa5]/g, "")}` : "";
-        const text = `${item.title}${stLabel}。單份預估熱量 ${nut.kcal} 大卡，蛋白質 ${nut.p} 克，碳水 ${nut.c} 克，脂肪 ${nut.f} 克。主要食材有：${item.ingredients.join("、")}。${item.notes ? "做法與備註：" + item.notes : ""}`;
-        speakText(text);
+        const nut = estimateNutrition(disp.ingredients, 1, disp.customKcal);
+        const stText = rawItem.status ? t.statuses[rawItem.status].replace(/^[^\s]+\s/, "") : "";
+        speakText(t.speakCard(disp.title, stText, nut, disp.ingredients.join(", "), disp.notes));
       }
     });
 
-    // Export & Reset
     document.getElementById("exportBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(recipes, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `foodie-studio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `foodie-studio-${currentLang}-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast(`已匯出 ${recipes.length} 筆料理與熱量資料`);
+      showToast(T().tExported(recipes.length));
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
-      if (!confirm("確定要恢復為預設範例清單嗎？（自訂新增的紀錄將被覆蓋）")) return;
-      recipes = defaultRecipes.map(normalizeRecipe);
+      if (!confirm(T().tResetConfirm)) return;
+      recipes = buildDefaultRecipesForLang(currentLang);
       saveRecipes();
-      activeCategory = "全部";
-      activeStatus = "all";
-      activeKcalBand = "all";
+      activeCategory = "全部"; activeStatus = "all"; activeKcalBand = "all";
       renderAll();
-      showToast("已恢復預設範例清單");
+      showToast(T().tResetDone);
     });
 
-    // Initial Render
-    renderAll();
-    renderCalorieStudio();
-    updateFormLiveNutrition();
+    // Initialize in detected/saved language
+    applyLanguage(currentLang, false);
   </script>
 </body>
 </html>
