@@ -3,65 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Foodie 料理靈感與食材運用：輸入手邊食材快速發想料理，追蹤剩食保存狀態與急迫度，記錄火候調味與改編備註。" />
   <title>Foodie 料理靈感與食材運用</title>
   <style>
     :root {
-      --bg: #f8f5f0;
+      --bg: #f7f4ee;
+      --bg-grad-a: #f2f7f1;
+      --bg-grad-b: #fbf6ee;
       --surface: #ffffff;
+      --surface-soft: #fffdfb;
       --text: #272320;
       --muted: #6b625b;
       --accent: #c85a17;
       --accent-hover: #a8470d;
+      --accent-soft: #fdf3eb;
+      --herb: #2e7d52;
+      --herb-soft: #edf7f1;
       --border: #e6dfd5;
       --tag-bg: #f3ece2;
+      --shadow: 0 6px 22px rgba(39, 35, 32, 0.055);
+      --radius: 16px;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
-      background: var(--bg);
+      background: linear-gradient(155deg, var(--bg-grad-a) 0%, var(--bg) 48%, var(--bg-grad-b) 100%);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.6;
-      padding: 28px 16px 60px;
+      padding: 28px 16px 72px;
+      min-height: 100vh;
     }
 
     .app {
-      max-width: 820px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
     header {
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    header h1 {
+    .brand h1 {
       margin: 0 0 6px;
-      font-size: 1.75rem;
+      font-size: 1.8rem;
       letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    header p {
+    .brand p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+    }
+
+    .stats-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      box-shadow: 0 2px 6px rgba(39, 35, 32, 0.04);
+    }
+
+    .stat-pill strong {
+      color: var(--text);
+    }
+
+    .stat-pill.urgent {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #be123c;
+    }
+
+    .stat-pill.urgent strong {
+      color: #9f1239;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+      border-radius: var(--radius);
+      padding: 22px;
       margin-bottom: 18px;
-      box-shadow: 0 4px 14px rgba(39, 35, 32, 0.04);
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.1rem;
+      margin: 0;
+      font-size: 1.12rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-sub {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
     .row {
@@ -70,32 +142,82 @@
       flex-wrap: wrap;
     }
 
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 10px;
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-8 { grid-column: span 8; }
+
+    @media (max-width: 640px) {
+      .col-6, .col-4, .col-8 {
+        grid-column: span 12;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
     input[type="text"],
-    select {
-      flex: 1;
-      min-width: 180px;
+    select,
+    textarea {
+      width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-family: inherit;
       background: #fff;
       color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200, 90, 23, 0.14);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 66px;
+      line-height: 1.5;
     }
 
     button {
       padding: 10px 16px;
       border: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       background: var(--accent);
       color: #fff;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
 
     button:hover {
       background: var(--accent-hover);
+    }
+
+    button:active {
+      transform: translateY(1px);
     }
 
     button.secondary {
@@ -107,21 +229,90 @@
       background: #e7ddd0;
     }
 
+    button.ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    button.ghost:hover {
+      background: #f5efe7;
+      color: var(--text);
+    }
+
+    button.ghost.danger:hover {
+      background: #fff1f2;
+      color: #be123c;
+    }
+
+    .quick-ings {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .quick-ings span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .quick-ing-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .quick-ing-btn:hover {
+      background: var(--accent-soft);
+      border-color: #f3c8a7;
+      color: var(--accent-hover);
+    }
+
+    .filters-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
     .filters {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 2px;
     }
 
     .chip {
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: #d4c6b5;
+      color: var(--text);
+      background: #faf6f0;
     }
 
     .chip.active {
@@ -130,35 +321,177 @@
       border-color: var(--accent);
     }
 
+    .chip.status-chip.active {
+      background: var(--herb);
+      border-color: var(--herb);
+      color: #fff;
+    }
+
     .idea-result {
       margin-top: 14px;
       padding: 14px 16px;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #fdf8f2;
+      border: 1px solid #f2dfc9;
       border-left: 4px solid var(--accent);
       display: none;
+      font-size: 0.9rem;
+    }
+
+    .idea-match-list {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .idea-match-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .idea-match-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .idea-match-note {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
     .recipe-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
     }
 
     .recipe-item {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      background: #fffdfb;
+      border-radius: 14px;
+      padding: 15px;
+      background: var(--surface-soft);
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .recipe-item:hover {
+      border-color: #d9c8b4;
+      box-shadow: 0 8px 20px rgba(39, 35, 32, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .recipe-item.is-urgent {
+      border-color: #fecdd3;
+      background: linear-gradient(180deg, #fffafa 0%, #fffdfb 100%);
+    }
+
+    .recipe-item.is-consumed {
+      opacity: 0.72;
+    }
+
+    .recipe-item.is-consumed h3 {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .recipe-top {
+      display: flex;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
     }
 
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .cat-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--muted);
+    }
+
+    .cat-badge.leftover {
+      background: var(--herb-soft);
+      color: var(--herb);
+      border: 1px solid #c5e6d2;
+    }
+
+    .status-badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: #f3f4f6;
+      color: #4b5563;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .status-badge:hover {
+      opacity: 0.85;
+    }
+
+    .status-urgent {
+      background: #ffe4e6;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+
+    .status-fridge_leftover {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+
+    .status-freezer_prep {
+      background: #e0e7ff;
+      color: #4338ca;
+      border-color: #c7d2fe;
+    }
+
+    .status-pantry_normal {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+
+    .status-consumed {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #bbf7d0;
+    }
+
+    .status-none {
+      background: #faf7f2;
+      color: #9a8f85;
+      border-color: var(--border);
+      font-weight: 500;
+    }
+
     .recipe-item h3 {
-      margin: 0;
-      font-size: 1rem;
+      margin: 6px 0 0;
+      font-size: 1.04rem;
+      line-height: 1.35;
     }
 
     .meta {
@@ -176,102 +509,383 @@
       background: var(--tag-bg);
       color: var(--text);
       font-size: 0.78rem;
-      padding: 2px 8px;
-      border-radius: 6px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tag:hover {
+      background: var(--accent-soft);
+      border-color: #f0c3a0;
+      color: var(--accent-hover);
+    }
+
+    .notes-details {
+      border-top: 1px dashed var(--border);
+      padding-top: 9px;
+      margin-top: 2px;
+    }
+
+    .notes-details summary {
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notes-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .notes-details summary::after {
+      content: "▾";
+      font-size: 0.85rem;
+      transition: transform 0.15s ease;
+    }
+
+    .notes-details[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .notes-details summary.empty-summary {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .note-box {
+      margin-top: 8px;
+      padding: 10px 11px;
+      border-radius: 9px;
+      background: #fdf9f4;
+      border: 1px solid #ede2d4;
+      font-size: 0.83rem;
+      color: #423a34;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+
+    .note-editor {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .note-editor textarea {
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      min-height: 58px;
+    }
+
+    .note-editor-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .note-editor-actions button {
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+    }
+
+    .list-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #272320;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100;
+      max-width: 88vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 14px;
     }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
-      <h1>Foodie 料理靈感與食材運用</h1>
-      <p>輸入手邊食材快速發想料理，或整理你的常用食譜與零浪費點子。</p>
+      <div class="brand">
+        <h1>🍳 Foodie 料理靈感與食材運用</h1>
+        <p>輸入手邊食材快速發想料理，追蹤剩食保存急迫度，並記錄關鍵火候與改編備註。</p>
+      </div>
+      <div class="stats-strip" id="statsStrip"></div>
     </header>
 
+    <!-- 1. Ingredient Matcher -->
     <section class="card">
-      <h2>冰箱／手邊食材配菜發想</h2>
+      <div class="card-head">
+        <h2>🧊 冰箱／手邊食材配菜發想</h2>
+        <span class="card-sub">會優先推薦標記為「🔥 優先消耗」或「🧊 冷藏剩料」的料理</span>
+      </div>
       <div class="row">
-        <input id="ingredientInput" type="text" placeholder="輸入食材，例如：雞蛋、番茄、白飯、洋蔥" />
+        <input id="ingredientInput" type="text" placeholder="輸入食材，例如：雞蛋、番茄、白飯、洋蔥（按 Enter 立即比對）" style="flex:1; min-width: 200px;" />
         <button id="suggestBtn" type="button">產生靈感</button>
       </div>
-      <div id="ideaBox" class="idea-result"></div>
+      <div class="quick-ings">
+        <span>常備點選：</span>
+        <button type="button" class="quick-ing-btn" data-quick-ing="雞蛋">雞蛋</button>
+        <button type="button" class="quick-ing-btn" data-quick-ing="白飯">白飯</button>
+        <button type="button" class="quick-ing-btn" data-quick-ing="番茄">番茄</button>
+        <button type="button" class="quick-ing-btn" data-quick-ing="洋蔥">洋蔥</button>
+        <button type="button" class="quick-ing-btn" data-quick-ing="蔬菜邊角料">蔬菜邊角料</button>
+      </div>
+      <div id="ideaBox" class="idea-result" aria-live="polite"></div>
     </section>
 
+    <!-- 2. Add Dish Form with Storage Status & Cooking Notes -->
     <section class="card">
-      <h2>新增料理點子</h2>
-      <div class="row">
-        <input id="dishTitle" type="text" placeholder="菜名（例如：番茄烘蛋）" />
-        <select id="dishCategory">
-          <option value="家常快手">家常快手</option>
-          <option value="剩食再製">剩食再製</option>
-          <option value="烘焙點心">烘焙點心</option>
-          <option value="異國風味">異國風味</option>
-        </select>
-        <input id="dishIngredients" type="text" placeholder="主要食材（用逗號分隔）" />
-        <button id="addDishBtn" type="button">加入清單</button>
+      <div class="card-head">
+        <h2>✨ 新增料理與剩食紀錄</h2>
+        <span class="card-sub">可加上保存急迫度與簡短做法備註，下廚時展開卡片即看</span>
+      </div>
+      <form id="addDishForm" class="form-grid">
+        <div class="field col-6">
+          <label for="dishTitle">菜名 *</label>
+          <input id="dishTitle" type="text" maxlength="60" placeholder="例如：番茄烘蛋、蔬菜皮高湯麵" required />
+        </div>
+        <div class="field col-6">
+          <label for="dishCategory">料理分類</label>
+          <select id="dishCategory">
+            <option value="家常快手">🍳 家常快手</option>
+            <option value="剩食再製">♻️ 剩食再製</option>
+            <option value="烘焙點心">🥖 烘焙點心</option>
+            <option value="異國風味">🍝 異國風味</option>
+          </select>
+        </div>
+        <div class="field col-4">
+          <label for="dishStatus">保存狀態／急迫度標記</label>
+          <select id="dishStatus">
+            <option value="">— 一般（不標記）</option>
+            <option value="urgent">🔥 優先消耗</option>
+            <option value="fridge_leftover">🧊 冷藏剩料</option>
+            <option value="freezer_prep">❄️ 冷凍備料</option>
+            <option value="pantry_normal">📦 常溫常備</option>
+            <option value="consumed">✅ 已完食</option>
+          </select>
+        </div>
+        <div class="field col-8">
+          <label for="dishIngredients">主要食材（用逗號分隔）</label>
+          <input id="dishIngredients" type="text" maxlength="120" placeholder="例如：隔夜白飯、雞蛋、青蔥、醬油" />
+        </div>
+        <div class="field col-12">
+          <label for="dishNotes">簡短做法或備註（選填：火候、調味或剩食改編想法）</label>
+          <textarea id="dishNotes" rows="2" maxlength="300" placeholder="例如：冷飯先抓鬆、大火快炒至跳動再沿鍋邊嗆醬油；冰箱有剩餘培根或高麗菜絲也能一起下鍋"></textarea>
+        </div>
+        <div class="col-12" style="display:flex; justify-content:flex-end; gap:8px;">
+          <button id="addDishBtn" type="submit">加入料理清單</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3. Recipe List with Dual Filters & Expandable Cards -->
+    <section class="card">
+      <div class="card-head">
+        <h2>📋 料理與剩食清單</h2>
+        <span class="card-sub">點擊狀態徽章可快速切換 · 點開卡片檢視或編輯做法備註</span>
+      </div>
+      <div class="filters-group">
+        <div class="filters" id="filterBar" role="group" aria-label="依料理分類篩選"></div>
+        <div class="filters" id="statusFilterBar" role="group" aria-label="依保存狀態與急迫度篩選"></div>
+      </div>
+      <div class="recipe-list" id="recipeList"></div>
+      <div class="list-footer">
+        <span>💡 點擊卡片上的食材標籤，可直接帶入上方配菜發想。</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" id="exportBtn" class="secondary" style="padding:6px 12px; font-size:0.8rem;">匯出備份 JSON</button>
+          <button type="button" id="resetBtn" class="ghost">恢復範例清單</button>
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>料理清單</h2>
-      <div class="filters" id="filterBar"></div>
-      <div class="recipe-list" id="recipeList"></div>
-    </section>
+    <footer>
+      Foodie 料理靈感與食材運用 · 資料僅存於本機瀏覽器（參考 GitHub Skills：cooklang/pantry、clawic/meal-planner、DedInc/chef-zero-waste、plan-zero-waste-kitchen）
+    </footer>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     const STORAGE_KEY = "foodie_recipes_v1";
+
+    const STATUS_META = {
+      urgent: { label: "🔥 優先消耗", cls: "status-urgent", priority: 0 },
+      fridge_leftover: { label: "🧊 冷藏剩料", cls: "status-fridge_leftover", priority: 1 },
+      freezer_prep: { label: "❄️ 冷凍備料", cls: "status-freezer_prep", priority: 2 },
+      pantry_normal: { label: "📦 常溫常備", cls: "status-pantry_normal", priority: 3 },
+      consumed: { label: "✅ 已完食", cls: "status-consumed", priority: 5 }
+    };
+    const STATUS_CYCLE = ["urgent", "fridge_leftover", "freezer_prep", "pantry_normal", "consumed", ""];
+
     const defaultRecipes = [
       {
-        title: "番茄起司烘蛋",
-        category: "家常快手",
-        ingredients: ["雞蛋", "番茄", "洋蔥", "起司"]
-      },
-      {
+        id: "r-leftover-fried-rice",
         title: "隔夜飯日式炒飯",
         category: "剩食再製",
-        ingredients: ["白飯", "雞蛋", "青蔥", "醬油"]
+        status: "urgent",
+        ingredients: ["白飯", "雞蛋", "青蔥", "醬油"],
+        notes: "隔夜冷藏白飯水分較少最易炒鬆；先下蛋液半熟即入飯大火快炒，起鍋前沿鍋邊嗆一圈醬油與白胡椒最香，可順手清掉冰箱剩餘高麗菜絲或火腿丁。"
       },
       {
+        id: "r-tomato-frittata",
+        title: "番茄起司烘蛋",
+        category: "家常快手",
+        status: "fridge_leftover",
+        ingredients: ["雞蛋", "番茄", "洋蔥", "起司"],
+        notes: "洋蔥先中火炒軟出甜味，番茄去籽略炒收水後倒入蛋液，轉小火加蓋悶 5 分鐘至邊緣微焦、中心滑嫩，撒上剩餘起司邊角利用餘溫融化。"
+      },
+      {
+        id: "r-scrap-broth-noodle",
+        title: "蔬菜邊角黃金高湯麵",
+        category: "剩食再製",
+        status: "freezer_prep",
+        ingredients: ["蔬菜邊角料", "洋蔥皮", "紅蘿蔔皮", "麵條"],
+        notes: "冷凍累積的洋蔥皮、紅蘿蔔皮與芹菜梗洗淨瀝乾，先入空鍋小火乾焙 2 分鐘去生味，加水微滾慢熬 25 分鐘濾出金黃高湯，直接煮麵加少許鹽就很鮮甜。"
+      },
+      {
+        id: "r-focaccia",
         title: "香草佛卡夏麵包",
         category: "烘焙點心",
-        ingredients: ["高筋麵粉", "橄欖油", "迷迭香", "海鹽"]
+        status: "pantry_normal",
+        ingredients: ["高筋麵粉", "橄欖油", "迷迭香", "海鹽"],
+        notes: "高水合麵糰冷藏低溫發酵 12 小時風味最佳，入爐前手指深壓氣孔淋橄欖油；吃不完切片冷凍，或切丁 160°C 烤脆當濃湯／沙拉麵包丁。"
       },
       {
+        id: "r-vongole",
         title: "蒜香白酒蛤蜊義大利麵",
         category: "異國風味",
-        ingredients: ["義大利麵", "蛤蜊", "蒜頭", "橄欖油"]
+        status: "urgent",
+        ingredients: ["義大利麵", "蛤蜊", "蒜頭", "橄欖油"],
+        notes: "煮麵水每公升加 10g 鹽，麵煮至比包裝少 1–2 分鐘；蒜片冷油小火慢煸至淡金黃，蛤蜊開殼即撈出避免縮水，留 2 大匙煮麵澱粉水在鍋中搖勻乳化醬汁。"
       }
     ];
 
-    let recipes = loadRecipes();
-    let activeCategory = "全部";
+    function genId() {
+      return (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : `r-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
+    }
+
+    function normalizeRecipe(item) {
+      return {
+        id: item.id || genId(),
+        title: String(item.title || "").trim() || "未命名料理",
+        category: item.category || "家常快手",
+        status: item.status && STATUS_META[item.status] ? item.status : "",
+        ingredients: Array.isArray(item.ingredients) && item.ingredients.length ? item.ingredients : ["自訂食材"],
+        notes: String(item.notes || "").trim()
+      };
+    }
 
     function loadRecipes() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return [...defaultRecipes];
+        if (!raw) return defaultRecipes.map(normalizeRecipe);
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultRecipes];
+        return Array.isArray(parsed) && parsed.length
+          ? parsed.map(normalizeRecipe)
+          : defaultRecipes.map(normalizeRecipe);
       } catch {
-        return [...defaultRecipes];
+        return defaultRecipes.map(normalizeRecipe);
       }
     }
 
     function saveRecipes() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+      } catch (err) {
+        showToast("儲存失敗，請確認瀏覽器儲存空間設定");
+      }
+    }
+
+    let recipes = loadRecipes();
+    let activeCategory = "全部";
+    let activeStatus = "all";
+    let statusManuallyPicked = false;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getStatusPriority(status) {
+      return STATUS_META[status] ? STATUS_META[status].priority : 4;
+    }
+
+    function renderStats() {
+      const strip = document.getElementById("statsStrip");
+      const urgentCount = recipes.filter((r) => r.status === "urgent").length;
+      const fridgeCount = recipes.filter((r) => r.status === "fridge_leftover").length;
+      strip.innerHTML = `
+        <span class="stat-pill">共 <strong>${recipes.length}</strong> 道料理</span>
+        <span class="stat-pill ${urgentCount ? "urgent" : ""}">🔥 優先消耗 <strong>${urgentCount}</strong></span>
+        <span class="stat-pill">🧊 冷藏剩料 <strong>${fridgeCount}</strong></span>
+      `;
     }
 
     function renderFilters() {
       const categories = ["全部", "家常快手", "剩食再製", "烘焙點心", "異國風味"];
       const bar = document.getElementById("filterBar");
-      bar.innerHTML = "";
+      bar.innerHTML = '<span class="filter-label">分類：</span>';
 
       categories.forEach((cat) => {
+        const count = cat === "全部" ? recipes.length : recipes.filter((r) => r.category === cat).length;
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `chip ${activeCategory === cat ? "active" : ""}`;
-        btn.textContent = cat;
+        btn.textContent = `${cat} (${count})`;
         btn.addEventListener("click", () => {
           activeCategory = cat;
           renderFilters();
@@ -279,41 +893,97 @@
         });
         bar.appendChild(btn);
       });
+
+      const statusBar = document.getElementById("statusFilterBar");
+      statusBar.innerHTML = '<span class="filter-label">急迫度／保存狀態：</span>';
+      const statusOptions = [
+        { key: "all", label: "全部狀態" },
+        { key: "urgent", label: "🔥 優先消耗" },
+        { key: "fridge_leftover", label: "🧊 冷藏剩料" },
+        { key: "freezer_prep", label: "❄️ 冷凍備料" },
+        { key: "pantry_normal", label: "📦 常溫常備" },
+        { key: "consumed", label: "✅ 已完食" }
+      ];
+
+      statusOptions.forEach((opt) => {
+        const count = opt.key === "all"
+          ? recipes.length
+          : recipes.filter((r) => r.status === opt.key).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `chip status-chip ${activeStatus === opt.key ? "active" : ""}`;
+        btn.textContent = opt.key === "all" ? opt.label : `${opt.label} (${count})`;
+        btn.addEventListener("click", () => {
+          activeStatus = opt.key;
+          renderFilters();
+          renderRecipes();
+        });
+        statusBar.appendChild(btn);
+      });
     }
 
     function renderRecipes() {
       const list = document.getElementById("recipeList");
-      const filtered = activeCategory === "全部"
-        ? recipes
-        : recipes.filter((item) => item.category === activeCategory);
+      const filtered = recipes
+        .filter((item) => activeCategory === "全部" || item.category === activeCategory)
+        .filter((item) => activeStatus === "all" || item.status === activeStatus)
+        .sort((a, b) => getStatusPriority(a.status) - getStatusPriority(b.status));
 
       if (!filtered.length) {
-        list.innerHTML = `<p class="meta">這個分類目前還沒有料理，上方輸入即可新增。</p>`;
+        list.innerHTML = `<p class="meta" style="grid-column:1/-1; text-align:center; padding:18px 0;">這個篩選條件下目前還沒有料理，可切換篩選或於上方新增。</p>`;
         return;
       }
 
-      list.innerHTML = filtered.map((item) => `
-        <article class="recipe-item">
-          <div>
-            <div class="meta">${item.category}</div>
-            <h3>${escapeHtml(item.title)}</h3>
-          </div>
-          <div class="tags">
-            ${item.ingredients.map((ing) => `<span class="tag">${escapeHtml(ing)}</span>`).join("")}
-          </div>
-        </article>
-      `).join("");
+      list.innerHTML = filtered.map((item) => {
+        const st = STATUS_META[item.status];
+        const statusLabel = st ? st.label : "＋ 標記保存狀態";
+        const statusCls = st ? st.cls : "status-none";
+        const cardStateClass = item.status === "urgent"
+          ? "is-urgent"
+          : (item.status === "consumed" ? "is-consumed" : "");
+        const hasNotes = Boolean(item.notes);
+
+        return `
+          <article class="recipe-item ${cardStateClass}" data-id="${escapeHtml(item.id)}">
+            <div>
+              <div class="recipe-top">
+                <div class="badges">
+                  <span class="cat-badge ${item.category === "剩食再製" ? "leftover" : ""}">${item.category === "剩食再製" ? "♻️ " : ""}${escapeHtml(item.category)}</span>
+                  <button type="button" class="status-badge ${statusCls}" data-action="cycle-status" title="點擊快速切換保存狀態／急迫度">${statusLabel}</button>
+                </div>
+                <button type="button" class="ghost danger" data-action="delete" aria-label="刪除 ${escapeHtml(item.title)}" title="刪除這道料理">✕</button>
+              </div>
+              <h3>${escapeHtml(item.title)}</h3>
+            </div>
+
+            <div class="tags">
+              ${item.ingredients.map((ing) => `<button type="button" class="tag" data-action="pick-ing" data-ing="${escapeHtml(ing)}" title="點此帶入配菜發想">${escapeHtml(ing)}</button>`).join("")}
+            </div>
+
+            <details class="notes-details">
+              <summary class="${hasNotes ? "" : "empty-summary"}">
+                ${hasNotes ? "📝 展開做法／備註" : "＋ 補充做法／備註（選填）"}
+              </summary>
+              ${hasNotes ? `<div class="note-box">${escapeHtml(item.notes)}</div>` : ""}
+              <div class="note-editor">
+                <textarea data-note-input maxlength="300" placeholder="記錄關鍵火候、調味比例或剩食改編想法...">${escapeHtml(item.notes)}</textarea>
+                <div class="note-editor-actions">
+                  <button type="button" class="secondary" data-action="save-note">儲存備註</button>
+                </div>
+              </div>
+            </details>
+          </article>
+        `;
+      }).join("");
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function renderAll() {
+      renderStats();
+      renderFilters();
+      renderRecipes();
     }
 
-    document.getElementById("suggestBtn").addEventListener("click", () => {
+    function runIngredientSuggestion() {
       const raw = document.getElementById("ingredientInput").value.trim();
       const ideaBox = document.getElementById("ideaBox");
       ideaBox.style.display = "block";
@@ -325,6 +995,7 @@
 
       const tokens = raw.split(/[,，、\s]+/).filter(Boolean);
       const matched = recipes
+        .filter((r) => r.status !== "consumed")
         .map((r) => {
           const hits = r.ingredients.filter((ing) =>
             tokens.some((t) => ing.includes(t) || t.includes(ing))
@@ -332,50 +1003,179 @@
           return { recipe: r, hits };
         })
         .filter((entry) => entry.hits.length > 0)
-        .sort((a, b) => b.hits.length - a.hits.length);
+        .sort((a, b) => {
+          // 優先消耗與冷藏剩料優先，再依命中食材數排序
+          const pa = getStatusPriority(a.recipe.status);
+          const pb = getStatusPriority(b.recipe.status);
+          if (b.hits.length !== a.hits.length) return b.hits.length - a.hits.length;
+          return pa - pb;
+        });
 
       if (!matched.length) {
-        ideaBox.innerHTML = `目前清單中沒有直接對應「${escapeHtml(raw)}」的料理，建議先加入你的常用食譜或試試看清炒／烘蛋／燉煮做法。`;
+        ideaBox.innerHTML = `目前清單中沒有直接對應「<strong>${escapeHtml(raw)}</strong>」的料理，建議先在下方加入你的食譜，或試試看清炒／烘蛋／燉煮做法。`;
         return;
       }
 
       ideaBox.innerHTML = `
-        <strong>推薦搭配：</strong>
-        ${matched.map((m) => `${escapeHtml(m.recipe.title)}（符合：${m.hits.map(escapeHtml).join("、")}）`).join("；")}
+        <strong>推薦搭配（依食材命中數與急迫度排序）：</strong>
+        <ul class="idea-match-list">
+          ${matched.map((m) => {
+            const st = STATUS_META[m.recipe.status];
+            const stBadge = st ? `<span class="status-badge ${st.cls}" style="cursor:default;">${st.label}</span>` : "";
+            const noteLine = m.recipe.notes
+              ? `<p class="idea-match-note">📝 ${escapeHtml(m.recipe.notes)}</p>`
+              : "";
+            return `
+              <li class="idea-match-item">
+                <div class="idea-match-top">
+                  <span>${escapeHtml(m.recipe.title)}</span>
+                  ${stBadge}
+                  <span class="meta">（符合：${m.hits.map(escapeHtml).join("、")}）</span>
+                </div>
+                ${noteLine}
+              </li>
+            `;
+          }).join("")}
+        </ul>
       `;
+    }
+
+    document.getElementById("suggestBtn").addEventListener("click", runIngredientSuggestion);
+    document.getElementById("ingredientInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runIngredientSuggestion();
+      }
     });
 
-    document.getElementById("addDishBtn").addEventListener("click", () => {
+    document.querySelectorAll("[data-quick-ing]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById("ingredientInput");
+        const val = btn.dataset.quickIng;
+        const current = input.value.trim();
+        if (!current) {
+          input.value = val;
+        } else if (!current.includes(val)) {
+          input.value = `${current}、${val}`;
+        }
+        runIngredientSuggestion();
+      });
+    });
+
+    document.getElementById("dishStatus").addEventListener("change", () => {
+      statusManuallyPicked = true;
+    });
+
+    document.getElementById("dishCategory").addEventListener("change", (e) => {
+      if (!statusManuallyPicked && e.target.value === "剩食再製") {
+        document.getElementById("dishStatus").value = "fridge_leftover";
+      }
+    });
+
+    document.getElementById("addDishForm").addEventListener("submit", (e) => {
+      e.preventDefault();
       const titleInput = document.getElementById("dishTitle");
       const catInput = document.getElementById("dishCategory");
+      const statusInput = document.getElementById("dishStatus");
       const ingInput = document.getElementById("dishIngredients");
+      const notesInput = document.getElementById("dishNotes");
 
       const title = titleInput.value.trim();
+      if (!title) {
+        showToast("請先填寫菜名");
+        titleInput.focus();
+        return;
+      }
+
       const category = catInput.value;
+      const status = statusInput.value;
       const ingredients = ingInput.value
         .split(/[,，、]+/)
         .map((s) => s.trim())
         .filter(Boolean);
+      const notes = notesInput.value.trim();
 
-      if (!title) return;
-
-      recipes.unshift({
+      recipes.unshift(normalizeRecipe({
         title,
         category,
-        ingredients: ingredients.length ? ingredients : ["自訂食材"]
-      });
+        status,
+        ingredients: ingredients.length ? ingredients : ["自訂食材"],
+        notes
+      }));
 
       saveRecipes();
       activeCategory = "全部";
-      renderFilters();
-      renderRecipes();
+      activeStatus = "all";
+      renderAll();
 
       titleInput.value = "";
       ingInput.value = "";
+      notesInput.value = "";
+      statusInput.value = "";
+      statusManuallyPicked = false;
+      showToast(`已加入「${title}」到料理清單`);
     });
 
-    renderFilters();
-    renderRecipes();
+    document.getElementById("recipeList").addEventListener("click", (e) => {
+      const actionEl = e.target.closest("[data-action]");
+      if (!actionEl) return;
+      const action = actionEl.dataset.action;
+      const card = actionEl.closest("[data-id]");
+      if (!card) return;
+      const id = card.dataset.id;
+      const idx = recipes.findIndex((r) => r.id === id);
+      if (idx === -1) return;
+
+      if (action === "cycle-status") {
+        const curIdx = STATUS_CYCLE.indexOf(recipes[idx].status || "");
+        const next = STATUS_CYCLE[(curIdx + 1) % STATUS_CYCLE.length];
+        recipes[idx].status = next;
+        saveRecipes();
+        renderAll();
+        const meta = STATUS_META[next];
+        showToast(`「${recipes[idx].title}」已標記為 ${meta ? meta.label : "一般（無標記）"}`);
+      } else if (action === "save-note") {
+        const ta = card.querySelector("[data-note-input]");
+        recipes[idx].notes = ta ? ta.value.trim().slice(0, 300) : "";
+        saveRecipes();
+        renderAll();
+        showToast(`已更新「${recipes[idx].title}」的做法與備註`);
+      } else if (action === "delete") {
+        const removed = recipes.splice(idx, 1)[0];
+        saveRecipes();
+        renderAll();
+        showToast(`已刪除「${removed.title}」`);
+      } else if (action === "pick-ing") {
+        const ing = actionEl.dataset.ing;
+        const input = document.getElementById("ingredientInput");
+        input.value = ing;
+        runIngredientSuggestion();
+        input.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(recipes, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `foodie-recipes-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`已匯出 ${recipes.length} 筆料理紀錄`);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("確定要恢復為預設範例料理嗎？（你自行新增的紀錄將被覆蓋）")) return;
+      recipes = defaultRecipes.map(normalizeRecipe);
+      saveRecipes();
+      activeCategory = "全部";
+      activeStatus = "all";
+      renderAll();
+      showToast("已恢復預設範例清單");
+    });
+
+    renderAll();
   </script>
 </body>
 </html>
