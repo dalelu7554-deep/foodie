@@ -649,40 +649,138 @@
     .toast.show { opacity: 1; transform: translateY(0); }
     .site-footer { text-align: center; font-size: 0.76rem; color: var(--muted); padding-top: 8px; }
 
-    /* World Cuisine Recipe Generator */
+    /* Fridge ↔ World Cuisine Live Workbench */
+    .workbench-panel {
+      border: 1.5px solid var(--border-strong);
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      box-shadow: var(--shadow-md);
+    }
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .fridge-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 84px;
+    }
+    .fridge-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .fridge-head h3 {
+      margin: 0; font-size: 0.94rem; font-weight: 800; display: flex; align-items: center; gap: 6px;
+    }
+    .fridge-count {
+      font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: var(--sage); color: #fff;
+    }
+    .fridge-active-list {
+      display: flex; flex-wrap: wrap; gap: 6px; min-height: 36px;
+      padding: 8px; border-radius: 11px; background: #fff; border: 1px solid var(--border);
+    }
+    .fridge-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 999px;
+      background: var(--sage); color: #fff; font-size: 0.76rem; font-weight: 700;
+      border: none; cursor: pointer; font-family: inherit; transition: opacity 0.14s ease;
+    }
+    .fridge-chip:hover { opacity: 0.85; }
+    .fridge-add-row { display: flex; gap: 6px; }
+    .fridge-add-row input { padding: 8px 10px; font-size: 0.82rem; }
+    .fridge-palette { display: flex; flex-wrap: wrap; gap: 5px; }
+    .palette-chip {
+      padding: 4px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+      border: 1px solid var(--border); background: #fff; color: var(--ink-soft);
+      cursor: pointer; font-family: inherit; transition: all 0.14s ease;
+    }
+    .palette-chip:hover { border-color: var(--sage); color: var(--sage); }
+    .palette-chip.in-fridge { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); font-weight: 700; }
+
+    .recipes-stage { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .stage-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .match-summary-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; border-radius: 12px; background: var(--sage-soft); border: 1px solid #b8e3ca;
+      font-size: 0.82rem; font-weight: 600; color: #16442d;
+    }
     .cuisine-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .cuisine-pill {
-      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--ink-soft); font-size: 0.8rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink-soft); font-size: 0.78rem; font-weight: 600;
       font-family: inherit; cursor: pointer; transition: all 0.14s ease;
     }
     .cuisine-pill:hover { border-color: var(--border-strong); background: var(--surface-2); }
     .cuisine-pill.active { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 3px 10px rgba(24, 21, 18, 0.18); }
 
-    .gen-controls {
-      display: grid; grid-template-columns: 1.5fr 0.6fr 0.7fr auto; gap: 10px; align-items: end; margin-top: 12px;
+    .world-recipe-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px;
     }
-    .gen-result-card {
-      margin-top: 18px; border: 1px solid var(--border-strong); border-radius: 16px;
-      background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
-      overflow: hidden; box-shadow: var(--shadow-sm);
+    .wr-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 15px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
-    .gen-result-head {
-      padding: 16px 20px; background: linear-gradient(135deg, #211c18 0%, #2d241d 60%, #1d2d25 100%);
-      color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    .wr-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+    .wr-card.ready-now { border: 1.5px solid #34a86e; background: linear-gradient(180deg, #f6fdf9 0%, #ffffff 42%); }
+    .wr-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .wr-cuisine { font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #f2ede5; color: var(--ink-soft); }
+    .wr-match-pill { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .wr-match-pill.perfect { background: var(--sage); color: #fff; }
+    .wr-match-pill.high { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .wr-match-pill.low { background: #f3f4f6; color: #4b5563; }
+    .wr-meter { height: 5px; border-radius: 999px; background: #ebe5dc; overflow: hidden; }
+    .wr-meter > span { display: block; height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .wr-title { font-family: "Noto Serif TC", Georgia, serif; font-size: 1.03rem; font-weight: 700; margin: 2px 0 0; line-height: 1.32; }
+    .wr-meta { font-size: 0.75rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; font-weight: 600; }
+    .wr-ing-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .wr-ing-pill { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 7px; }
+    .wr-ing-pill.have { background: var(--sage-soft); color: #16442d; border: 1px solid #b5e1c7; }
+    .wr-ing-pill.miss { background: #fff7ed; color: #9a3412; border: 1px dashed #fdba74; cursor: pointer; }
+    .wr-ing-pill.miss:hover { background: #ffedd5; }
+    .wr-actions { display: flex; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); }
+
+    /* Interactive Cooking Sheet Modal */
+    .recipe-modal-box {
+      background: #fff; color: var(--ink); width: 100%; max-width: 780px; max-height: 90vh;
+      border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-lg); border: 1px solid var(--border);
     }
-    .gen-result-head h3 {
-      font-family: "Noto Serif TC", Georgia, serif; margin: 4px 0 2px; font-size: 1.22rem; font-weight: 700;
+    .recipe-modal-head {
+      padding: 18px 22px; background: linear-gradient(135deg, #1d1916 0%, #2a231d 55%, #1d2d25 100%);
+      color: #fff; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
     }
-    .gen-result-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.75rem; color: rgba(255,255,255,0.82); }
-    .gen-result-meta span { background: rgba(255,255,255,0.12); padding: 3px 9px; border-radius: 999px; }
-    .gen-result-body {
-      padding: 18px 20px; display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 20px; align-items: start;
+    .recipe-modal-head h3 { font-family: "Noto Serif TC", Georgia, serif; margin: 4px 0 4px; font-size: 1.3rem; }
+    .recipe-modal-scroll { padding: 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+    .rm-grid { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 20px; align-items: start; }
+    .rm-section-title { font-size: 0.82rem; font-weight: 800; color: var(--ink); margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .rm-step-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .rm-step-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 0.86rem; cursor: pointer; transition: all 0.14s ease;
     }
-    .gen-subhead {
-      font-size: 0.8rem; font-weight: 800; color: var(--ink); letter-spacing: 0.03em;
-      text-transform: uppercase; margin: 0 0 8px; display: flex; align-items: center; gap: 6px;
+    .rm-step-item.done { background: var(--sage-soft); border-color: #b5e1c7; color: var(--muted); text-decoration: line-through; }
+    .rm-step-item input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--sage); flex-shrink: 0; }
+    .timer-widget {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 13px; background: #1d1916; color: #fff;
     }
+    .timer-clock { font-family: "Plus Jakarta Sans", monospace; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.05em; color: #f3a678; }
+    .recipe-modal-foot {
+      padding: 14px 22px; border-top: 1px solid var(--border); background: var(--surface-2);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
     .gen-ing-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .gen-ing-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -691,32 +789,26 @@
     .gen-ing-row.matched { background: var(--sage-soft); border-color: #b7e2c8; color: #16442d; font-weight: 600; }
     .gen-ing-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
     .gen-ing-badge.have { background: var(--sage); color: #fff; }
-    .gen-ing-badge.need { background: #ebe5dc; color: var(--muted); }
+    .gen-ing-badge.need { background: #ffedd5; color: #9a3412; }
     .gen-extra-box {
       margin-top: 10px; padding: 10px 12px; border-radius: 10px;
       background: var(--accent-soft); border: 1px solid #f0cfb4; font-size: 0.8rem; color: #6b2b0a;
     }
-    .gen-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem; color: var(--ink-soft); }
-    .gen-steps li { line-height: 1.58; }
     .gen-tip-box {
-      margin-top: 12px; padding: 11px 13px; border-radius: 11px;
+      margin-top: 10px; padding: 11px 13px; border-radius: 11px;
       background: var(--sage-soft); border-left: 3px solid var(--sage); font-size: 0.81rem; color: #18422d;
     }
-    .gen-result-foot {
-      padding: 13px 20px; border-top: 1px solid var(--border); background: var(--surface-2);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-    }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .hero-band { grid-template-columns: 1fr; }
       .studio-grid { grid-template-columns: 1fr; }
-      .gen-controls { grid-template-columns: 1fr 1fr; }
-      .gen-result-body { grid-template-columns: 1fr; }
+      .workbench-grid { grid-template-columns: 1fr; }
+      .fridge-box { position: static; }
+      .rm-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .capture-actions { grid-template-columns: 1fr; }
       .nutrition-studio { grid-template-columns: 1fr; text-align: center; }
-      .gen-controls { grid-template-columns: 1fr; }
       .c-8, .c-6, .c-4, .c-3 { grid-column: span 12; }
       .kpi-value { font-size: 1.15rem; }
       .nav-links { display: none; }
@@ -735,9 +827,9 @@
       </a>
 
       <nav class="nav-links" aria-label="Navigation">
+        <a class="nav-pill" href="#generatorSection" id="navGenPill">🌍 各國食譜配對</a>
         <a class="nav-pill" href="#studioSection" data-i18n="navStudio">📸 拍照與語音</a>
         <a class="nav-pill" href="#calorieSection" data-i18n="navCalorie">🔥 熱量計算儀</a>
-        <a class="nav-pill" href="#generatorSection" id="navGenPill">🌍 各國食譜生成</a>
         <a class="nav-pill" href="#addSection" data-i18n="navAdd">✨ 新增料理</a>
         <a class="nav-pill" href="#librarySection" data-i18n="navLibrary">📋 料理與剩食庫</a>
       </nav>
@@ -780,6 +872,55 @@
         <div class="kpi-tile sage">
           <div class="kpi-label" data-i18n="kpiAvgLabel">平均單份熱量</div>
           <div class="kpi-value" id="kpiAvgKcal">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAGSHIP: Fridge Ingredients ↔ Live World Cuisine Recipes Workbench -->
+    <section id="generatorSection" class="panel workbench-panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="genTitle">🌍 各國食譜 × 我的冰箱食材即時連動</h2>
+          <p class="panel-sub" id="genSub">在左側勾選或新增冰箱現有食材，右側 7 國食譜立即重算匹配度 %、標示缺料，點開即可進入互動烹調模式與計時器！</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnPullPantryToGen" type="button" class="btn btn-outline btn-sm">🔥 同步優先消耗食材</button>
+          <select id="genDiet" style="width:auto; padding:6px 10px; font-size:0.8rem;"></select>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <!-- Left: Interactive Fridge Basket -->
+        <aside class="fridge-box" aria-label="My Fridge Ingredients">
+          <div class="fridge-head">
+            <h3>🧊 <span id="fridgeTitle">我的冰箱食材籃</span></h3>
+            <span class="fridge-count" id="fridgeCountBadge">0</span>
+          </div>
+
+          <div id="fridgeActiveChips" class="fridge-active-list"></div>
+
+          <form id="fridgeAddForm" class="fridge-add-row">
+            <input id="fridgeAddInput" type="text" maxlength="40" placeholder="輸入食材按 Enter 加入..." />
+            <button type="submit" class="btn btn-dark btn-sm" id="btnFridgeAdd">＋</button>
+          </form>
+
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="btnFridgeVoice" type="button" class="btn btn-outline btn-sm" style="flex:1;">🎙️ 語音加入</button>
+            <button id="btnFridgeCam" type="button" class="btn btn-outline btn-sm" style="flex:1;">📷 拍照加入</button>
+            <button id="btnFridgeClear" type="button" class="btn btn-ghost btn-sm">清空</button>
+          </div>
+
+          <div>
+            <div style="font-size:0.74rem; font-weight:700; color:var(--muted); margin-bottom:6px;" id="fridgePaletteLabel">點一下切換食材（右側食譜即時連動）：</div>
+            <div id="fridgePalette" class="fridge-palette"></div>
+          </div>
+        </aside>
+
+        <!-- Right: Live Matched World Recipes Wall -->
+        <div class="recipes-stage">
+          <div id="genCuisineBar" class="cuisine-pills" role="group" aria-label="Cuisine style"></div>
+          <div id="matchSummaryBanner" class="match-summary-banner"></div>
+          <div id="worldRecipeGrid" class="world-recipe-grid"></div>
         </div>
       </div>
     </section>
@@ -917,40 +1058,6 @@
       </section>
     </div>
 
-    <!-- World Cuisine Recipe Generator × Ingredient Pairing -->
-    <section id="generatorSection" class="panel">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title" id="genTitle">🌍 各國主廚食譜生成器 × 手邊食材搭配</h2>
-          <p class="panel-sub" id="genSub">依你手邊的食材與選擇的國家風格（台／義／法／日／韓／墨／泰），即時生成含步驟、火候、剩食加料建議與熱量的專屬食譜。</p>
-        </div>
-        <button id="btnPullPantryToGen" type="button" class="btn btn-outline btn-sm">🧊 帶入優先消耗／手邊食材</button>
-      </div>
-
-      <div id="genCuisineBar" class="cuisine-pills" role="group" aria-label="Cuisine style"></div>
-
-      <div class="gen-controls">
-        <div class="field">
-          <label for="genIngredients"><span id="genIngLabel">要搭配的手邊食材</span> <span class="hint" id="genIngHint">支援 7 語系輸入，逗號分隔</span></label>
-          <input id="genIngredients" type="text" placeholder="例如：雞蛋、番茄、洋蔥、白飯、雞胸肉" />
-        </div>
-        <div class="field">
-          <label for="genServings" id="genServLabel">份量</label>
-          <select id="genServings"></select>
-        </div>
-        <div class="field">
-          <label for="genDiet" id="genDietLabel">飲食偏好</label>
-          <select id="genDiet"></select>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="btnGenerateRecipe" type="button" class="btn btn-primary">✨ 生成食譜</button>
-          <button id="btnShuffleRecipe" type="button" class="btn btn-outline" title="換一道">🔄</button>
-        </div>
-      </div>
-
-      <div id="genOutput"></div>
-    </section>
-
     <!-- Add New Dish -->
     <section id="addSection" class="panel">
       <div class="panel-head">
@@ -1052,6 +1159,65 @@
       Foodie Studio · 支援 7 語系介面與語音 · 資料僅存於本機瀏覽器（參考 GitHub Skills：cooklang/pantry、clawic/meal-planner、DedInc/chef-zero-waste）
     </footer>
   </main>
+
+  <!-- Interactive Full Recipe & Cooking Mode Modal -->
+  <div id="recipeDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+    <div class="recipe-modal-box">
+      <div class="recipe-modal-head">
+        <div>
+          <div id="rmBadges" style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.74rem;"></div>
+          <h3 id="rmTitle"></h3>
+          <p id="rmIntro" style="margin:0; font-size:0.82rem; color:rgba(255,255,255,0.78);"></p>
+        </div>
+        <button id="btnCloseRecipeModal" type="button" class="btn btn-ghost btn-sm" style="color:#e5ded3; flex-shrink:0;">✕</button>
+      </div>
+
+      <div class="recipe-modal-scroll">
+        <!-- Cooking Countdown Timer -->
+        <div class="timer-widget">
+          <div>
+            <div style="font-size:0.72rem; color:rgba(255,255,255,0.72); font-weight:600;" id="rmTimerLabel">⏱️ 內建烹調計時器</div>
+            <div class="timer-clock" id="rmTimerDisplay">15:00</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="btnTimerMinus" class="btn btn-outline btn-sm" style="background:#2e2823; color:#fff; border-color:rgba(255,255,255,0.2);">-1m</button>
+            <button type="button" id="btnTimerPlus" class="btn btn-outline btn-sm" style="background:#2e2823; color:#fff; border-color:rgba(255,255,255,0.2);">+1m</button>
+            <button type="button" id="btnTimerToggle" class="btn btn-primary btn-sm">▶ 開始計時</button>
+            <button type="button" id="btnTimerReset" class="btn btn-ghost btn-sm" style="color:#d6cfc5;">↺</button>
+          </div>
+        </div>
+
+        <div class="rm-grid">
+          <div>
+            <div class="rm-section-title">
+              <span id="rmIngHead">🧺 食材份量與冰箱比對</span>
+              <select id="rmServings" style="width:auto; padding:4px 8px; font-size:0.78rem;"></select>
+            </div>
+            <div id="rmKcalStrip" class="kcal-card-strip" style="margin-bottom:10px;"></div>
+            <ul id="rmIngList" class="gen-ing-list"></ul>
+            <div id="rmMissingActions" style="margin-top:8px;"></div>
+            <div id="rmExtraBox"></div>
+          </div>
+
+          <div>
+            <div class="rm-section-title">
+              <span id="rmStepsHead">👨‍🍳 互動烹調步驟（點擊打勾）</span>
+            </div>
+            <ul id="rmStepsList" class="rm-step-list"></ul>
+            <div id="rmTipBox" class="gen-tip-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-modal-foot">
+        <button type="button" id="btnCookedDeduct" class="btn btn-sage btn-sm">✅ 我做好了！扣除已用冰箱食材</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="btnRmSpeak" class="btn btn-outline btn-sm">🔊 語音朗讀步驟</button>
+          <button type="button" id="btnRmSave" class="btn btn-primary btn-sm">✨ 收藏至我的料理庫</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Camera Modal -->
   <div id="cameraModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
@@ -2408,11 +2574,9 @@
 
       document.getElementById("calcIngredients").value = raw;
       renderCalorieStudio();
-      const genIngInput = document.getElementById("genIngredients");
-      if (genIngInput && typeof generateWorldRecipe === "function") {
-        genIngInput.value = raw;
-        genShuffleOffset = 0;
-        generateWorldRecipe(false);
+      const addedTokens = parseIngredientsText(raw);
+      if (addedTokens.length && typeof addIngredientsToFridge === "function") {
+        addIngredientsToFridge(addedTokens, false);
       }
 
       const tokens = parseIngredientsText(raw);
@@ -3113,26 +3277,292 @@
 
     function GT() { return GEN_I18N[currentLang] || GEN_I18N["zh-TW"]; }
 
-    function renderGeneratorUI() {
+    /* =====================================================================
+       FRIDGE BASKET ↔ LIVE WORLD CUISINE RECIPES WORKBENCH + COOKING MODAL
+       ===================================================================== */
+    const FRIDGE_KEY = "foodie_fridge_v1";
+
+    const WB_UI = {
+      "zh-TW": {
+        fridgeTitle: "我的冰箱食材籃", addPh: "輸入食材按 Enter 加入...", btnVoice: "🎙️ 語音加入", btnCam: "📷 拍照加入", btnClear: "清空",
+        paletteLabel: "點一下切換食材（右側 7 國食譜即時重算）：", emptyFridge: "目前冰箱是空的，點下方食材或輸入加入！",
+        readyBadge: "🟢 100% 可立刻開煮！", highBadge: (p, m) => `🟠 ${p}% 匹配 · 只差 ${m} 樣`, lowBadge: (p, m) => `${p}% 匹配 · 缺 ${m} 樣`,
+        summaryBanner: (ready, total, cnt) => `🧊 目前冰箱有 ${cnt} 項食材 → <strong>${ready} 道可立刻開煮</strong>（共 ${total} 道各國食譜即時排序中）`,
+        btnOpenCook: "👨‍🍳 開啟完整食譜與步驟", btnQuickSave: "✨ 收藏",
+        rmTimerLabel: "⏱️ 內建烹調計時器", timerStart: "▶ 開始計時", timerPause: "⏸ 暫停",
+        rmIngHead: "🧺 食材份量與冰箱比對", rmStepsHead: "👨‍🍳 互動烹調步驟（點擊打勾）",
+        btnCopyMissing: (n) => `🛒 複製 ${n} 項缺料採買清單`,
+        btnDeduct: "✅ 我做好了！扣除已用冰箱食材", btnRmSpeak: "🔊 語音朗讀步驟", btnRmSave: "✨ 收藏至我的料理庫",
+        tAddedFridge: (s) => `🧊 已加入冰箱「${s}」，右側各國食譜已即時更新！`,
+        tRemovedFridge: (s) => `已從冰箱移除「${s}」`,
+        tDeducted: (n) => `🎉 太棒了！已從冰箱扣除 ${n} 項已使用食材`,
+        tCopiedMiss: "🛒 已複製缺料採買清單！", tTimerDone: "⏰ 烹調計時時間到囉！",
+        paletteItems: ["雞蛋", "番茄", "白飯", "洋蔥", "義大利麵", "雞胸肉", "雞腿肉", "豬肉", "板豆腐", "高麗菜", "花椰菜", "紅蘿蔔", "馬鈴薯", "香菇", "起司", "麵包", "蒜頭", "青蔥", "橄欖油", "醬油", "蔬菜邊角料", "咖哩塊"],
+        starterFridge: ["雞蛋", "番茄", "白飯", "洋蔥", "青蔥", "橄欖油", "醬油"]
+      },
+      en: {
+        fridgeTitle: "My Fridge Basket", addPh: "Add ingredient + Enter...", btnVoice: "🎙️ Voice", btnCam: "📷 Photo", btnClear: "Clear",
+        paletteLabel: "Tap to toggle (World recipes update live →):", emptyFridge: "Fridge is empty — tap ingredients below to add!",
+        readyBadge: "🟢 100% Ready to Cook!", highBadge: (p, m) => `🟠 ${p}% match · ${m} missing`, lowBadge: (p, m) => `${p}% match · ${m} missing`,
+        summaryBanner: (ready, total, cnt) => `🧊 ${cnt} items in fridge → <strong>${ready} ready to cook now</strong> (${total} world recipes ranked live)`,
+        btnOpenCook: "👨‍🍳 Open Full Recipe & Steps", btnQuickSave: "✨ Save",
+        rmTimerLabel: "⏱️ Built-in Cooking Timer", timerStart: "▶ Start Timer", timerPause: "⏸ Pause",
+        rmIngHead: "🧺 Ingredients vs. Your Fridge", rmStepsHead: "👨‍🍳 Interactive Cooking Steps (Tap to check)",
+        btnCopyMissing: (n) => `🛒 Copy ${n} Missing Item${n > 1 ? "s" : ""}`,
+        btnDeduct: "✅ Done Cooking! Deduct Used Fridge Items", btnRmSpeak: "🔊 Read Steps Aloud", btnRmSave: "✨ Save to Library",
+        tAddedFridge: (s) => `🧊 Added "${s}" to fridge — recipes updated live!`,
+        tRemovedFridge: (s) => `Removed "${s}" from fridge`,
+        tDeducted: (n) => `🎉 Nice! Deducted ${n} used ingredient(s) from your fridge`,
+        tCopiedMiss: "🛒 Copied missing grocery list!", tTimerDone: "⏰ Cooking timer finished!",
+        paletteItems: ["egg", "tomato", "white rice", "onion", "pasta", "chicken breast", "chicken thigh", "pork", "tofu", "cabbage", "broccoli", "carrot", "potato", "mushroom", "cheese", "bread", "garlic", "green onion", "olive oil", "soy sauce", "veggie scraps", "curry"],
+        starterFridge: ["egg", "tomato", "white rice", "onion", "green onion", "olive oil", "soy sauce"]
+      },
+      ja: {
+        fridgeTitle: "マイ冷蔵庫バスケット", addPh: "食材を入力してEnter...", btnVoice: "🎙️ 音声追加", btnCam: "📷 撮影", btnClear: "クリア",
+        paletteLabel: "タップで切替（右の7カ国レシピが即連動）：", emptyFridge: "冷蔵庫が空です。下の食材をタップして追加！",
+        readyBadge: "🟢 100% 今すぐ作れる！", highBadge: (p, m) => `🟠 ${p}%一致 · あと${m}品`, lowBadge: (p, m) => `${p}%一致 · 不足${m}品`,
+        summaryBanner: (ready, total, cnt) => `🧊 冷蔵庫に${cnt}品 → <strong>${ready}品が今すぐ作れます</strong>（全${total}品リアルタイム順）`,
+        btnOpenCook: "👨‍🍳 レシピ＆調理モードを開く", btnQuickSave: "✨ 保存",
+        rmTimerLabel: "⏱️ 調理タイマー", timerStart: "▶ スタート", timerPause: "⏸ 一時停止",
+        rmIngHead: "🧺 材料と冷蔵庫チェック", rmStepsHead: "👨‍🍳 調理手順（タップで完了チェック）",
+        btnCopyMissing: (n) => `🛒 不足${n}品の買い物メモをコピー`,
+        btnDeduct: "✅ 完成！使った食材を冷蔵庫から引く", btnRmSpeak: "🔊 手順を読み上げ", btnRmSave: "✨ マイリストに保存",
+        tAddedFridge: (s) => `🧊 「${s}」を追加！レシピを即時更新しました`, tRemovedFridge: (s) => `「${s}」を削除しました`,
+        tDeducted: (n) => `🎉 使用した${n}品を冷蔵庫から差し引きました`, tCopiedMiss: "🛒 買い物メモをコピーしました！", tTimerDone: "⏰ 調理タイマー終了です！",
+        paletteItems: ["卵", "トマト", "ご飯", "玉ねぎ", "パスタ", "鶏むね肉", "鶏もも肉", "豚肉", "豆腐", "キャベツ", "ブロッコリー", "にんじん", "じゃがいも", "きのこ", "チーズ", "パン", "にんにく", "ねぎ", "オリーブオイル", "醤油", "野菜くず", "カレー"],
+        starterFridge: ["卵", "トマト", "ご飯", "玉ねぎ", "ねぎ", "オリーブオイル", "醤油"]
+      },
+      ko: {
+        fridgeTitle: "내 냉장고 식재료 바구니", addPh: "식재료 입력 후 Enter...", btnVoice: "🎙️ 음성 추가", btnCam: "📷 사진", btnClear: "비우기",
+        paletteLabel: "클릭하여 토글 (오른쪽 7개국 레시피 즉시 연동):", emptyFridge: "냉장고가 비어 있습니다. 아래 재료를 눌러 추가하세요!",
+        readyBadge: "🟢 100% 바로 요리 가능!", highBadge: (p, m) => `🟠 ${p}% 일치 · ${m}개 부족`, lowBadge: (p, m) => `${p}% 일치 · ${m}개 부족`,
+        summaryBanner: (ready, total, cnt) => `🧊 냉장고 식재료 ${cnt}개 → <strong>${ready}개 요리 즉시 가능</strong> (총 ${total}개 실시간 정렬)`,
+        btnOpenCook: "👨‍🍳 전체 레시피 & 조리 모드", btnQuickSave: "✨ 저장",
+        rmTimerLabel: "⏱️ 내장 요리 타이머", timerStart: "▶ 시작", timerPause: "⏸ 일시정지",
+        rmIngHead: "🧺 재료 분량 & 냉장고 대조", rmStepsHead: "👨‍🍳 조리 단계 (클릭하여 체크)",
+        btnCopyMissing: (n) => `🛒 부족한 재료 ${n}개 장보기 복사`,
+        btnDeduct: "✅ 요리 완료! 사용한 냉장고 재료 차감", btnRmSpeak: "🔊 단계 음성 듣기", btnRmSave: "✨ 내 목록에 저장",
+        tAddedFridge: (s) => `🧊 "${s}" 추가됨 — 레시피가 실시간 갱신되었습니다!`, tRemovedFridge: (s) => `"${s}" 제거됨`,
+        tDeducted: (n) => `🎉 사용한 재료 ${n}개를 냉장고에서 차감했습니다`, tCopiedMiss: "🛒 부족한 재료 목록을 복사했습니다!", tTimerDone: "⏰ 요리 타이머가 완료되었습니다!",
+        paletteItems: ["계란", "토마토", "밥", "양파", "파스타", "닭가슴살", "닭다리", "돼지고기", "두부", "양배추", "브로콜리", "당근", "감자", "버섯", "치즈", "빵", "마늘", "대파", "올리브오일", "간장", "채소 자투리", "카레"],
+        starterFridge: ["계란", "토마토", "밥", "양파", "대파", "올리브오일", "간장"]
+      },
+      es: {
+        fridgeTitle: "Mi Cesta de la Nevera", addPh: "Añade ingrediente + Enter...", btnVoice: "🎙️ Voz", btnCam: "📷 Foto", btnClear: "Vaciar",
+        paletteLabel: "Toca para activar (las recetas se actualizan al instante):", emptyFridge: "Nevera vacía — toca ingredientes abajo.",
+        readyBadge: "🟢 ¡100% Lista para Cocinar!", highBadge: (p, m) => `🟠 ${p}% · falta ${m}`, lowBadge: (p, m) => `${p}% · faltan ${m}`,
+        summaryBanner: (ready, total, cnt) => `🧊 ${cnt} ingredientes en nevera → <strong>${ready} listas ahora</strong> (${total} recetas ordenadas en vivo)`,
+        btnOpenCook: "👨‍🍳 Abrir Receta y Pasos", btnQuickSave: "✨ Guardar",
+        rmTimerLabel: "⏱️ Temporizador de Cocina", timerStart: "▶ Iniciar", timerPause: "⏸ Pausar",
+        rmIngHead: "🧺 Ingredientes vs. Nevera", rmStepsHead: "👨‍🍳 Pasos Interactivos (Toca para marcar)",
+        btnCopyMissing: (n) => `🛒 Copiar ${n} faltante(s)`,
+        btnDeduct: "✅ ¡Hecho! Descontar ingredientes usados", btnRmSpeak: "🔊 Leer Pasos", btnRmSave: "✨ Guardar en Recetario",
+        tAddedFridge: (s) => `🧊 "${s}" añadido — recetas actualizadas`, tRemovedFridge: (s) => `"${s}" quitado`,
+        tDeducted: (n) => `🎉 Descontados ${n} ingrediente(s) usados`, tCopiedMiss: "🛒 Lista de faltantes copiada", tTimerDone: "⏰ ¡Tiempo de cocción terminado!",
+        paletteItems: ["huevo", "tomate", "arroz", "cebolla", "pasta", "pechuga de pollo", "muslo de pollo", "cerdo", "tofu", "repollo", "brócoli", "zanahoria", "patata", "champiñón", "queso", "pan", "ajo", "aceite de oliva", "salsa de soja", "restos de verdura", "curry"],
+        starterFridge: ["huevo", "tomate", "arroz", "cebolla", "aceite de oliva", "salsa de soja"]
+      },
+      fr: {
+        fridgeTitle: "Mon Panier Frigo", addPh: "Ajouter un ingrédient + Entrée...", btnVoice: "🎙️ Voix", btnCam: "📷 Photo", btnClear: "Vider",
+        paletteLabel: "Cliquez pour activer (recettes mises à jour en direct) :", emptyFridge: "Frigo vide — cliquez des ingrédients ci-dessous.",
+        readyBadge: "🟢 100% Prêt à Cuisiner !", highBadge: (p, m) => `🟠 ${p}% · manque ${m}`, lowBadge: (p, m) => `${p}% · manque ${m}`,
+        summaryBanner: (ready, total, cnt) => `🧊 ${cnt} ingrédients au frigo → <strong>${ready} prêtes maintenant</strong> (${total} recettes classées en direct)`,
+        btnOpenCook: "👨‍🍳 Ouvrir la Recette & Étapes", btnQuickSave: "✨ Sauver",
+        rmTimerLabel: "⏱️ Minuteur de Cuisson", timerStart: "▶ Démarrer", timerPause: "⏸ Pause",
+        rmIngHead: "🧺 Ingrédients vs. Frigo", rmStepsHead: "👨‍🍳 Étapes Interactives (Cliquez pour cocher)",
+        btnCopyMissing: (n) => `🛒 Copier ${n} ingrédient(s) manquant(s)`,
+        btnDeduct: "✅ Terminé ! Déduire les ingrédients utilisés", btnRmSpeak: "🔊 Lire les Étapes", btnRmSave: "✨ Enregistrer",
+        tAddedFridge: (s) => `🧊 « ${s} » ajouté — recettes actualisées !`, tRemovedFridge: (s) => `« ${s} » retiré`,
+        tDeducted: (n) => `🎉 ${n} ingrédient(s) déduit(s) de votre frigo`, tCopiedMiss: "🛒 Liste des manquants copiée !", tTimerDone: "⏰ Minuteur terminé !",
+        paletteItems: ["œuf", "tomate", "riz", "oignon", "pâtes", "poulet", "cuisse de poulet", "porc", "tofu", "chou", "brocoli", "carotte", "pomme de terre", "champignon", "fromage", "pain", "ail", "huile d'olive", "sauce soja", "épluchures", "curry"],
+        starterFridge: ["œuf", "tomate", "riz", "oignon", "huile d'olive", "sauce soja"]
+      },
+      it: {
+        fridgeTitle: "Il Mio Frigo", addPh: "Aggiungi ingrediente + Invio...", btnVoice: "🎙️ Voce", btnCam: "📷 Foto", btnClear: "Svuota",
+        paletteLabel: "Tocca per attivare (le ricette si aggiornano dal vivo):", emptyFridge: "Frigo vuoto — tocca gli ingredienti sotto!",
+        readyBadge: "🟢 100% Pronta da Cucinare!", highBadge: (p, m) => `🟠 ${p}% · manca ${m}`, lowBadge: (p, m) => `${p}% · mancano ${m}`,
+        summaryBanner: (ready, total, cnt) => `🧊 ${cnt} ingredienti in frigo → <strong>${ready} pronte ora</strong> (${total} ricette ordinate live)`,
+        btnOpenCook: "👨‍🍳 Apri Ricetta e Passaggi", btnQuickSave: "✨ Salva",
+        rmTimerLabel: "⏱️ Timer di Cottura", timerStart: "▶ Avvia", timerPause: "⏸ Pausa",
+        rmIngHead: "🧺 Ingredienti vs. Frigo", rmStepsHead: "👨‍🍳 Passaggi Interattivi (Tocca per spuntare)",
+        btnCopyMissing: (n) => `🛒 Copia ${n} mancante/i`,
+        btnDeduct: "✅ Fatto! Scala ingredienti usati dal frigo", btnRmSpeak: "🔊 Leggi Passaggi", btnRmSave: "✨ Salva nel Ricettario",
+        tAddedFridge: (s) => `🧊 "${s}" aggiunto — ricette aggiornate!`, tRemovedFridge: (s) => `"${s}" rimosso`,
+        tDeducted: (n) => `🎉 Scalati ${n} ingrediente/i usati dal frigo`, tCopiedMiss: "🛒 Lista mancanti copiata!", tTimerDone: "⏰ Timer terminato!",
+        paletteItems: ["uovo", "pomodoro", "riso", "cipolla", "pasta", "petto di pollo", "coscia di pollo", "maiale", "tofu", "cavolo", "broccoli", "carota", "patata", "funghi", "formaggio", "pane", "aglio", "olio d'oliva", "salsa di soia", "scarti di verdure", "curry"],
+        starterFridge: ["uovo", "pomodoro", "riso", "cipolla", "olio d'oliva", "salsa di soia"]
+      }
+    };
+
+    function WT() { return WB_UI[currentLang] || WB_UI["zh-TW"]; }
+
+    function loadFridge() {
+      try {
+        const raw = localStorage.getItem(FRIDGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr;
+        }
+      } catch {}
+      return [...WT().starterFridge];
+    }
+
+    function saveFridge() {
+      try { localStorage.setItem(FRIDGE_KEY, JSON.stringify(fridgeItems)); } catch {}
+    }
+
+    let fridgeItems = loadFridge();
+    let openModalRecipeId = null;
+    let modalServings = 2;
+    let timerSecondsLeft = 900;
+    let timerInterval = null;
+
+    function isInFridge(ingLabel) {
+      return fridgeItems.some((fi) => ingredientMatchesToken(fi, ingLabel));
+    }
+
+    function addIngredientsToFridge(list, notify = true) {
+      let added = [];
+      list.forEach((raw) => {
+        const clean = String(raw || "").trim();
+        if (!clean) return;
+        if (!isInFridge(clean)) {
+          fridgeItems.push(clean);
+          added.push(clean);
+        }
+      });
+      if (added.length) {
+        saveFridge();
+        renderFridgeAndRecipes();
+        if (notify) showToast(WT().tAddedFridge(added.join(", ")));
+      }
+    }
+
+    function toggleFridgeItem(label) {
+      const idx = fridgeItems.findIndex((fi) => ingredientMatchesToken(fi, label));
+      if (idx >= 0) {
+        const removed = fridgeItems.splice(idx, 1)[0];
+        saveFridge();
+        renderFridgeAndRecipes();
+        showToast(WT().tRemovedFridge(removed));
+      } else {
+        fridgeItems.push(label);
+        saveFridge();
+        renderFridgeAndRecipes();
+        showToast(WT().tAddedFridge(label));
+      }
+    }
+
+    function scoreWorldRecipe(r) {
+      const useZh = currentLang === "zh-TW";
+      const coreLabels = r.ings.map((i) => (useZh ? i.zh : i.en));
+      const matchedCore = r.ings.filter((ci) => isInFridge(ci.zh) || isInFridge(ci.en));
+      const missingCore = r.ings.filter((ci) => !(isInFridge(ci.zh) || isInFridge(ci.en)));
+      const extraFridge = fridgeItems.filter((fi) =>
+        !r.ings.some((ci) => ingredientMatchesToken(ci.zh, fi) || ingredientMatchesToken(ci.en, fi))
+      );
+      const pct = Math.round((matchedCore.length / Math.max(1, r.ings.length)) * 100);
+      const nut = estimateNutrition(coreLabels, 1);
+      return { recipe: r, coreLabels, matchedCore, missingCore, extraFridge, pct, nut };
+    }
+
+    function renderFridgeAndRecipes() {
+      const w = WT();
       const g = GT();
       const t = T();
+      const useZh = currentLang === "zh-TW";
+
+      // 1. Fridge active chips
+      document.getElementById("fridgeCountBadge").textContent = String(fridgeItems.length);
+      const activeBox = document.getElementById("fridgeActiveChips");
+      activeBox.innerHTML = fridgeItems.length
+        ? fridgeItems.map((fi) => `<button type="button" class="fridge-chip" data-remove-fridge="${escapeHtml(fi)}">✓ ${escapeHtml(fi)} <span aria-hidden="true">×</span></button>`).join("")
+        : `<span style="font-size:0.76rem; color:var(--muted);">${escapeHtml(w.emptyFridge)}</span>`;
+
+      // 2. Fridge quick-toggle palette
+      const palBox = document.getElementById("fridgePalette");
+      palBox.innerHTML = w.paletteItems.map((item) => {
+        const active = isInFridge(item);
+        return `<button type="button" class="palette-chip ${active ? "in-fridge" : ""}" data-toggle-palette="${escapeHtml(item)}">${active ? "✓ " : "+ "}${escapeHtml(item)}</button>`;
+      }).join("");
+
+      // 3. Score & filter all World Cuisine recipes live
+      const diet = document.getElementById("genDiet").value || "any";
+      let scored = WORLD_CUISINE_DB
+        .filter((r) => activeGenCuisine === "auto" || r.cuisine === activeGenCuisine)
+        .map(scoreWorldRecipe);
+
+      if (diet === "veg") scored = scored.filter((s) => s.recipe.veg);
+      if (diet === "lowcal") scored = scored.filter((s) => s.nut.kcal <= 480);
+
+      scored.sort((a, b) => (b.pct - a.pct) || (a.missingCore.length - b.missingCore.length) || (a.recipe.time - b.recipe.time));
+
+      const readyCount = scored.filter((s) => s.pct === 100).length;
+      document.getElementById("matchSummaryBanner").innerHTML = w.summaryBanner(readyCount, scored.length, fridgeItems.length);
+
+      const grid = document.getElementById("worldRecipeGrid");
+      if (!scored.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:24px 0; font-size:0.86rem;">${escapeHtml(t.emptyList)}</p>`;
+        return;
+      }
+
+      grid.innerHTML = scored.map((s) => {
+        const r = s.recipe;
+        const copy = useZh ? r.zh : r.en;
+        const cuisineLabel = g.cuisines[r.cuisine] || r.cuisine;
+        const isPerfect = s.pct === 100;
+        const pillCls = isPerfect ? "perfect" : (s.pct >= 60 ? "high" : "low");
+        const pillText = isPerfect ? w.readyBadge : (s.pct >= 60 ? w.highBadge(s.pct, s.missingCore.length) : w.lowBadge(s.pct, s.missingCore.length));
+        const barColor = isPerfect ? "var(--sage)" : (s.pct >= 60 ? "#d97706" : "#9ca3af");
+
+        const ingPills = r.ings.map((ci) => {
+          const hasIt = isInFridge(ci.zh) || isInFridge(ci.en);
+          const lbl = useZh ? ci.zh : ci.en;
+          return hasIt
+            ? `<span class="wr-ing-pill have">✓ ${escapeHtml(lbl)}</span>`
+            : `<button type="button" class="wr-ing-pill miss" data-add-missing="${escapeHtml(lbl)}" title="點此加入冰箱">＋ ${escapeHtml(lbl)}</button>`;
+        }).join("");
+
+        return `
+          <article class="wr-card ${isPerfect ? "ready-now" : ""}" data-wr-id="${escapeHtml(r.id)}">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div class="wr-top">
+                <span class="wr-cuisine">${escapeHtml(cuisineLabel)}</span>
+                <span class="wr-match-pill ${pillCls}">${escapeHtml(pillText)}</span>
+              </div>
+              <div class="wr-meter"><span style="width:${s.pct}%; background:${barColor};"></span></div>
+              <h3 class="wr-title">${escapeHtml(copy.title)}</h3>
+              <div class="wr-meta">
+                <span>⏱️ ${r.time} ${escapeHtml(g.timeUnit)}</span>
+                <span style="color:var(--accent);">🔥 ${s.nut.kcal} kcal</span>
+                <span>${escapeHtml(t.macroShort(s.nut.p, s.nut.c, s.nut.f))}</span>
+              </div>
+              <p style="margin:0; font-size:0.78rem; color:var(--muted); line-height:1.45;">${escapeHtml(copy.intro)}</p>
+              <div class="wr-ing-pills">${ingPills}</div>
+            </div>
+            <div class="wr-actions">
+              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-wr-open="${escapeHtml(r.id)}">${escapeHtml(w.btnOpenCook)}</button>
+              <button type="button" class="btn btn-outline btn-sm" data-wr-save="${escapeHtml(r.id)}">${escapeHtml(w.btnQuickSave)}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderGeneratorUI() {
+      const g = GT();
+      const w = WT();
       const navPill = document.getElementById("navGenPill");
       if (navPill) navPill.textContent = g.navGen;
       document.getElementById("genTitle").textContent = g.title;
       document.getElementById("genSub").textContent = g.sub;
       document.getElementById("btnPullPantryToGen").textContent = g.btnPull;
-      document.getElementById("genIngLabel").textContent = g.ingLabel;
-      document.getElementById("genIngHint").textContent = g.ingHint;
-      document.getElementById("genIngredients").placeholder = g.ingPh;
-      document.getElementById("genServLabel").textContent = g.servLabel;
-      document.getElementById("genDietLabel").textContent = g.dietLabel;
-      document.getElementById("btnGenerateRecipe").textContent = g.btnGen;
-      document.getElementById("btnShuffleRecipe").title = g.btnShuffleTitle;
-
-      const servEl = document.getElementById("genServings");
-      const curServ = servEl.value || "2";
-      servEl.innerHTML = [1, 2, 4].map((n) => `<option value="${n}">${t.servingOpt(n)}</option>`).join("");
-      servEl.value = curServ;
+      document.getElementById("fridgeTitle").textContent = w.fridgeTitle;
+      document.getElementById("fridgeAddInput").placeholder = w.addPh;
+      document.getElementById("btnFridgeVoice").textContent = w.btnVoice;
+      document.getElementById("btnFridgeCam").textContent = w.btnCam;
+      document.getElementById("btnFridgeClear").textContent = w.btnClear;
+      document.getElementById("fridgePaletteLabel").textContent = w.paletteLabel;
 
       const dietEl = document.getElementById("genDiet");
       const curDiet = dietEl.value || "any";
@@ -3144,72 +3574,85 @@
         <button type="button" class="cuisine-pill ${activeGenCuisine === key ? "active" : ""}" data-gen-cuisine="${key}">${escapeHtml(lbl)}</button>
       `).join("");
 
-      const ingEl = document.getElementById("genIngredients");
-      if (!ingEl.value.trim()) {
-        const sep = currentLang === "zh-TW" || currentLang === "ja" ? "、" : ", ";
-        ingEl.value = t.quickIngs.slice(0, 4).join(sep);
-      }
-
-      generateWorldRecipe(false);
+      renderFridgeAndRecipes();
+      if (openModalRecipeId) renderRecipeDetailModal(openModalRecipeId);
     }
 
-    function generateWorldRecipe(notify = true) {
+    /* ---------- Interactive Cooking Sheet Modal & Timer ---------- */
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function stopCookingTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      const btn = document.getElementById("btnTimerToggle");
+      if (btn) btn.textContent = WT().timerStart;
+    }
+
+    function playTimerChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [587.33, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.4);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.12);
+          osc.stop(ctx.currentTime + i * 0.12 + 0.42);
+        });
+      } catch {}
+    }
+
+    function renderRecipeDetailModal(recipeId) {
+      const r = WORLD_CUISINE_DB.find((x) => x.id === recipeId);
+      if (!r) return;
+      const s = scoreWorldRecipe(r);
       const g = GT();
+      const w = WT();
       const t = T();
       const useZh = currentLang === "zh-TW";
-      const userTokens = parseIngredientsText(document.getElementById("genIngredients").value);
-      const servings = parseInt(document.getElementById("genServings").value, 10) || 2;
-      const diet = document.getElementById("genDiet").value || "any";
-
-      let pool = WORLD_CUISINE_DB.filter((r) => activeGenCuisine === "auto" || r.cuisine === activeGenCuisine);
-      if (diet === "veg") {
-        const vegPool = pool.filter((r) => r.veg);
-        if (vegPool.length) pool = vegPool;
-      }
-
-      const scored = pool.map((r) => {
-        const coreLabels = r.ings.map((i) => (useZh ? i.zh : i.en));
-        const matchedCore = r.ings.filter((ci) =>
-          userTokens.some((tok) => ingredientMatchesToken(ci.zh, tok) || ingredientMatchesToken(ci.en, tok))
-        );
-        const extraUser = userTokens.filter((tok) =>
-          !r.ings.some((ci) => ingredientMatchesToken(ci.zh, tok) || ingredientMatchesToken(ci.en, tok))
-        );
-        const allIngsForNut = [...coreLabels, ...extraUser.slice(0, 3)];
-        const nut = estimateNutrition(allIngsForNut, 1);
-        let score = matchedCore.length * 10;
-        if (diet === "lowcal" && nut.kcal <= 480) score += 8;
-        if (diet === "lowcal" && nut.kcal > 550) score -= 6;
-        return { recipe: r, matchedCore, extraUser, nut, score, coreLabels };
-      }).sort((a, b) => b.score - a.score);
-
-      const pick = scored[genShuffleOffset % scored.length];
-      if (!pick) return;
-
-      const r = pick.recipe;
       const copy = useZh ? r.zh : r.en;
-      const matchedSet = new Set(pick.matchedCore.map((i) => i.zh));
-      const allIngsCombined = [...pick.coreLabels, ...pick.extraUser.slice(0, 3)];
-      const nut = pick.nut;
-      const cuisineLabel = g.cuisines[r.cuisine] || r.cuisine;
 
-      lastGeneratedRecipe = {
-        title: copy.title,
-        cuisineLabel,
-        category: r.category,
-        ingredients: allIngsCombined,
-        kcal: nut.kcal,
-        nut,
-        steps: copy.steps,
-        tip: copy.tip,
-        extraUser: pick.extraUser.slice(0, 3)
-      };
+      document.getElementById("rmTitle").textContent = copy.title;
+      document.getElementById("rmIntro").textContent = copy.intro;
+      document.getElementById("rmBadges").innerHTML = `
+        <span style="background:rgba(255,255,255,0.14); padding:3px 9px; border-radius:999px;">${escapeHtml(g.cuisines[r.cuisine])}</span>
+        <span style="background:rgba(255,255,255,0.14); padding:3px 9px; border-radius:999px;">⏱️ ${r.time} ${escapeHtml(g.timeUnit)}</span>
+        <span style="background:${s.pct === 100 ? "var(--sage)" : "rgba(243,166,120,0.28)"}; padding:3px 9px; border-radius:999px; font-weight:700;">🎯 ${s.pct}%</span>
+      `;
 
-      const ingRowsHtml = r.ings.map((ci) => {
-        const hasIt = matchedSet.has(ci.zh);
+      document.getElementById("rmTimerLabel").textContent = w.rmTimerLabel;
+      document.getElementById("rmIngHead").textContent = w.rmIngHead;
+      document.getElementById("rmStepsHead").textContent = w.rmStepsHead;
+      document.getElementById("btnCookedDeduct").textContent = w.btnDeduct;
+      document.getElementById("btnRmSpeak").textContent = w.btnRmSpeak;
+      document.getElementById("btnRmSave").textContent = w.btnRmSave;
+
+      const servSel = document.getElementById("rmServings");
+      servSel.innerHTML = [1, 2, 3, 4].map((n) => `<option value="${n}">${t.servingOpt(n)}</option>`).join("");
+      servSel.value = String(modalServings);
+
+      document.getElementById("rmKcalStrip").innerHTML = `
+        <div class="kcal-strip-top">
+          <span class="kcal-number">🔥 ${s.nut.kcal} kcal <small style="font-weight:600; color:var(--muted); font-size:0.7rem;">${escapeHtml(t.perServingSmall)}</small></span>
+          <span class="macro-mini-text">${escapeHtml(t.macroShort(s.nut.p, s.nut.c, s.nut.f))}</span>
+        </div>
+        <div class="macro-stacked-bar">
+          <span style="width:${s.nut.pPct}%; background:var(--protein);"></span>
+          <span style="width:${s.nut.cPct}%; background:var(--carbs);"></span>
+          <span style="width:${s.nut.fPct}%; background:var(--fat);"></span>
+        </div>
+      `;
+
+      document.getElementById("rmIngList").innerHTML = r.ings.map((ci) => {
+        const hasIt = isInFridge(ci.zh) || isInFridge(ci.en);
         const name = useZh ? ci.zh : ci.en;
-        const scaledQty = Math.round(ci.qty * servings);
-        const qtyStr = `${scaledQty} ${useZh ? ci.unit : (ci.unit === "顆" ? "pcs" : ci.unit)}`;
+        const qtyStr = `${Math.round(ci.qty * modalServings)} ${useZh ? ci.unit : (ci.unit === "顆" ? "pcs" : ci.unit)}`;
         return `
           <li class="gen-ing-row ${hasIt ? "matched" : ""}">
             <span>${escapeHtml(name)} <small style="opacity:0.75;">(${escapeHtml(qtyStr)})</small></span>
@@ -3217,139 +3660,233 @@
           </li>`;
       }).join("");
 
-      const extraHtml = pick.extraUser.length
-        ? `<div class="gen-extra-box"><strong>${escapeHtml(g.extraTitle)}</strong><div style="margin-top:3px;">${escapeHtml(g.extraBody(pick.extraUser.slice(0, 4).join(useZh ? "、" : ", ")))}</div></div>`
+      const missBox = document.getElementById("rmMissingActions");
+      missBox.innerHTML = s.missingCore.length
+        ? `<button type="button" id="btnCopyMissingIngs" class="btn btn-outline btn-sm" style="width:100%;">${escapeHtml(w.btnCopyMissing(s.missingCore.length))}</button>`
         : "";
 
-      const out = document.getElementById("genOutput");
-      out.innerHTML = `
-        <div class="gen-result-card">
-          <div class="gen-result-head">
-            <div>
-              <div class="gen-result-meta">
-                <span>${escapeHtml(cuisineLabel)}</span>
-                <span>⏱️ ${r.time} ${escapeHtml(g.timeUnit)}</span>
-                <span>🍽️ ${escapeHtml(t.servingOpt(servings))}</span>
-                <span>🎯 ${escapeHtml(g.matchRate(pick.matchedCore.length, r.ings.length))}</span>
-              </div>
-              <h3>${escapeHtml(copy.title)}</h3>
-              <p style="margin:0; font-size:0.82rem; color:rgba(255,255,255,0.78);">${escapeHtml(copy.intro)}</p>
-            </div>
-            <div style="text-align:right; background:rgba(255,255,255,0.1); padding:10px 14px; border-radius:12px;">
-              <div style="font-size:1.25rem; font-weight:800; color:#f3a678; line-height:1.1;">🔥 ${nut.kcal} <small style="font-size:0.72rem;">kcal</small></div>
-              <div style="font-size:0.72rem; color:rgba(255,255,255,0.8); margin-top:3px;">${escapeHtml(t.macroShort(nut.p, nut.c, nut.f))}</div>
-            </div>
-          </div>
+      document.getElementById("rmExtraBox").innerHTML = s.extraFridge.length
+        ? `<div class="gen-extra-box"><strong>${escapeHtml(g.extraTitle)}</strong><div style="margin-top:3px;">${escapeHtml(g.extraBody(s.extraFridge.slice(0, 4).join(useZh ? "、" : ", ")))}</div></div>`
+        : "";
 
-          <div class="gen-result-body">
-            <div>
-              <h4 class="gen-subhead">🧺 ${escapeHtml(g.ingSection)}</h4>
-              <ul class="gen-ing-list">${ingRowsHtml}</ul>
-              ${extraHtml}
-            </div>
-            <div>
-              <h4 class="gen-subhead">👨‍🍳 ${escapeHtml(g.stepsSection)}</h4>
-              <ol class="gen-steps">${copy.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
-              <div class="gen-tip-box"><strong>${escapeHtml(g.tipLabel)}</strong>${escapeHtml(copy.tip)}</div>
-            </div>
-          </div>
+      document.getElementById("rmStepsList").innerHTML = copy.steps.map((st, idx) => `
+        <li class="rm-step-item"><input type="checkbox" id="rmStep-${idx}" /><span><strong>${idx + 1}.</strong> ${escapeHtml(st)}</span></li>
+      `).join("");
 
-          <div class="gen-result-foot">
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-sage btn-sm" data-gen-action="save">${escapeHtml(g.btnSaveGen)}</button>
-              <button type="button" class="btn btn-outline btn-sm" data-gen-action="speak">${escapeHtml(g.btnSpeakGen)}</button>
-              <button type="button" class="btn btn-ghost btn-sm" data-gen-action="calc">${escapeHtml(g.btnCalcGen)}</button>
-            </div>
-          </div>
-        </div>
-      `;
-
-      if (notify) showToast(g.tGenReady(copy.title));
+      document.getElementById("rmTipBox").innerHTML = `<strong>${escapeHtml(g.tipLabel)}</strong>${escapeHtml(copy.tip)}`;
     }
+
+    function openRecipeDetailModal(recipeId) {
+      const r = WORLD_CUISINE_DB.find((x) => x.id === recipeId);
+      if (!r) return;
+      openModalRecipeId = recipeId;
+      stopCookingTimer();
+      timerSecondsLeft = r.time * 60;
+      document.getElementById("rmTimerDisplay").textContent = formatClock(timerSecondsLeft);
+      renderRecipeDetailModal(recipeId);
+      document.getElementById("recipeDetailModal").classList.add("open");
+    }
+
+    function closeRecipeDetailModal() {
+      stopCookingTimer();
+      openModalRecipeId = null;
+      document.getElementById("recipeDetailModal").classList.remove("open");
+    }
+
+    function saveWorldRecipeToLibrary(recipeId) {
+      const r = WORLD_CUISINE_DB.find((x) => x.id === recipeId);
+      if (!r) return;
+      const s = scoreWorldRecipe(r);
+      const useZh = currentLang === "zh-TW";
+      const copy = useZh ? r.zh : r.en;
+      const g = GT();
+      const noteText = `${g.cuisines[r.cuisine]}\n${copy.steps.map((st, i) => `${i + 1}. ${st}`).join("\n")}\n💡 ${copy.tip}`.slice(0, 320);
+      recipes.unshift(normalizeRecipe({
+        title: copy.title,
+        category: r.category,
+        status: "fridge_leftover",
+        ingredients: s.coreLabels,
+        notes: noteText,
+        customKcal: s.nut.kcal,
+        isDemo: false
+      }));
+      if (saveRecipes()) {
+        activeCategory = "全部"; activeStatus = "all"; activeKcalBand = "all";
+        renderAll();
+        showToast(g.tSavedGen(copy.title));
+      }
+    }
+
+    /* ---------- Workbench & Modal Event Listeners ---------- */
+    document.getElementById("fridgeAddForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("fridgeAddInput");
+      const tokens = parseIngredientsText(input.value);
+      if (!tokens.length) return;
+      addIngredientsToFridge(tokens, true);
+      input.value = "";
+      input.focus();
+    });
+
+    document.getElementById("fridgeActiveChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-fridge]");
+      if (btn) toggleFridgeItem(btn.dataset.removeFridge);
+    });
+
+    document.getElementById("fridgePalette").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-toggle-palette]");
+      if (btn) toggleFridgeItem(btn.dataset.togglePalette);
+    });
+
+    document.getElementById("btnFridgeClear").addEventListener("click", () => {
+      fridgeItems = [];
+      saveFridge();
+      renderFridgeAndRecipes();
+    });
+
+    document.getElementById("btnFridgeCam").addEventListener("click", openCameraModal);
+
+    document.getElementById("btnFridgeVoice").addEventListener("click", (e) => {
+      startVoiceCapture({
+        triggerBtn: e.currentTarget,
+        promptMsg: T().tVoicePromptIng,
+        onResult: (transcript) => {
+          const tokens = parseIngredientsText(transcript);
+          if (tokens.length) addIngredientsToFridge(tokens, true);
+        }
+      });
+    });
 
     document.getElementById("genCuisineBar").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-gen-cuisine]");
       if (!btn) return;
       activeGenCuisine = btn.dataset.genCuisine;
-      genShuffleOffset = 0;
       document.querySelectorAll(".cuisine-pill").forEach((p) => p.classList.toggle("active", p.dataset.genCuisine === activeGenCuisine));
-      generateWorldRecipe(true);
+      renderFridgeAndRecipes();
     });
 
-    document.getElementById("btnGenerateRecipe").addEventListener("click", () => {
-      genShuffleOffset = 0;
-      generateWorldRecipe(true);
-    });
-
-    document.getElementById("btnShuffleRecipe").addEventListener("click", () => {
-      genShuffleOffset++;
-      generateWorldRecipe(true);
-    });
-
-    document.getElementById("genIngredients").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); genShuffleOffset = 0; generateWorldRecipe(true); }
-    });
-    document.getElementById("genServings").addEventListener("change", () => generateWorldRecipe(false));
-    document.getElementById("genDiet").addEventListener("change", () => { genShuffleOffset = 0; generateWorldRecipe(false); });
+    document.getElementById("genDiet").addEventListener("change", renderFridgeAndRecipes);
 
     document.getElementById("btnPullPantryToGen").addEventListener("click", () => {
-      const sep = currentLang === "zh-TW" || currentLang === "ja" ? "、" : ", ";
-      const studioVal = document.getElementById("ingredientInput").value.trim();
       const urgentIngs = recipes
         .map(getDisplayRecipe)
         .filter((r) => r.status === "urgent" || r.status === "fridge_leftover")
         .flatMap((r) => r.ingredients);
-      const unique = [...new Set([...parseIngredientsText(studioVal), ...urgentIngs])].slice(0, 6);
+      const unique = [...new Set(urgentIngs)].slice(0, 8);
       if (unique.length) {
-        const joined = unique.join(sep);
-        document.getElementById("genIngredients").value = joined;
-        genShuffleOffset = 0;
-        generateWorldRecipe(false);
-        showToast(GT().tPulled(joined));
+        addIngredientsToFridge(unique, true);
       } else {
-        document.getElementById("genIngredients").value = T().quickIngs.slice(0, 4).join(sep);
-        genShuffleOffset = 0;
-        generateWorldRecipe(false);
-        showToast(GT().tNoPull);
+        addIngredientsToFridge(WT().starterFridge, true);
       }
     });
 
-    document.getElementById("genOutput").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-gen-action]");
-      if (!btn || !lastGeneratedRecipe) return;
-      const action = btn.dataset.genAction;
-      const gen = lastGeneratedRecipe;
-      const sep = currentLang === "zh-TW" || currentLang === "ja" ? "、" : ", ";
+    document.getElementById("worldRecipeGrid").addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-wr-open]");
+      if (openBtn) { openRecipeDetailModal(openBtn.dataset.wrOpen); return; }
+      const saveBtn = e.target.closest("[data-wr-save]");
+      if (saveBtn) { saveWorldRecipeToLibrary(saveBtn.dataset.wrSave); return; }
+      const missBtn = e.target.closest("[data-add-missing]");
+      if (missBtn) { toggleFridgeItem(missBtn.dataset.addMissing); }
+    });
 
-      if (action === "save") {
-        const noteText = `${gen.cuisineLabel}\n${gen.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n💡 ${gen.tip}`.slice(0, 320);
-        recipes.unshift(normalizeRecipe({
-          title: gen.title,
-          category: gen.category,
-          status: "fridge_leftover",
-          ingredients: gen.ingredients,
-          notes: noteText,
-          customKcal: gen.kcal,
-          isDemo: false
-        }));
-        if (saveRecipes()) {
-          activeCategory = "全部"; activeStatus = "all"; activeKcalBand = "all";
-          renderAll();
-          showToast(GT().tSavedGen(gen.title));
+    // Cooking Modal Controls
+    document.getElementById("btnCloseRecipeModal").addEventListener("click", closeRecipeDetailModal);
+    document.getElementById("recipeDetailModal").addEventListener("click", (e) => {
+      if (e.target.id === "recipeDetailModal") closeRecipeDetailModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && openModalRecipeId) closeRecipeDetailModal();
+    });
+
+    document.getElementById("rmServings").addEventListener("change", (e) => {
+      modalServings = parseInt(e.target.value, 10) || 2;
+      if (openModalRecipeId) renderRecipeDetailModal(openModalRecipeId);
+    });
+
+    document.getElementById("rmStepsList").addEventListener("click", (e) => {
+      const li = e.target.closest(".rm-step-item");
+      if (!li) return;
+      const cb = li.querySelector("input[type='checkbox']");
+      if (e.target !== cb) cb.checked = !cb.checked;
+      li.classList.toggle("done", cb.checked);
+    });
+
+    document.getElementById("rmMissingActions").addEventListener("click", (e) => {
+      if (!e.target.closest("#btnCopyMissingIngs") || !openModalRecipeId) return;
+      const r = WORLD_CUISINE_DB.find((x) => x.id === openModalRecipeId);
+      if (!r) return;
+      const s = scoreWorldRecipe(r);
+      const useZh = currentLang === "zh-TW";
+      const lines = s.missingCore.map((ci) => `- ${useZh ? ci.zh : ci.en} (${Math.round(ci.qty * modalServings)} ${useZh ? ci.unit : (ci.unit === "顆" ? "pcs" : ci.unit)})`);
+      const text = `🛒 ${useZh ? r.zh.title : r.en.title}\n${lines.join("\n")}`;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(WT().tCopiedMiss)).catch(() => showToast(text));
+      } else {
+        showToast(WT().tCopiedMiss);
+      }
+    });
+
+    document.getElementById("btnTimerMinus").addEventListener("click", () => {
+      timerSecondsLeft = Math.max(60, timerSecondsLeft - 60);
+      document.getElementById("rmTimerDisplay").textContent = formatClock(timerSecondsLeft);
+    });
+    document.getElementById("btnTimerPlus").addEventListener("click", () => {
+      timerSecondsLeft += 60;
+      document.getElementById("rmTimerDisplay").textContent = formatClock(timerSecondsLeft);
+    });
+    document.getElementById("btnTimerReset").addEventListener("click", () => {
+      stopCookingTimer();
+      const r = WORLD_CUISINE_DB.find((x) => x.id === openModalRecipeId);
+      timerSecondsLeft = (r ? r.time : 15) * 60;
+      document.getElementById("rmTimerDisplay").textContent = formatClock(timerSecondsLeft);
+    });
+    document.getElementById("btnTimerToggle").addEventListener("click", () => {
+      if (timerInterval) {
+        stopCookingTimer();
+        return;
+      }
+      document.getElementById("btnTimerToggle").textContent = WT().timerPause;
+      timerInterval = setInterval(() => {
+        if (timerSecondsLeft <= 1) {
+          timerSecondsLeft = 0;
+          document.getElementById("rmTimerDisplay").textContent = "00:00";
+          stopCookingTimer();
+          playTimerChime();
+          showToast(WT().tTimerDone);
+          return;
         }
-      } else if (action === "speak") {
-        const text = `${gen.title}. ${gen.kcal} kcal. ${gen.steps.join(" ")} ${gen.tip}`;
-        speakText(text);
-      } else if (action === "calc") {
-        document.getElementById("calcIngredients").value = gen.ingredients.join(sep);
-        document.getElementById("calcServings").value = "1";
-        renderCalorieStudio();
-        document.getElementById("calorieSection").scrollIntoView({ behavior: "smooth", block: "start" });
-        showToast(T().tSentCalc(gen.title));
-      }
+        timerSecondsLeft--;
+        document.getElementById("rmTimerDisplay").textContent = formatClock(timerSecondsLeft);
+      }, 1000);
     });
 
-    // Hook World Recipe Generator into language switching & initial render
+    document.getElementById("btnCookedDeduct").addEventListener("click", () => {
+      if (!openModalRecipeId) return;
+      const r = WORLD_CUISINE_DB.find((x) => x.id === openModalRecipeId);
+      if (!r) return;
+      const before = fridgeItems.length;
+      fridgeItems = fridgeItems.filter((fi) => !r.ings.some((ci) => ingredientMatchesToken(ci.zh, fi) || ingredientMatchesToken(ci.en, fi)));
+      const deducted = before - fridgeItems.length;
+      saveFridge();
+      renderFridgeAndRecipes();
+      renderRecipeDetailModal(openModalRecipeId);
+      showToast(WT().tDeducted(deducted));
+    });
+
+    document.getElementById("btnRmSpeak").addEventListener("click", () => {
+      if (!openModalRecipeId) return;
+      const r = WORLD_CUISINE_DB.find((x) => x.id === openModalRecipeId);
+      if (!r) return;
+      const s = scoreWorldRecipe(r);
+      const copy = currentLang === "zh-TW" ? r.zh : r.en;
+      speakText(`${copy.title}. ${s.nut.kcal} kcal. ${copy.steps.join(" ")} ${copy.tip}`);
+    });
+
+    document.getElementById("btnRmSave").addEventListener("click", () => {
+      if (openModalRecipeId) saveWorldRecipeToLibrary(openModalRecipeId);
+    });
+
+    // Hook Workbench into language switching & initial render
     const _origApplyLanguage = applyLanguage;
     applyLanguage = function (lang, notify = false) {
       _origApplyLanguage(lang, notify);
