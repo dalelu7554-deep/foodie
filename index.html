@@ -649,13 +649,74 @@
     .toast.show { opacity: 1; transform: translateY(0); }
     .site-footer { text-align: center; font-size: 0.76rem; color: var(--muted); padding-top: 8px; }
 
+    /* World Cuisine Recipe Generator */
+    .cuisine-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cuisine-pill {
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink-soft); font-size: 0.8rem; font-weight: 600;
+      font-family: inherit; cursor: pointer; transition: all 0.14s ease;
+    }
+    .cuisine-pill:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .cuisine-pill.active { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 3px 10px rgba(24, 21, 18, 0.18); }
+
+    .gen-controls {
+      display: grid; grid-template-columns: 1.5fr 0.6fr 0.7fr auto; gap: 10px; align-items: end; margin-top: 12px;
+    }
+    .gen-result-card {
+      margin-top: 18px; border: 1px solid var(--border-strong); border-radius: 16px;
+      background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .gen-result-head {
+      padding: 16px 20px; background: linear-gradient(135deg, #211c18 0%, #2d241d 60%, #1d2d25 100%);
+      color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .gen-result-head h3 {
+      font-family: "Noto Serif TC", Georgia, serif; margin: 4px 0 2px; font-size: 1.22rem; font-weight: 700;
+    }
+    .gen-result-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.75rem; color: rgba(255,255,255,0.82); }
+    .gen-result-meta span { background: rgba(255,255,255,0.12); padding: 3px 9px; border-radius: 999px; }
+    .gen-result-body {
+      padding: 18px 20px; display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 20px; align-items: start;
+    }
+    .gen-subhead {
+      font-size: 0.8rem; font-weight: 800; color: var(--ink); letter-spacing: 0.03em;
+      text-transform: uppercase; margin: 0 0 8px; display: flex; align-items: center; gap: 6px;
+    }
+    .gen-ing-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .gen-ing-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-radius: 9px; font-size: 0.82rem; border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .gen-ing-row.matched { background: var(--sage-soft); border-color: #b7e2c8; color: #16442d; font-weight: 600; }
+    .gen-ing-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .gen-ing-badge.have { background: var(--sage); color: #fff; }
+    .gen-ing-badge.need { background: #ebe5dc; color: var(--muted); }
+    .gen-extra-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: var(--accent-soft); border: 1px solid #f0cfb4; font-size: 0.8rem; color: #6b2b0a;
+    }
+    .gen-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem; color: var(--ink-soft); }
+    .gen-steps li { line-height: 1.58; }
+    .gen-tip-box {
+      margin-top: 12px; padding: 11px 13px; border-radius: 11px;
+      background: var(--sage-soft); border-left: 3px solid var(--sage); font-size: 0.81rem; color: #18422d;
+    }
+    .gen-result-foot {
+      padding: 13px 20px; border-top: 1px solid var(--border); background: var(--surface-2);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
     @media (max-width: 900px) {
       .hero-band { grid-template-columns: 1fr; }
       .studio-grid { grid-template-columns: 1fr; }
+      .gen-controls { grid-template-columns: 1fr 1fr; }
+      .gen-result-body { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .capture-actions { grid-template-columns: 1fr; }
       .nutrition-studio { grid-template-columns: 1fr; text-align: center; }
+      .gen-controls { grid-template-columns: 1fr; }
       .c-8, .c-6, .c-4, .c-3 { grid-column: span 12; }
       .kpi-value { font-size: 1.15rem; }
       .nav-links { display: none; }
@@ -676,6 +737,7 @@
       <nav class="nav-links" aria-label="Navigation">
         <a class="nav-pill" href="#studioSection" data-i18n="navStudio">📸 拍照與語音</a>
         <a class="nav-pill" href="#calorieSection" data-i18n="navCalorie">🔥 熱量計算儀</a>
+        <a class="nav-pill" href="#generatorSection" id="navGenPill">🌍 各國食譜生成</a>
         <a class="nav-pill" href="#addSection" data-i18n="navAdd">✨ 新增料理</a>
         <a class="nav-pill" href="#librarySection" data-i18n="navLibrary">📋 料理與剩食庫</a>
       </nav>
@@ -854,6 +916,40 @@
         </div>
       </section>
     </div>
+
+    <!-- World Cuisine Recipe Generator × Ingredient Pairing -->
+    <section id="generatorSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="genTitle">🌍 各國主廚食譜生成器 × 手邊食材搭配</h2>
+          <p class="panel-sub" id="genSub">依你手邊的食材與選擇的國家風格（台／義／法／日／韓／墨／泰），即時生成含步驟、火候、剩食加料建議與熱量的專屬食譜。</p>
+        </div>
+        <button id="btnPullPantryToGen" type="button" class="btn btn-outline btn-sm">🧊 帶入優先消耗／手邊食材</button>
+      </div>
+
+      <div id="genCuisineBar" class="cuisine-pills" role="group" aria-label="Cuisine style"></div>
+
+      <div class="gen-controls">
+        <div class="field">
+          <label for="genIngredients"><span id="genIngLabel">要搭配的手邊食材</span> <span class="hint" id="genIngHint">支援 7 語系輸入，逗號分隔</span></label>
+          <input id="genIngredients" type="text" placeholder="例如：雞蛋、番茄、洋蔥、白飯、雞胸肉" />
+        </div>
+        <div class="field">
+          <label for="genServings" id="genServLabel">份量</label>
+          <select id="genServings"></select>
+        </div>
+        <div class="field">
+          <label for="genDiet" id="genDietLabel">飲食偏好</label>
+          <select id="genDiet"></select>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnGenerateRecipe" type="button" class="btn btn-primary">✨ 生成食譜</button>
+          <button id="btnShuffleRecipe" type="button" class="btn btn-outline" title="換一道">🔄</button>
+        </div>
+      </div>
+
+      <div id="genOutput"></div>
+    </section>
 
     <!-- Add New Dish -->
     <section id="addSection" class="panel">
@@ -2312,6 +2408,12 @@
 
       document.getElementById("calcIngredients").value = raw;
       renderCalorieStudio();
+      const genIngInput = document.getElementById("genIngredients");
+      if (genIngInput && typeof generateWorldRecipe === "function") {
+        genIngInput.value = raw;
+        genShuffleOffset = 0;
+        generateWorldRecipe(false);
+      }
 
       const tokens = parseIngredientsText(raw);
       const matched = recipes
@@ -2595,6 +2697,664 @@
       renderAll();
       showToast(T().tResetDone);
     });
+
+    /* =====================================================================
+       WORLD CUISINE RECIPE GENERATOR × INGREDIENT PAIRING
+       Grounded in DedInc/chef-agentic-skills (Italian, French, Mexican, Zero-Waste)
+       ===================================================================== */
+    const GEN_I18N = {
+      "zh-TW": {
+        navGen: "🌍 各國食譜生成",
+        title: "🌍 各國主廚食譜生成器 × 手邊食材搭配",
+        sub: "依你手邊的食材與國家料理風格，即時生成含完整步驟、主廚火候訣竅、剩食加料改編與熱量分析的專屬食譜。",
+        btnPull: "🧊 帶入優先消耗／手邊食材",
+        ingLabel: "要搭配的手邊食材", ingHint: "支援 7 語系輸入，逗號分隔",
+        ingPh: "例如：雞蛋、番茄、洋蔥、白飯、雞胸肉",
+        servLabel: "份量", dietLabel: "飲食偏好",
+        diets: { any: "不限（葷素皆可）", veg: "🥬 蔬食／蛋奶素", lowcal: "🥗 輕盈低卡 (<480 kcal)" },
+        btnGen: "✨ 生成食譜", btnShuffleTitle: "換一道其他靈感",
+        cuisines: {
+          auto: "✨ 智慧推薦", taiwanese: "🇹🇼 台式家常", italian: "🇮🇹 義式料理",
+          french: "🇫🇷 法式料理", japanese: "🇯🇵 日式和風", korean: "🇰🇷 韓式風味",
+          mexican: "🇲🇽 墨西哥料理", thai: "🇹🇭 泰式南洋"
+        },
+        ingSection: "食材配對清單", stepsSection: "主廚實作步驟",
+        haveBadge: "✓ 手邊已有", needBadge: "＋ 建議備齊",
+        extraTitle: "♻️ 你的額外手邊食材加料建議：",
+        extraBody: (list) => `可將「${list}」切小塊或絲狀，於下鍋炒香階段一併投入，零浪費又增添口感層次！`,
+        tipLabel: "👨‍🍳 主廚關鍵訣竅：",
+        matchRate: (m, total) => `食材符合度 ${m}/${total}`,
+        timeUnit: "分鐘",
+        btnSaveGen: "✨ 一鍵加入我的料理庫", btnSpeakGen: "🔊 語音朗讀食譜", btnCalcGen: "🔥 帶入熱量計算儀",
+        tPulled: (s) => `🧊 已帶入手邊／優先消耗食材：${s}`,
+        tNoPull: "目前沒有優先消耗或輸入中的食材，已填入範例食材",
+        tSavedGen: (t) => `✨ 已將「${t}」收錄至你的料理與剩食庫！`,
+        tGenReady: (t) => `🌍 已為你生成專屬食譜：${t}`
+      },
+      en: {
+        navGen: "🌍 World Recipes",
+        title: "🌍 World Cuisine Recipe Generator × Your Ingredients",
+        sub: "Pair your available fridge ingredients with 7 world cuisines — complete with steps, chef heat cues, zero-waste add-ins, and live calories.",
+        btnPull: "🧊 Pull Urgent / Current Ingredients",
+        ingLabel: "Your Available Ingredients", ingHint: "Any of 7 languages, comma-separated",
+        ingPh: "e.g. egg, tomato, onion, white rice, chicken breast",
+        servLabel: "Servings", dietLabel: "Preference",
+        diets: { any: "Any Diet", veg: "🥬 Vegetarian", lowcal: "🥗 Light (<480 kcal)" },
+        btnGen: "✨ Generate Recipe", btnShuffleTitle: "Try another variation",
+        cuisines: {
+          auto: "✨ Smart Match", taiwanese: "🇹🇼 Taiwanese", italian: "🇮🇹 Italian",
+          french: "🇫🇷 French", japanese: "🇯🇵 Japanese", korean: "🇰🇷 Korean",
+          mexican: "🇲🇽 Mexican", thai: "🇹🇭 Thai / SE Asian"
+        },
+        ingSection: "Ingredient Pairing", stepsSection: "Chef Step-by-Step",
+        haveBadge: "✓ You Have", needBadge: "+ Pantry / Add",
+        extraTitle: "♻️ Zero-Waste Add-In for Your Extra Ingredients:",
+        extraBody: (list) => `Dice or slice "${list}" and fold into the sauté step so nothing goes to waste while boosting texture and flavor!`,
+        tipLabel: "👨‍🍳 Chef's Technique Note: ",
+        matchRate: (m, total) => `${m}/${total} matched`,
+        timeUnit: "min",
+        btnSaveGen: "✨ Save to My Library", btnSpeakGen: "🔊 Read Recipe Aloud", btnCalcGen: "🔥 Open in Calorie Studio",
+        tPulled: (s) => `🧊 Pulled ingredients: ${s}`,
+        tNoPull: "No urgent items yet — loaded sample ingredients",
+        tSavedGen: (t) => `✨ Saved "${t}" to your library!`,
+        tGenReady: (t) => `🌍 Generated recipe: ${t}`
+      },
+      ja: {
+        navGen: "🌍 世界のレシピ生成",
+        title: "🌍 世界料理レシピジェネレーター × 手元の食材ペアリング",
+        sub: "手元の食材と7カ国の料理スタイルを掛け合わせ、手順・火加減・残り物アレンジ・カロリー付きで即生成します。",
+        btnPull: "🧊 優先消費・手元の食材を反映",
+        ingLabel: "使いたい手元の食材", ingHint: "7言語入力対応・カンマ区切り",
+        ingPh: "例：卵、トマト、玉ねぎ、ご飯、鶏むね肉",
+        servLabel: "人数", dietLabel: "食事タイプ",
+        diets: { any: "指定なし", veg: "🥬 ベジタリアン", lowcal: "🥗 低カロリー (<480 kcal)" },
+        btnGen: "✨ レシピ生成", btnShuffleTitle: "別のレシピを見る",
+        cuisines: {
+          auto: "✨ おまかせ最適", taiwanese: "🇹🇼 台湾・中華", italian: "🇮🇹 イタリアン",
+          french: "🇫🇷 フレンチ", japanese: "🇯🇵 和食", korean: "🇰🇷 韓国料理",
+          mexican: "🇲🇽 メキシカン", thai: "🇹🇭 タイ・エスニック"
+        },
+        ingSection: "食材ペアリング", stepsSection: "シェフの調理手順",
+        haveBadge: "✓ 手元にあり", needBadge: "＋ 追加目安",
+        extraTitle: "♻️ 余り食材のアレンジ提案：",
+        extraBody: (list) => `「${list}」を細かく刻んで炒め工程に加えると、食材を無駄にせず旨味と食感がアップします！`,
+        tipLabel: "👨‍🍳 シェフのコツ：",
+        matchRate: (m, total) => `一致 ${m}/${total}`,
+        timeUnit: "分",
+        btnSaveGen: "✨ マイリストに保存", btnSpeakGen: "🔊 音声で読み上げ", btnCalcGen: "🔥 カロリー分析へ送る",
+        tPulled: (s) => `🧊 食材を読み込みました：${s}`,
+        tNoPull: "サンプル食材を読み込みました",
+        tSavedGen: (t) => `✨ 「${t}」をマイリストに保存しました！`,
+        tGenReady: (t) => `🌍 レシピを生成しました：${t}`
+      },
+      ko: {
+        navGen: "🌍 세계 레시피 생성",
+        title: "🌍 세계 요리 레시피 생성기 × 내 식재료 매칭",
+        sub: "가진 식재료와 7개국 요리 스타일을 조합해 조리 순서, 불 조절 팁, 잔반 활용 아이디어와 칼로리를 즉시 생성합니다.",
+        btnPull: "🧊 우선 소비/보유 식재료 불러오기",
+        ingLabel: "활용할 식재료", ingHint: "7개 언어 지원, 쉼표 구분",
+        ingPh: "예: 계란, 토마토, 양파, 밥, 닭가슴살",
+        servLabel: "인분", dietLabel: "식단 선호",
+        diets: { any: "제한 없음", veg: "🥬 채식/베지테리언", lowcal: "🥗 저칼로리 (<480 kcal)" },
+        btnGen: "✨ 레시피 생성", btnShuffleTitle: "다른 레시피 보기",
+        cuisines: {
+          auto: "✨ 스마트 추천", taiwanese: "🇹🇼 대만·중식", italian: "🇮🇹 이탈리안",
+          french: "🇫🇷 프렌치", japanese: "🇯🇵 일식", korean: "🇰🇷 한식",
+          mexican: "🇲🇽 멕시칸", thai: "🇹🇭 태국·동남아"
+        },
+        ingSection: "식재료 매칭 목록", stepsSection: "셰프 조리 단계",
+        haveBadge: "✓ 보유 중", needBadge: "+ 추가 추천",
+        extraTitle: "♻️ 추가 식재료 제로웨이스트 활용 팁:",
+        extraBody: (list) => `"${list}" 재료를 잘게 썰어 볶는 단계에 함께 넣으면 남김없이 풍미와 식감을 더할 수 있어요!`,
+        tipLabel: "👨‍🍳 셰프 핵심 팁: ",
+        matchRate: (m, total) => `재료 일치 ${m}/${total}`,
+        timeUnit: "분",
+        btnSaveGen: "✨ 내 목록에 저장", btnSpeakGen: "🔊 레시피 음성 듣기", btnCalcGen: "🔥 칼로리 분석기로 보내기",
+        tPulled: (s) => `🧊 보유 식재료 불러옴: ${s}`,
+        tNoPull: "예시 식재료를 불러왔습니다",
+        tSavedGen: (t) => `✨ "${t}" 레시피가 저장되었습니다!`,
+        tGenReady: (t) => `🌍 맞춤 레시피 생성 완료: ${t}`
+      },
+      es: {
+        navGen: "🌍 Recetas del Mundo",
+        title: "🌍 Generador de Recetas del Mundo × Tus Ingredientes",
+        sub: "Combina lo que tienes en casa con 7 cocinas internacionales: pasos detallados, consejos de chef, aprovechamiento y calorías.",
+        btnPull: "🧊 Traer Ingredientes Urgentes",
+        ingLabel: "Ingredientes disponibles", ingHint: "7 idiomas, separados por coma",
+        ingPh: "Ej.: huevo, tomate, cebolla, arroz, pollo",
+        servLabel: "Raciones", dietLabel: "Preferencia",
+        diets: { any: "Sin restricción", veg: "🥬 Vegetariano", lowcal: "🥗 Ligero (<480 kcal)" },
+        btnGen: "✨ Generar Receta", btnShuffleTitle: "Otra idea",
+        cuisines: {
+          auto: "✨ Sugerencia inteligente", taiwanese: "🇹🇼 Taiwanesa", italian: "🇮🇹 Italiana",
+          french: "🇫🇷 Francesa", japanese: "🇯🇵 Japonesa", korean: "🇰🇷 Coreana",
+          mexican: "🇲🇽 Mexicana", thai: "🇹🇭 Tailandesa"
+        },
+        ingSection: "Emparejamiento de Ingredientes", stepsSection: "Pasos del Chef",
+        haveBadge: "✓ En casa", needBadge: "+ Despensa",
+        extraTitle: "♻️ Idea anti-desperdicio para tus ingredientes extra:",
+        extraBody: (list) => `Pica "${list}" e incorpóralo al sofrito inicial para aprovecharlo todo con más sabor y textura.`,
+        tipLabel: "👨‍🍳 Truco del Chef: ",
+        matchRate: (m, total) => `${m}/${total} coinciden`,
+        timeUnit: "min",
+        btnSaveGen: "✨ Guardar en Mi Recetario", btnSpeakGen: "🔊 Leer Receta", btnCalcGen: "🔥 Abrir en Calorías",
+        tPulled: (s) => `🧊 Ingredientes cargados: ${s}`,
+        tNoPull: "Se cargaron ingredientes de ejemplo",
+        tSavedGen: (t) => `✨ "${t}" guardado en tu recetario`,
+        tGenReady: (t) => `🌍 Receta generada: ${t}`
+      },
+      fr: {
+        navGen: "🌍 Recettes du Monde",
+        title: "🌍 Générateur de Recettes du Monde × Vos Ingrédients",
+        sub: "Associez vos ingrédients à 7 cuisines internationales avec étapes précises, astuces de chef, zéro déchet et calories.",
+        btnPull: "🧊 Importer Ingrédients Prioritaires",
+        ingLabel: "Vos ingrédients disponibles", ingHint: "7 langues, séparés par virgule",
+        ingPh: "Ex. : œuf, tomate, oignon, riz, poulet",
+        servLabel: "Portions", dietLabel: "Préférence",
+        diets: { any: "Tout régime", veg: "🥬 Végétarien", lowcal: "🥗 Léger (<480 kcal)" },
+        btnGen: "✨ Générer Recette", btnShuffleTitle: "Autre idée",
+        cuisines: {
+          auto: "✨ Accord optimal", taiwanese: "🇹🇼 Taïwanaise", italian: "🇮🇹 Italienne",
+          french: "🇫🇷 Française", japanese: "🇯🇵 Japonaise", korean: "🇰🇷 Coréenne",
+          mexican: "🇲🇽 Mexicaine", thai: "🇹🇭 Thaïlandaise"
+        },
+        ingSection: "Accord des Ingrédients", stepsSection: "Étapes du Chef",
+        haveBadge: "✓ Disponible", needBadge: "+ Placard",
+        extraTitle: "♻️ Astuce anti-gaspi pour vos ingrédients en plus :",
+        extraBody: (list) => `Taillez finement « ${list} » et ajoutez-les dès la saisie à la poêle pour tout valoriser sans gaspiller.`,
+        tipLabel: "👨‍🍳 Secret de Chef : ",
+        matchRate: (m, total) => `${m}/${total} accordés`,
+        timeUnit: "min",
+        btnSaveGen: "✨ Enregistrer la Recette", btnSpeakGen: "🔊 Lire la Recette", btnCalcGen: "🔥 Calculer les Calories",
+        tPulled: (s) => `🧊 Ingrédients importés : ${s}`,
+        tNoPull: "Ingrédients d'exemple chargés",
+        tSavedGen: (t) => `✨ « ${t} » enregistré dans vos recettes !`,
+        tGenReady: (t) => `🌍 Recette générée : ${t}`
+      },
+      it: {
+        navGen: "🌍 Ricette dal Mondo",
+        title: "🌍 Generatore di Ricette dal Mondo × I Tuoi Ingredienti",
+        sub: "Abbina gli ingredienti in frigo a 7 cucine internazionali: passaggi da chef, trucchi di cottura, anti-spreco e calorie.",
+        btnPull: "🧊 Importa Ingredienti Prioritari",
+        ingLabel: "Ingredienti a disposizione", ingHint: "7 lingue, separati da virgola",
+        ingPh: "Es.: uovo, pomodoro, cipolla, riso, pollo",
+        servLabel: "Porzioni", dietLabel: "Preferenza",
+        diets: { any: "Tutti", veg: "🥬 Vegetariano", lowcal: "🥗 Leggero (<480 kcal)" },
+        btnGen: "✨ Genera Ricetta", btnShuffleTitle: "Altra idea",
+        cuisines: {
+          auto: "✨ Abbinamento Smart", taiwanese: "🇹🇼 Taiwanese", italian: "🇮🇹 Italiana",
+          french: "🇫🇷 Francese", japanese: "🇯🇵 Giapponese", korean: "🇰🇷 Coreana",
+          mexican: "🇲🇽 Messicana", thai: "🇹🇭 Thailandese"
+        },
+        ingSection: "Abbinamento Ingredienti", stepsSection: "Passaggi dello Chef",
+        haveBadge: "✓ In casa", needBadge: "+ Dispensa",
+        extraTitle: "♻️ Idea anti-spreco per i tuoi ingredienti extra:",
+        extraBody: (list) => `Taglia a dadini "${list}" e aggiungili nel soffritto iniziale per non sprecare nulla e arricchire il piatto!`,
+        tipLabel: "👨‍🍳 Consiglio dello Chef: ",
+        matchRate: (m, total) => `${m}/${total} abbinati`,
+        timeUnit: "min",
+        btnSaveGen: "✨ Salva nel Ricettario", btnSpeakGen: "🔊 Leggi Ricetta", btnCalcGen: "🔥 Apri in Calorie",
+        tPulled: (s) => `🧊 Ingredienti caricati: ${s}`,
+        tNoPull: "Caricati ingredienti di esempio",
+        tSavedGen: (t) => `✨ "${t}" salvata nel ricettario!`,
+        tGenReady: (t) => `🌍 Ricetta generata: ${t}`
+      }
+    };
+
+    const WORLD_CUISINE_DB = [
+      // Taiwanese
+      {
+        id: "w-tw-tomato-egg", cuisine: "taiwanese", time: 12, veg: true, category: "家常快手",
+        ings: [{ zh: "雞蛋", en: "egg", qty: 2, unit: "顆" }, { zh: "番茄", en: "tomato", qty: 150, unit: "g" }, { zh: "青蔥", en: "green onion", qty: 15, unit: "g" }, { zh: "白飯", en: "white rice", qty: 150, unit: "g" }, { zh: "橄欖油", en: "olive oil", qty: 10, unit: "g" }],
+        zh: {
+          title: "台式滑嫩番茄炒蛋蓋飯", intro: "經典國民家常味，過熟軟番茄更能炒出濃郁天然酸甜茄汁。",
+          steps: ["雞蛋加少許鹽與 1 大匙水打勻，熱鍋中大火下油將蛋炒至七分熟滑嫩先盛起。", "原鍋爆香蔥白，放入切塊番茄中火翻炒至出汁軟化，加少許糖與鹽平衡酸度。", "倒回半熟蛋快速翻拌 15 秒讓蛋體吸附番茄濃汁，撒上蔥綠起鍋蓋在熱飯上。"],
+          tip: "蛋液加 1 大匙水且「七分熟先盛起」是台式滑蛋不老柴的關鍵；熟軟即期番茄茄紅素最易釋放！"
+        },
+        en: {
+          title: "Taiwanese Silky Tomato & Egg Rice Bowl", intro: "Classic comfort dish where overripe tomatoes shine with rich natural umami.",
+          steps: ["Whisk eggs with a pinch of salt and 1 tbsp water; scramble to 70% set over medium-high heat and remove.", "Sauté scallion whites, add wedged tomatoes until jammy and saucy, season with salt and a pinch of sugar.", "Fold eggs back in for 15 seconds to coat in sauce, finish with green scallions over warm rice."],
+          tip: "Pulling eggs at 70% doneness keeps them velvety; soft overripe tomatoes make the richest sauce."
+        }
+      },
+      {
+        id: "w-tw-three-cup", cuisine: "taiwanese", time: 20, veg: false, category: "家常快手",
+        ings: [{ zh: "雞腿肉", en: "chicken thigh", qty: 150, unit: "g" }, { zh: "蒜頭", en: "garlic", qty: 15, unit: "g" }, { zh: "香菇", en: "mushroom", qty: 80, unit: "g" }, { zh: "醬油", en: "soy sauce", qty: 15, unit: "g" }, { zh: "橄欖油", en: "olive oil", qty: 10, unit: "g" }],
+        zh: {
+          title: "台式經典三杯雞菇煲", intro: "薑蒜麻香收乾掛汁，杏鮑菇或香菇吸飽醬香比肉更下飯。",
+          steps: ["乾鍋小火將老薑片煸至邊緣微捲，再下油與整顆蒜頭爆香。", "放入雞肉塊煎至表皮金黃，加入菇類與醬油、米酒、少許冰糖中火燒煮 8 分鐘。", "轉大火收汁至濃稠光亮，關火拌入九層塔或青蔥利用餘溫激發香氣。"],
+          tip: "先乾煸薑片再下油香氣最足；素食可將雞肉全換成杏鮑菇與板豆腐，同樣下飯！"
+        },
+        en: {
+          title: "Taiwanese Three-Cup Chicken & Mushrooms", intro: "Aromatic garlic-ginger glaze clinging to juicy chicken and savory mushrooms.",
+          steps: ["Dry-sear ginger slices until curling at edges, then add oil and whole garlic cloves until fragrant.", "Brown chicken pieces, add mushrooms, soy sauce, rice wine, and a touch of sugar; braise 8 min.", "Reduce sauce over high heat until glossy, then toss in basil or scallions off heat."],
+          tip: "Dry-searing ginger first unlocks deep aroma; swap chicken for tofu and extra mushrooms for a vegetarian version."
+        }
+      },
+      // Italian (chef-cuisine-italian)
+      {
+        id: "w-it-pomodoro", cuisine: "italian", time: 20, veg: true, category: "異國風味",
+        ings: [{ zh: "義大利麵", en: "pasta", qty: 85, unit: "g" }, { zh: "番茄", en: "tomato", qty: 180, unit: "g" }, { zh: "蒜頭", en: "garlic", qty: 10, unit: "g" }, { zh: "橄欖油", en: "olive oil", qty: 12, unit: "g" }, { zh: "起司", en: "cheese", qty: 20, unit: "g" }],
+        zh: {
+          title: "義式蒜香番茄乳化義大利麵 (Pasta al Pomodoro)", intro: "義大利料理「少而精」哲學代表：4 種好食材靠澱粉水乳化出餐廳級濃滑醬汁。",
+          steps: ["每公升煮麵水加 10g 鹽，義大利麵煮至比包裝少 1–2 分鐘（留一點白芯）。", "冷鍋下橄欖油與蒜片小火慢煸至淡金黃，投入番茄塊與海鹽中火熬成濃醬。", "將麵直接夾入醬汁鍋，舀入 2 大匙煮麵澱粉水搖鍋乳化 1 分鐘，關火拌入起司即可。"],
+          tip: "義大利主廚鐵則：麵與醬必須在鍋內加澱粉水乳化結合（Marriage in the pan），絕不要白麵盛盤再淋醬！"
+        },
+        en: {
+          title: "Classic Pasta al Pomodoro (Starchy-Water Emulsion)", intro: "Italian restraint at its finest: 4 humble ingredients emulsified into a glossy sauce.",
+          steps: ["Salt boiling water at 10 g/L and cook pasta 1–2 min shy of package time.", "Gently infuse sliced garlic in olive oil over low heat, then simmer chopped tomatoes with salt into a bright sauce.", "Transfer pasta directly into the sauce pan with 2 tbsp starchy pasta water; toss vigorously to emulsify and finish with cheese off heat."],
+          tip: "Italian law: pasta and sauce must marry in the pan with starchy water—never spoon sauce onto bare pasta on a plate."
+        }
+      },
+      {
+        id: "w-it-ribollita", cuisine: "italian", time: 25, veg: true, category: "剩食再製",
+        ings: [{ zh: "麵包", en: "bread", qty: 60, unit: "g" }, { zh: "高麗菜", en: "cabbage", qty: 120, unit: "g" }, { zh: "紅蘿蔔", en: "carrot", qty: 60, unit: "g" }, { zh: "洋蔥", en: "onion", qty: 60, unit: "g" }, { zh: "橄欖油", en: "olive oil", qty: 10, unit: "g" }],
+        zh: {
+          title: "托斯卡尼惜食蔬菜麵包湯 (Ribollita)", intro: "承襲義大利農村惜食哲學 Cucina Povera，把乾硬隔夜麵包與冰箱剩菜煮成暖心濃湯。",
+          steps: ["洋蔥、紅蘿蔔與高麗菜切丁，以橄欖油中小火慢炒 5 分鐘釋放天然甜味。", "加入水或蔬菜高湯（及家中豆類或番茄）小火燉煮 15 分鐘。", "撕入乾硬隔夜麵包塊吸飽湯汁至微濃稠，起鍋淋一圈好橄欖油與黑胡椒。"],
+          tip: "Ribollita 原意為「再次煮沸」——隔天加熱更濃郁入味，是零浪費料理的典範！"
+        },
+        en: {
+          title: "Tuscan Zero-Waste Bread & Veggie Soup (Ribollita)", intro: "Inspired by Cucina Povera: stale bread and odds-and-ends vegetables transformed into velvety comfort.",
+          steps: ["Sauté diced onion, carrot, and cabbage in olive oil over medium-low heat for 5 min until sweet.", "Add water or scrap broth (plus beans or tomatoes if on hand) and simmer 15 min.", "Tear in stale bread chunks to thicken naturally; finish with good olive oil and black pepper."],
+          tip: "Ribollita literally means 'reboiled'—it tastes even better the next day, making it a zero-waste triumph."
+        }
+      },
+      // French (chef-cuisine-french)
+      {
+        id: "w-fr-pan-chicken", cuisine: "french", time: 22, veg: false, category: "異國風味",
+        ings: [{ zh: "雞胸肉", en: "chicken breast", qty: 150, unit: "g" }, { zh: "洋蔥", en: "onion", qty: 60, unit: "g" }, { zh: "香菇", en: "mushroom", qty: 80, unit: "g" }, { zh: "橄欖油", en: "olive oil", qty: 10, unit: "g" }, { zh: "蒜頭", en: "garlic", qty: 8, unit: "g" }],
+        zh: {
+          title: "法式小酒館五拍鍋底醬汁嫩雞 (Bistro Pan-Sauce Chicken)", intro: "學會法式經典「煎→取→刮鍋底→收汁→奶油乳化」五拍文法，家常雞胸立刻變餐酒館名菜。",
+          steps: ["雞胸擦乾抹鹽胡椒，中火煎至兩面金黃取出靜置（保留鍋底焦香層 Fond，千萬別洗掉）。", "同鍋炒香洋蔥與蘑菇，倒入半杯高湯或白酒刮起鍋底焦香（Deglaze）收汁濃縮至一半。", "關火拌入一小塊冰奶油或橄欖油乳化增亮（Monter au beurre），最後滴少許醋或檸檬汁淋在雞肉上。"],
+          tip: "法式烹調黃金法則：醬汁「濃縮完成後再試味加鹽」，避免越煮越鹹；最後一點酸度能讓風味瞬間立體！"
+        },
+        en: {
+          title: "French Bistro Five-Beat Pan-Sauce Chicken", intro: "Master the classic French pan grammar: sear, rest, deglaze fond, reduce, and mount with butter.",
+          steps: ["Pat chicken dry, season well, sear golden on both sides, and rest on a plate—keep every bit of brown fond in the pan.", "Sauté onion and mushrooms in the same pan, deglaze with broth or dry wine, scraping up all browned bits, and reduce by half.", "Off heat, swirl in a cold knob of butter or olive oil (monter au beurre), add a few drops of vinegar/lemon, and spoon over sliced chicken."],
+          tip: "Always taste and season AFTER reduction so you never over-salt; a finishing drop of acid wakes up the whole dish."
+        }
+      },
+      {
+        id: "w-fr-omelet", cuisine: "french", time: 10, veg: true, category: "家常快手",
+        ings: [{ zh: "雞蛋", en: "egg", qty: 3, unit: "顆" }, { zh: "起司", en: "cheese", qty: 25, unit: "g" }, { zh: "青蔥", en: "green onion", qty: 10, unit: "g" }, { zh: "橄欖油", en: "olive oil", qty: 10, unit: "g" }],
+        zh: {
+          title: "法式嫩滑香草起司歐姆蛋 (French Omelet)", intro: "90 秒見真章的法式控火經典：外表零上色、內層如奶油般滑嫩綿密。",
+          steps: ["雞蛋充分打散至蛋白蛋黃完全均勻，加少許鹽與細蔥花（或細香蔥）。", "不沾鍋中高火融化奶油／油至起泡未焦黃，倒入蛋液同時快速搖鍋並用筷子畫小圈攪動。", "約 60–90 秒蛋液呈濃稠滑蛋狀時離火，中央鋪上起司順鍋緣捲成橄欖形倒扣盛盤。"],
+          tip: "法式歐姆蛋追求「零焦色、內滑嫩」，覺得火太旺時隨時把鍋離火 2 秒控溫即可零失敗！"
+        },
+        en: {
+          title: "Classic French Herb & Cheese Omelet", intro: "The 90-second heat-control benchmark: pale golden outside, custardy and creamy inside.",
+          steps: ["Beat eggs thoroughly until completely uniform with salt and finely chopped herbs or scallions.", "Heat butter/oil until foaming (not browned), pour in eggs, and shake the pan while stirring rapidly.", "At 60–90 seconds while still glossy and creamy on top, add cheese, roll smoothly off heat, and slide onto a warm plate."],
+          tip: "Lift the pan off the burner for 2 seconds whenever heat spikes—pale, zero-browning exterior is the classic French cue."
+        }
+      },
+      // Japanese
+      {
+        id: "w-jp-oyakodon", cuisine: "japanese", time: 15, veg: false, category: "家常快手",
+        ings: [{ zh: "雞腿肉", en: "chicken thigh", qty: 120, unit: "g" }, { zh: "雞蛋", en: "egg", qty: 2, unit: "顆" }, { zh: "洋蔥", en: "onion", qty: 70, unit: "g" }, { zh: "白飯", en: "white rice", qty: 150, unit: "g" }, { zh: "醬油", en: "soy sauce", qty: 15, unit: "g" }],
+        zh: {
+          title: "日式滑蛋親子丼", intro: "一鍋到底 15 分鐘上桌，洋蔥甘甜配兩段式滑蛋覆蓋熱騰騰白飯。",
+          steps: ["小平底鍋倒入 100ml 高湯、1 大匙醬油與少許味醂／糖，先煮軟洋蔥絲。", "放入切塊雞肉中火煮熟約 4 分鐘，將雞蛋輕打 4–5 下保留蛋白蛋黃層次。", "先倒入 2/3 蛋液加蓋悶 30 秒，再淋入剩餘 1/3 蛋液關火靜置 20 秒滑到白飯上。"],
+          tip: "蛋液「分兩次下鍋」且不要打太散，就能做出日本食堂般的半熟金黃雙層滑蛋！"
+        },
+        en: {
+          title: "Japanese Oyakodon (Simmered Chicken & Egg Bowl)", intro: "One-pan 15-minute comfort: sweet onions and two-stage silky eggs over steamed rice.",
+          steps: ["Simmer sliced onion in 100 ml broth, 1 tbsp soy sauce, and a touch of mirin or sugar until tender.", "Add bite-size chicken and simmer 4 min until cooked through; lightly beat eggs (4–5 strokes only).", "Pour 2/3 of eggs, cover 30 sec, then drizzle remaining 1/3 off heat for 20 sec before sliding onto hot rice."],
+          tip: "Adding eggs in two stages creates restaurant-style custard texture with distinct white and golden ribbons."
+        }
+      },
+      {
+        id: "w-jp-kinpira", cuisine: "japanese", time: 15, veg: true, category: "剩食再製",
+        ings: [{ zh: "紅蘿蔔", en: "carrot", qty: 100, unit: "g" }, { zh: "蔬菜邊角料", en: "veggie scraps", qty: 100, unit: "g" }, { zh: "板豆腐", en: "tofu", qty: 100, unit: "g" }, { zh: "醬油", en: "soy sauce", qty: 12, unit: "g" }, { zh: "橄欖油", en: "olive oil", qty: 8, unit: "g" }],
+        zh: {
+          title: "日式金平邊角根莖炒豆腐", intro: "把紅蘿蔔皮、菜梗與剩餘根莖切細絲快炒收汁，鹹甜脆口當常備小菜最百搭。",
+          steps: ["紅蘿蔔（連皮刷淨）與花椰菜梗／蔬菜切邊全數切細絲，板豆腐捏碎壓乾水分。", "熱油鍋中火先炒乾豆腐碎至微金黃，下根莖菜絲翻炒至脆熟。", "沿鍋邊下醬油與少許糖大火收乾醬汁，起鍋撒白芝麻增添香氣。"],
+          tip: "金平（Kinpira）的精髓在於「收乾水分」，冷藏可放 4 天，帶便當或拌飯超方便！"
+        },
+        en: {
+          title: "Japanese Zero-Waste Kinpira Roots & Tofu Stir-Fry", intro: "Sweet-savory glazed veggie peels, stems, and crumbled tofu—an ideal meal-prep side.",
+          steps: ["Julienne scrubbed carrots (peels on!) and veggie stems; press and crumble tofu.", "Pan-fry tofu crumbles until lightly golden, then stir-fry shredded roots and stems until crisp-tender.", "Season with soy sauce and a pinch of sugar over high heat until dry and glossy; top with sesame seeds."],
+          tip: "Cooking off all moisture keeps kinpira crisp for up to 4 days in the fridge."
+        }
+      },
+      // Korean
+      {
+        id: "w-kr-tofu-stew", cuisine: "korean", time: 18, veg: true, category: "家常快手",
+        ings: [{ zh: "板豆腐", en: "tofu", qty: 160, unit: "g" }, { zh: "雞蛋", en: "egg", qty: 1, unit: "顆" }, { zh: "洋蔥", en: "onion", qty: 60, unit: "g" }, { zh: "香菇", en: "mushroom", qty: 70, unit: "g" }, { zh: "蒜頭", en: "garlic", qty: 10, unit: "g" }],
+        zh: {
+          title: "韓式蒜香嫩豆腐醒胃鍋 (Sundubu-Style)", intro: "高蛋白低負擔！冰箱裡的洋蔥、菇類、高麗菜都能丟進來一鍋暖呼呼。",
+          steps: ["鍋中下少許香油／橄欖油，小火炒香蒜末、蔥白與洋蔥（喜辣可加韓式辣醬或辣椒粉）。", "加入 300ml 高湯／清水、菇類與 1 大匙醬油煮滾 5 分鐘。", "大塊舀入豆腐煮滾後打入一顆雞蛋，關火撒蔥花即可趁熱享用。"],
+          tip: "想更飽足可加隔夜白飯變韓式湯飯，或加蛤蜊／豬肉片升級海陸鍋！"
+        },
+        en: {
+          title: "Korean Garlicky Tofu & Mushroom Stew", intro: "High-protein, cozy one-pot meal that welcomes any leftover veggies in your fridge.",
+          steps: ["Sauté minced garlic, scallion whites, and onion in oil (add gochujang or chili flakes if desired).", "Pour in 300 ml water/broth, mushrooms, and 1 tbsp soy sauce; simmer 5 min.", "Spoon in chunks of tofu, bring to a bubble, crack in an egg, and finish with green scallions."],
+          tip: "Serve with leftover rice for a hearty soup-rice bowl, or toss in clams or pork for extra richness."
+        }
+      },
+      {
+        id: "w-kr-pancake", cuisine: "korean", time: 15, veg: true, category: "剩食再製",
+        ings: [{ zh: "高麗菜", en: "cabbage", qty: 120, unit: "g" }, { zh: "紅蘿蔔", en: "carrot", qty: 50, unit: "g" }, { zh: "高筋麵粉", en: "flour", qty: 50, unit: "g" }, { zh: "雞蛋", en: "egg", qty: 1, unit: "顆" }, { zh: "橄欖油", en: "olive oil", qty: 10, unit: "g" }],
+        zh: {
+          title: "韓式清冰箱酥脆蔬菜煎餅 (Yachaejeon)", intro: "解決半顆高麗菜、紅蘿蔔與零碎青蔥的終極神器，外酥內軟零失敗。",
+          steps: ["將所有蔬菜切細絲，加入麵粉、雞蛋、少許鹽與適量冰水拌成剛好裹住食材的薄麵糊。", "平底鍋熱油將麵糊攤平壓薄，中小火煎 4 分鐘至邊緣金黃酥脆再翻面。", "翻面再煎 3 分鐘至兩面焦香，切塊搭配醬油＋醋＋少許蒜末沾醬。"],
+          tip: "調麵糊用「冰水」且油稍微夠潤鍋，就能煎出韓式餐廳般喀滋酥脆的邊緣！"
+        },
+        en: {
+          title: "Korean Crispy Fridge-Cleanout Veggie Pancake (Yachaejeon)", intro: "The ultimate way to turn leftover cabbage, carrots, and scallions into a crispy golden pancake.",
+          steps: ["Thinly shred all veggies and toss with flour, egg, salt, and just enough ice-cold water to coat lightly.", "Spread thinly in an oiled skillet over medium-low heat and pan-fry 4 min until golden and crisp at the edges.", "Flip and cook 3 more min; slice and serve with soy-vinegar garlic dipping sauce."],
+          tip: "Ice-cold water in the batter creates extra-crispy lacy edges."
+        }
+      },
+      // Mexican (chef-cuisine-mexican)
+      {
+        id: "w-mx-salsa-egg", cuisine: "mexican", time: 18, veg: true, category: "異國風味",
+        ings: [{ zh: "番茄", en: "tomato", qty: 160, unit: "g" }, { zh: "洋蔥", en: "onion", qty: 60, unit: "g" }, { zh: "雞蛋", en: "egg", qty: 2, unit: "顆" }, { zh: "起司", en: "cheese", qty: 25, unit: "g" }, { zh: "麵包", en: "bread", qty: 50, unit: "g" }],
+        zh: {
+          title: "墨西哥炙烤莎莎醬煎蛋烤餅 (Huevos Rancheros 風)", intro: "運用墨西哥經典「先乾烤再拌炒（Salsa Asada + Sofreír）」技法，普通番茄也能變出煙燻層次！",
+          steps: ["番茄、洋蔥與蒜頭直接入乾熱鍋烙烤至表皮出現微焦斑點，切碎或壓泥成炙烤莎莎醬。", "鍋中下少許油快速爆炒莎莎醬 2 分鐘深化香氣，加鹽與少許萊姆汁／醋提亮。", "在醬汁中撥出凹槽打入雞蛋加蓋悶熟，撒起司搭配烤脆吐司或玉米餅享用。"],
+          tip: "墨西哥料理精髓不在「死辣」而在「烙烤煙燻與果酸層次」——起鍋擠一點萊姆汁加洋蔥碎立刻道地！"
+        },
+        en: {
+          title: "Mexican Charred-Salsa Skillet Eggs (Huevos Rancheros Style)", intro: "Steal Mexico's signature char-then-fry (salsa asada + sofreír) move for deep smoky flavor.",
+          steps: ["Dry-char tomatoes, onion, and garlic in a hot skillet until lightly blistered, then chop or mash into rustic salsa.", "Fry the salsa briefly in a splash of oil for 2 min to deepen flavor; season with salt and lime/vinegar.", "Nestle eggs into the simmering salsa, cover until whites set, top with cheese, and serve with toasted bread or tortillas."],
+          tip: "Mexican cooking is about smoky fruitiness and acid balance, not pain—finish with lime and crisp onion."
+        }
+      },
+      {
+        id: "w-mx-chicken-bowl", cuisine: "mexican", time: 20, veg: false, category: "異國風味",
+        ings: [{ zh: "雞胸肉", en: "chicken breast", qty: 130, unit: "g" }, { zh: "白飯", en: "white rice", qty: 140, unit: "g" }, { zh: "番茄", en: "tomato", qty: 100, unit: "g" }, { zh: "酪梨", en: "avocado", qty: 60, unit: "g" }, { zh: "洋蔥", en: "onion", qty: 40, unit: "g" }],
+        zh: {
+          title: "墨西哥生莎莎香煎嫩雞能量碗 (Burrito Bowl)", intro: "結合現拌生莎莎（Pico de Gallo）與高蛋白雞胸，酸香爽口又超有飽足感。",
+          steps: ["番茄與白洋蔥切小丁，拌入鹽、黑胡椒與檸檬／萊姆汁靜置 10 分鐘即成清爽 Pico de Gallo。", "雞胸切條加蒜末、紅椒粉或孜然中火煎熟至表面微焦香。", "底層鋪上溫熱白飯（或隔夜飯），依序放上嫩雞、酪梨片與生莎莎醬。"],
+          tip: "隔夜燉豆或玉米粒下鍋加少許油壓炒成「墨西哥炒豆泥（Refried Beans）」，是最經典的零浪費配菜！"
+        },
+        en: {
+          title: "Mexican Pico de Gallo Chicken Burrito Bowl", intro: "Bright raw pico de gallo meets seared spiced chicken over warm rice for a high-protein bowl.",
+          steps: ["Dice tomato and onion finely, toss with salt and lime/lemon juice, and rest 10 min for fresh pico de gallo.", "Sear seasoned chicken strips with garlic and paprika/cumin until lightly charred and juicy.", "Layer over warm (or leftover) rice with sliced avocado and spoonfuls of bright pico de gallo."],
+          tip: "Mash yesterday's beans in a little oil for instant zero-waste refried beans on the side."
+        }
+      },
+      // Thai / SE Asian
+      {
+        id: "w-th-basil-stirfry", cuisine: "thai", time: 15, veg: false, category: "家常快手",
+        ings: [{ zh: "豬肉", en: "pork", qty: 120, unit: "g" }, { zh: "雞蛋", en: "egg", qty: 1, unit: "顆" }, { zh: "番茄", en: "tomato", qty: 80, unit: "g" }, { zh: "白飯", en: "white rice", qty: 150, unit: "g" }, { zh: "蒜頭", en: "garlic", qty: 12, unit: "g" }],
+        zh: {
+          title: "泰式香蒜打拋豬佐脆邊荷包蛋飯", intro: "鹹鮮微辣超下飯！用番茄增加天然果酸，沒魚露也能用醬油＋檸檬汁完美替代。",
+          steps: ["高溫熱油先煎一顆邊緣焦脆、蛋黃半熟的荷包蛋盛起備用。", "同鍋爆香蒜末（喜辣加辣椒），投入豬絞肉或雞肉末大火炒至乾香出油。", "加入小番茄與醬油、少許糖大火拌炒收乾，關火拌入九層塔與幾滴檸檬汁配飯享用。"],
+          tip: "炒打拋肉別急著翻動，讓肉末煎出焦香梅納反應後再調味，香氣直接翻倍！"
+        },
+        en: {
+          title: "Thai Garlicky Basil Stir-Fry with Crispy-Edge Fried Egg", intro: "Savory, bright, and ready in 15 min—soy sauce + lime juice easily stands in for fish sauce.",
+          steps: ["Fry an egg in hot oil until edges lace crisp while yolk stays runny; set aside.", "Stir-fry minced garlic (and chili) over high heat, then brown ground pork or chicken until fragrant.", "Toss in tomatoes, soy sauce, and a pinch of sugar; off heat fold in basil and lime juice over rice."],
+          tip: "Let the meat sear undisturbed for 1–2 minutes before stirring to build deep Maillard aroma."
+        }
+      },
+      {
+        id: "w-th-veggie-curry", cuisine: "thai", time: 20, veg: true, category: "剩食再製",
+        ings: [{ zh: "馬鈴薯", en: "potato", qty: 120, unit: "g" }, { zh: "紅蘿蔔", en: "carrot", qty: 60, unit: "g" }, { zh: "花椰菜", en: "broccoli", qty: 100, unit: "g" }, { zh: "咖哩塊", en: "curry", qty: 25, unit: "g" }, { zh: "白飯", en: "white rice", qty: 140, unit: "g" }],
+        zh: {
+          title: "南洋風味清冰箱時蔬咖哩飯", intro: "冰箱裡任何根莖、花椰菜或豆腐都能一鍋融合成濃郁異國咖哩，隔夜更入味！",
+          steps: ["馬鈴薯、紅蘿蔔與洋蔥切一口大小，熱油鍋中火炒至邊緣微焦香。", "加水（或加少許牛奶／椰奶更香濃）淹過食材，中火燉煮 12 分鐘至根莖鬆軟。", "投入花椰菜再煮 2 分鐘，關火溶入咖哩塊後小火拌勻至濃稠即可配飯。"],
+          tip: "咖哩塊務必「先關火再攪拌溶解」，能避免鍋底沾黏燒焦，質地也最滑順！"
+        },
+        en: {
+          title: "Southeast Asian Fridge-Cleanout Veggie Curry", intro: "Turns any stray potatoes, carrots, broccoli, or tofu into a fragrant, cozy curry.",
+          steps: ["Sauté bite-size potato, carrot, and onion over medium heat until lightly golden.", "Cover with water (plus a splash of milk or coconut milk if available) and simmer 12 min until tender.", "Add broccoli for 2 min, turn OFF heat to dissolve curry paste/blocks smoothly, then simmer 2 min to thicken."],
+          tip: "Turning off the heat while dissolving curry blocks prevents scorching and yields a silky sauce."
+        }
+      }
+    ];
+
+    let activeGenCuisine = "auto";
+    let genShuffleOffset = 0;
+    let lastGeneratedRecipe = null;
+
+    function GT() { return GEN_I18N[currentLang] || GEN_I18N["zh-TW"]; }
+
+    function renderGeneratorUI() {
+      const g = GT();
+      const t = T();
+      const navPill = document.getElementById("navGenPill");
+      if (navPill) navPill.textContent = g.navGen;
+      document.getElementById("genTitle").textContent = g.title;
+      document.getElementById("genSub").textContent = g.sub;
+      document.getElementById("btnPullPantryToGen").textContent = g.btnPull;
+      document.getElementById("genIngLabel").textContent = g.ingLabel;
+      document.getElementById("genIngHint").textContent = g.ingHint;
+      document.getElementById("genIngredients").placeholder = g.ingPh;
+      document.getElementById("genServLabel").textContent = g.servLabel;
+      document.getElementById("genDietLabel").textContent = g.dietLabel;
+      document.getElementById("btnGenerateRecipe").textContent = g.btnGen;
+      document.getElementById("btnShuffleRecipe").title = g.btnShuffleTitle;
+
+      const servEl = document.getElementById("genServings");
+      const curServ = servEl.value || "2";
+      servEl.innerHTML = [1, 2, 4].map((n) => `<option value="${n}">${t.servingOpt(n)}</option>`).join("");
+      servEl.value = curServ;
+
+      const dietEl = document.getElementById("genDiet");
+      const curDiet = dietEl.value || "any";
+      dietEl.innerHTML = Object.entries(g.diets).map(([k, lbl]) => `<option value="${k}">${escapeHtml(lbl)}</option>`).join("");
+      dietEl.value = curDiet;
+
+      const bar = document.getElementById("genCuisineBar");
+      bar.innerHTML = Object.entries(g.cuisines).map(([key, lbl]) => `
+        <button type="button" class="cuisine-pill ${activeGenCuisine === key ? "active" : ""}" data-gen-cuisine="${key}">${escapeHtml(lbl)}</button>
+      `).join("");
+
+      const ingEl = document.getElementById("genIngredients");
+      if (!ingEl.value.trim()) {
+        const sep = currentLang === "zh-TW" || currentLang === "ja" ? "、" : ", ";
+        ingEl.value = t.quickIngs.slice(0, 4).join(sep);
+      }
+
+      generateWorldRecipe(false);
+    }
+
+    function generateWorldRecipe(notify = true) {
+      const g = GT();
+      const t = T();
+      const useZh = currentLang === "zh-TW";
+      const userTokens = parseIngredientsText(document.getElementById("genIngredients").value);
+      const servings = parseInt(document.getElementById("genServings").value, 10) || 2;
+      const diet = document.getElementById("genDiet").value || "any";
+
+      let pool = WORLD_CUISINE_DB.filter((r) => activeGenCuisine === "auto" || r.cuisine === activeGenCuisine);
+      if (diet === "veg") {
+        const vegPool = pool.filter((r) => r.veg);
+        if (vegPool.length) pool = vegPool;
+      }
+
+      const scored = pool.map((r) => {
+        const coreLabels = r.ings.map((i) => (useZh ? i.zh : i.en));
+        const matchedCore = r.ings.filter((ci) =>
+          userTokens.some((tok) => ingredientMatchesToken(ci.zh, tok) || ingredientMatchesToken(ci.en, tok))
+        );
+        const extraUser = userTokens.filter((tok) =>
+          !r.ings.some((ci) => ingredientMatchesToken(ci.zh, tok) || ingredientMatchesToken(ci.en, tok))
+        );
+        const allIngsForNut = [...coreLabels, ...extraUser.slice(0, 3)];
+        const nut = estimateNutrition(allIngsForNut, 1);
+        let score = matchedCore.length * 10;
+        if (diet === "lowcal" && nut.kcal <= 480) score += 8;
+        if (diet === "lowcal" && nut.kcal > 550) score -= 6;
+        return { recipe: r, matchedCore, extraUser, nut, score, coreLabels };
+      }).sort((a, b) => b.score - a.score);
+
+      const pick = scored[genShuffleOffset % scored.length];
+      if (!pick) return;
+
+      const r = pick.recipe;
+      const copy = useZh ? r.zh : r.en;
+      const matchedSet = new Set(pick.matchedCore.map((i) => i.zh));
+      const allIngsCombined = [...pick.coreLabels, ...pick.extraUser.slice(0, 3)];
+      const nut = pick.nut;
+      const cuisineLabel = g.cuisines[r.cuisine] || r.cuisine;
+
+      lastGeneratedRecipe = {
+        title: copy.title,
+        cuisineLabel,
+        category: r.category,
+        ingredients: allIngsCombined,
+        kcal: nut.kcal,
+        nut,
+        steps: copy.steps,
+        tip: copy.tip,
+        extraUser: pick.extraUser.slice(0, 3)
+      };
+
+      const ingRowsHtml = r.ings.map((ci) => {
+        const hasIt = matchedSet.has(ci.zh);
+        const name = useZh ? ci.zh : ci.en;
+        const scaledQty = Math.round(ci.qty * servings);
+        const qtyStr = `${scaledQty} ${useZh ? ci.unit : (ci.unit === "顆" ? "pcs" : ci.unit)}`;
+        return `
+          <li class="gen-ing-row ${hasIt ? "matched" : ""}">
+            <span>${escapeHtml(name)} <small style="opacity:0.75;">(${escapeHtml(qtyStr)})</small></span>
+            <span class="gen-ing-badge ${hasIt ? "have" : "need"}">${escapeHtml(hasIt ? g.haveBadge : g.needBadge)}</span>
+          </li>`;
+      }).join("");
+
+      const extraHtml = pick.extraUser.length
+        ? `<div class="gen-extra-box"><strong>${escapeHtml(g.extraTitle)}</strong><div style="margin-top:3px;">${escapeHtml(g.extraBody(pick.extraUser.slice(0, 4).join(useZh ? "、" : ", ")))}</div></div>`
+        : "";
+
+      const out = document.getElementById("genOutput");
+      out.innerHTML = `
+        <div class="gen-result-card">
+          <div class="gen-result-head">
+            <div>
+              <div class="gen-result-meta">
+                <span>${escapeHtml(cuisineLabel)}</span>
+                <span>⏱️ ${r.time} ${escapeHtml(g.timeUnit)}</span>
+                <span>🍽️ ${escapeHtml(t.servingOpt(servings))}</span>
+                <span>🎯 ${escapeHtml(g.matchRate(pick.matchedCore.length, r.ings.length))}</span>
+              </div>
+              <h3>${escapeHtml(copy.title)}</h3>
+              <p style="margin:0; font-size:0.82rem; color:rgba(255,255,255,0.78);">${escapeHtml(copy.intro)}</p>
+            </div>
+            <div style="text-align:right; background:rgba(255,255,255,0.1); padding:10px 14px; border-radius:12px;">
+              <div style="font-size:1.25rem; font-weight:800; color:#f3a678; line-height:1.1;">🔥 ${nut.kcal} <small style="font-size:0.72rem;">kcal</small></div>
+              <div style="font-size:0.72rem; color:rgba(255,255,255,0.8); margin-top:3px;">${escapeHtml(t.macroShort(nut.p, nut.c, nut.f))}</div>
+            </div>
+          </div>
+
+          <div class="gen-result-body">
+            <div>
+              <h4 class="gen-subhead">🧺 ${escapeHtml(g.ingSection)}</h4>
+              <ul class="gen-ing-list">${ingRowsHtml}</ul>
+              ${extraHtml}
+            </div>
+            <div>
+              <h4 class="gen-subhead">👨‍🍳 ${escapeHtml(g.stepsSection)}</h4>
+              <ol class="gen-steps">${copy.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+              <div class="gen-tip-box"><strong>${escapeHtml(g.tipLabel)}</strong>${escapeHtml(copy.tip)}</div>
+            </div>
+          </div>
+
+          <div class="gen-result-foot">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sage btn-sm" data-gen-action="save">${escapeHtml(g.btnSaveGen)}</button>
+              <button type="button" class="btn btn-outline btn-sm" data-gen-action="speak">${escapeHtml(g.btnSpeakGen)}</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-gen-action="calc">${escapeHtml(g.btnCalcGen)}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (notify) showToast(g.tGenReady(copy.title));
+    }
+
+    document.getElementById("genCuisineBar").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-gen-cuisine]");
+      if (!btn) return;
+      activeGenCuisine = btn.dataset.genCuisine;
+      genShuffleOffset = 0;
+      document.querySelectorAll(".cuisine-pill").forEach((p) => p.classList.toggle("active", p.dataset.genCuisine === activeGenCuisine));
+      generateWorldRecipe(true);
+    });
+
+    document.getElementById("btnGenerateRecipe").addEventListener("click", () => {
+      genShuffleOffset = 0;
+      generateWorldRecipe(true);
+    });
+
+    document.getElementById("btnShuffleRecipe").addEventListener("click", () => {
+      genShuffleOffset++;
+      generateWorldRecipe(true);
+    });
+
+    document.getElementById("genIngredients").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); genShuffleOffset = 0; generateWorldRecipe(true); }
+    });
+    document.getElementById("genServings").addEventListener("change", () => generateWorldRecipe(false));
+    document.getElementById("genDiet").addEventListener("change", () => { genShuffleOffset = 0; generateWorldRecipe(false); });
+
+    document.getElementById("btnPullPantryToGen").addEventListener("click", () => {
+      const sep = currentLang === "zh-TW" || currentLang === "ja" ? "、" : ", ";
+      const studioVal = document.getElementById("ingredientInput").value.trim();
+      const urgentIngs = recipes
+        .map(getDisplayRecipe)
+        .filter((r) => r.status === "urgent" || r.status === "fridge_leftover")
+        .flatMap((r) => r.ingredients);
+      const unique = [...new Set([...parseIngredientsText(studioVal), ...urgentIngs])].slice(0, 6);
+      if (unique.length) {
+        const joined = unique.join(sep);
+        document.getElementById("genIngredients").value = joined;
+        genShuffleOffset = 0;
+        generateWorldRecipe(false);
+        showToast(GT().tPulled(joined));
+      } else {
+        document.getElementById("genIngredients").value = T().quickIngs.slice(0, 4).join(sep);
+        genShuffleOffset = 0;
+        generateWorldRecipe(false);
+        showToast(GT().tNoPull);
+      }
+    });
+
+    document.getElementById("genOutput").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-gen-action]");
+      if (!btn || !lastGeneratedRecipe) return;
+      const action = btn.dataset.genAction;
+      const gen = lastGeneratedRecipe;
+      const sep = currentLang === "zh-TW" || currentLang === "ja" ? "、" : ", ";
+
+      if (action === "save") {
+        const noteText = `${gen.cuisineLabel}\n${gen.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n💡 ${gen.tip}`.slice(0, 320);
+        recipes.unshift(normalizeRecipe({
+          title: gen.title,
+          category: gen.category,
+          status: "fridge_leftover",
+          ingredients: gen.ingredients,
+          notes: noteText,
+          customKcal: gen.kcal,
+          isDemo: false
+        }));
+        if (saveRecipes()) {
+          activeCategory = "全部"; activeStatus = "all"; activeKcalBand = "all";
+          renderAll();
+          showToast(GT().tSavedGen(gen.title));
+        }
+      } else if (action === "speak") {
+        const text = `${gen.title}. ${gen.kcal} kcal. ${gen.steps.join(" ")} ${gen.tip}`;
+        speakText(text);
+      } else if (action === "calc") {
+        document.getElementById("calcIngredients").value = gen.ingredients.join(sep);
+        document.getElementById("calcServings").value = "1";
+        renderCalorieStudio();
+        document.getElementById("calorieSection").scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast(T().tSentCalc(gen.title));
+      }
+    });
+
+    // Hook World Recipe Generator into language switching & initial render
+    const _origApplyLanguage = applyLanguage;
+    applyLanguage = function (lang, notify = false) {
+      _origApplyLanguage(lang, notify);
+      renderGeneratorUI();
+    };
 
     // Initialize in detected/saved language
     applyLanguage(currentLang, false);
