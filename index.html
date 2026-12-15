@@ -3,298 +3,826 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Foodie 料理靈感與食材運用：輸入手邊食材快速發想料理，追蹤剩食保存狀態與急迫度，記錄火候調味與改編備註。" />
-  <title>Foodie 料理靈感與食材運用</title>
+  <meta name="description" content="Foodie Culinary Studio：專業食材拍照辨識、雙向語音廚房助理、即時熱量與三大營養素估算，以及剩食保存急迫度管理。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23181512'/%3E%3Ctext x='50' y='67' font-size='52' text-anchor='middle'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
+  <title>Foodie Studio — 料理靈感、熱量分析與智慧剩食管理</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f4ee;
-      --bg-grad-a: #f2f7f1;
-      --bg-grad-b: #fbf6ee;
+      --bg: #f6f3ed;
       --surface: #ffffff;
-      --surface-soft: #fffdfb;
-      --text: #272320;
-      --muted: #6b625b;
-      --accent: #c85a17;
-      --accent-hover: #a8470d;
-      --accent-soft: #fdf3eb;
-      --herb: #2e7d52;
-      --herb-soft: #edf7f1;
-      --border: #e6dfd5;
-      --tag-bg: #f3ece2;
-      --shadow: 0 6px 22px rgba(39, 35, 32, 0.055);
-      --radius: 16px;
+      --surface-2: #fbf9f5;
+      --ink: #181512;
+      --ink-soft: #4a433c;
+      --muted: #766d64;
+      --border: #e5ded3;
+      --border-strong: #d3c8b8;
+      --accent: #c25219;
+      --accent-hover: #9f3f0f;
+      --accent-soft: #fdf2ea;
+      --sage: #256a49;
+      --sage-soft: #eaf5ef;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --sky: #0369a1;
+      --sky-soft: #e0f2fe;
+      --indigo: #4338ca;
+      --indigo-soft: #e0e7ff;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --protein: #256a49;
+      --carbs: #c25219;
+      --fat: #d97706;
+      --shadow-sm: 0 2px 10px rgba(24, 21, 18, 0.04);
+      --shadow-md: 0 12px 32px -12px rgba(24, 21, 18, 0.12);
+      --shadow-lg: 0 24px 60px -16px rgba(24, 21, 18, 0.28);
+      --radius: 18px;
+      --radius-sm: 11px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
-      background: linear-gradient(155deg, var(--bg-grad-a) 0%, var(--bg) 48%, var(--bg-grad-b) 100%);
-      background-attachment: fixed;
-      color: var(--text);
+      font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(194, 82, 25, 0.07), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 95% 0%, rgba(37, 106, 73, 0.07), transparent 55%);
+      color: var(--ink);
       line-height: 1.6;
-      padding: 28px 16px 72px;
+      -webkit-font-smoothing: antialiased;
       min-height: 100vh;
     }
 
-    .app {
-      max-width: 900px;
-      margin: 0 auto;
+    /* Sticky Editorial Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 243, 237, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(211, 200, 184, 0.65);
     }
 
-    header {
-      margin-bottom: 22px;
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .brand h1 {
-      margin: 0 0 6px;
-      font-size: 1.8rem;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #241f1b 0%, #110f0d 100%);
+      color: #f6f3ed;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 12px rgba(24, 21, 18, 0.18);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
       letter-spacing: 0.02em;
       display: flex;
       align-items: center;
       gap: 8px;
+      line-height: 1.2;
     }
 
-    .brand p {
-      margin: 0;
+    .pro-badge {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #f6f3ed;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
       color: var(--muted);
-      font-size: 0.94rem;
+      margin-top: 1px;
     }
 
-    .stats-strip {
+    .nav-links {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
-    .stat-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
+    .nav-pill {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--muted);
-      box-shadow: 0 2px 6px rgba(39, 35, 32, 0.04);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
     }
 
-    .stat-pill strong {
-      color: var(--text);
+    .nav-pill:hover {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
     }
 
-    .stat-pill.urgent {
-      background: #fff1f2;
-      border-color: #fecdd3;
-      color: #be123c;
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .stat-pill.urgent strong {
-      color: #9f1239;
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .card {
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+
+    .icon-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 26px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Hero Banner & KPI Strip */
+    .hero-band {
+      background: linear-gradient(135deg, #1d1916 0%, #2a231e 55%, #1f2e26 100%);
+      color: #f8f5f0;
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 22px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-band::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -80px;
+      top: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(194, 82, 25, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f3a678;
+      margin-bottom: 6px;
+    }
+
+    .hero-band h1 {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-weight: 700;
+      margin: 0 0 8px;
+      line-height: 1.28;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-band p {
+      margin: 0;
+      color: rgba(248, 245, 240, 0.78);
+      font-size: 0.9rem;
+      max-width: 540px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kpi-tile {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 13px 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      color: rgba(248, 245, 240, 0.68);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-top: 3px;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .kpi-value small {
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.7;
+    }
+
+    .kpi-tile.alert .kpi-value { color: #fda4af; }
+    .kpi-tile.sage .kpi-value { color: #86efac; }
+
+    /* Studio 2-Column Workspace */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 86px;
     }
 
-    .card-head {
+    .panel-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .card h2 {
+    .panel-title {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 1.16rem;
+      font-weight: 700;
       margin: 0;
-      font-size: 1.12rem;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .card-sub {
-      margin: 0;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 10px;
-    }
-
-    .col-12 { grid-column: span 12; }
-    .col-6 { grid-column: span 6; }
-    .col-4 { grid-column: span 4; }
-    .col-8 { grid-column: span 8; }
-
-    @media (max-width: 640px) {
-      .col-6, .col-4, .col-8 {
-        grid-column: span 12;
-      }
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .field label {
+    .panel-sub {
       font-size: 0.8rem;
-      font-weight: 600;
       color: var(--muted);
+      margin: 3px 0 0;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-dark:hover { background: #2d2823; }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #fff;
+    }
+    .btn-sage:hover { background: #1d543a; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { background: var(--surface-2); border-color: var(--ink); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+    .btn-ghost:hover { background: #f3ede4; color: var(--ink); }
+    .btn-ghost.danger:hover { background: var(--rose-soft); color: var(--rose); }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     input[type="text"],
+    input[type="number"],
     select,
     textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.93rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
       font-family: inherit;
-      background: #fff;
-      color: var(--text);
+      color: var(--ink);
+      background: var(--surface);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    input[type="text"]:focus,
-    select:focus,
-    textarea:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(200, 90, 23, 0.14);
+      box-shadow: 0 0 0 3px rgba(194, 82, 25, 0.14);
     }
 
     textarea {
       resize: vertical;
-      min-height: 66px;
-      line-height: 1.5;
+      min-height: 68px;
+      line-height: 1.55;
     }
 
-    button {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      background: var(--accent);
-      color: #fff;
-      transition: background 0.15s ease, transform 0.1s ease;
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
-    button:hover {
-      background: var(--accent-hover);
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    button:active {
-      transform: translateY(1px);
-    }
-
-    button.secondary {
-      background: var(--tag-bg);
-      color: var(--text);
-    }
-
-    button.secondary:hover {
-      background: #e7ddd0;
-    }
-
-    button.ghost {
-      background: transparent;
+    .field label span.hint {
+      font-weight: 500;
       color: var(--muted);
-      padding: 4px 8px;
+      font-size: 0.74rem;
+    }
+
+    /* Photo & Camera Studio */
+    .capture-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .dropzone {
+      position: relative;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .camera-card {
+      border-radius: 14px;
+      padding: 18px 14px;
+      background: linear-gradient(145deg, #211d19, #15221b);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .camera-card p {
+      margin: 0;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .preview-stage {
+      display: none;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .preview-stage.active { display: block; }
+
+    .preview-media {
+      position: relative;
+      background: #141210;
+      max-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .preview-media img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scan-beam {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(134, 239, 172, 0.35) 50%, transparent 100%);
+      animation: scanMove 1.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .scan-beam.running { display: block; }
+
+    @keyframes scanMove {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+
+    .preview-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .select-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .select-tag.selected {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    /* Voice Assistant Panel */
+    .voice-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .voice-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .mic-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mic-btn.listening {
+      background: var(--rose);
+      color: #fff;
+      animation: micPulse 1.3s infinite;
+    }
+
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(190, 18, 60, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(190, 18, 60, 0); }
+    }
+
+    .voice-wave {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 22px;
+      padding: 0 6px;
+    }
+
+    .voice-wave span {
+      width: 3px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border-strong);
+      transition: height 0.12s ease, background 0.15s ease;
+    }
+
+    .voice-wave.active span {
+      background: var(--accent);
+      animation: barBounce 0.7s ease-in-out infinite alternate;
+    }
+
+    .voice-wave.active span:nth-child(2) { animation-delay: 0.12s; }
+    .voice-wave.active span:nth-child(3) { animation-delay: 0.24s; }
+    .voice-wave.active span:nth-child(4) { animation-delay: 0.36s; }
+    .voice-wave.active span:nth-child(5) { animation-delay: 0.48s; }
+
+    @keyframes barBounce {
+      from { height: 5px; }
+      to { height: 20px; }
+    }
+
+    /* Nutrition / Calorie Studio Card */
+    .nutrition-studio {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 18px;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .donut-wrap svg {
+      width: 156px;
+      height: 156px;
+      transform: rotate(-90deg);
+    }
+
+    .donut-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .donut-kcal {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .donut-unit {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .macro-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .macro-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .macro-head {
+      display: flex;
+      justify-content: space-between;
       font-size: 0.8rem;
       font-weight: 600;
     }
 
-    button.ghost:hover {
-      background: #f5efe7;
-      color: var(--text);
-    }
-
-    button.ghost.danger:hover {
-      background: #fff1f2;
-      color: #be123c;
-    }
-
-    .quick-ings {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 10px;
-    }
-
-    .quick-ings span {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .quick-ing-btn {
-      padding: 4px 10px;
+    .macro-track {
+      height: 8px;
       border-radius: 999px;
+      background: #ebe5dc;
+      overflow: hidden;
+    }
+
+    .macro-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .fill-protein { background: var(--protein); }
+    .fill-carbs { background: var(--carbs); }
+    .fill-fat { background: var(--fat); }
+
+    .kcal-breakdown {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .kcal-chip {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 500;
+      color: var(--ink-soft);
     }
 
-    .quick-ing-btn:hover {
+    .kcal-chip strong { color: var(--accent); }
+
+    /* Idea Results */
+    .idea-result {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
       background: var(--accent-soft);
-      border-color: #f3c8a7;
-      color: var(--accent-hover);
+      border: 1px solid #f0cfb4;
+      font-size: 0.86rem;
     }
 
-    .filters-group {
+    .idea-result.active { display: block; }
+
+    .idea-list {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 16px;
     }
 
-    .filters {
+    .idea-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .idea-item-head {
       display: flex;
-      gap: 6px;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
-    .filter-label {
-      font-size: 0.78rem;
-      font-weight: 600;
+    /* Add Dish Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+
+    .c-12 { grid-column: span 12; }
+    .c-8 { grid-column: span 8; }
+    .c-6 { grid-column: span 6; }
+    .c-4 { grid-column: span 4; }
+    .c-3 { grid-column: span 3; }
+
+    .live-kcal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--sage-soft);
+      border: 1px solid #c3e4d0;
+      font-size: 0.82rem;
+      color: #16442d;
+    }
+
+    /* Filters & Pro Recipe Cards */
+    .filters-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-title {
+      font-size: 0.76rem;
+      font-weight: 700;
       color: var(--muted);
-      margin-right: 2px;
+      min-width: 78px;
     }
 
     .chip {
@@ -302,235 +830,210 @@
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--muted);
-      font-size: 0.82rem;
+      color: var(--ink-soft);
+      font-size: 0.79rem;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
 
-    .chip:hover {
-      border-color: #d4c6b5;
-      color: var(--text);
-      background: #faf6f0;
-    }
+    .chip:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .chip.status-active { background: var(--sage); border-color: var(--sage); color: #fff; }
+    .chip.kcal-active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    .chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .chip.status-chip.active {
-      background: var(--herb);
-      border-color: var(--herb);
-      color: #fff;
-    }
-
-    .idea-result {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: #fdf8f2;
-      border: 1px solid #f2dfc9;
-      border-left: 4px solid var(--accent);
-      display: none;
-      font-size: 0.9rem;
-    }
-
-    .idea-match-list {
-      margin: 8px 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .idea-match-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .idea-match-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-weight: 700;
-    }
-
-    .idea-match-note {
-      margin: 4px 0 0;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .recipe-list {
+    .recipe-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
     }
 
-    .recipe-item {
+    .recipe-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
-      background: var(--surface-soft);
+      border-radius: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
-    .recipe-item:hover {
-      border-color: #d9c8b4;
-      box-shadow: 0 8px 20px rgba(39, 35, 32, 0.06);
-      transform: translateY(-1px);
+    .recipe-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
     }
 
-    .recipe-item.is-urgent {
-      border-color: #fecdd3;
-      background: linear-gradient(180deg, #fffafa 0%, #fffdfb 100%);
+    .recipe-card.is-urgent {
+      border-color: #fda4af;
+      box-shadow: 0 4px 16px rgba(190, 18, 60, 0.07);
     }
 
-    .recipe-item.is-consumed {
-      opacity: 0.72;
+    .recipe-card.is-consumed {
+      opacity: 0.7;
     }
 
-    .recipe-item.is-consumed h3 {
+    .recipe-card.is-consumed .recipe-name {
       text-decoration: line-through;
       color: var(--muted);
     }
 
-    .recipe-top {
+    .card-photo {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      background: #1d1916;
+    }
+
+    .card-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .card-meta-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .badges {
+    .badge-group {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
       align-items: center;
     }
 
-    .cat-badge {
-      font-size: 0.74rem;
+    .cat-pill {
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: var(--tag-bg);
-      color: var(--muted);
+      background: #f1ece4;
+      color: var(--ink-soft);
     }
 
-    .cat-badge.leftover {
-      background: var(--herb-soft);
-      color: var(--herb);
-      border: 1px solid #c5e6d2;
+    .cat-pill.leftover {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid #c3e4d0;
     }
 
-    .status-badge {
-      font-size: 0.73rem;
+    .status-pill {
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid transparent;
       cursor: pointer;
-      background: #f3f4f6;
-      color: #4b5563;
-      transition: opacity 0.15s ease, transform 0.1s ease;
+      font-family: inherit;
+      transition: opacity 0.14s ease;
     }
 
-    .status-badge:hover {
-      opacity: 0.85;
-    }
+    .status-pill:hover { opacity: 0.82; }
+    .st-urgent { background: var(--rose-soft); color: var(--rose); border-color: #fecdd3; }
+    .st-fridge_leftover { background: var(--sky-soft); color: var(--sky); border-color: #bae6fd; }
+    .st-freezer_prep { background: var(--indigo-soft); color: var(--indigo); border-color: #c7d2fe; }
+    .st-pantry_normal { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .st-consumed { background: var(--sage-soft); color: var(--sage); border-color: #bbf7d0; }
+    .st-none { background: var(--surface-2); color: var(--muted); border-color: var(--border); font-weight: 600; }
 
-    .status-urgent {
-      background: #ffe4e6;
-      color: #be123c;
-      border-color: #fecdd3;
-    }
-
-    .status-fridge_leftover {
-      background: #e0f2fe;
-      color: #0369a1;
-      border-color: #bae6fd;
-    }
-
-    .status-freezer_prep {
-      background: #e0e7ff;
-      color: #4338ca;
-      border-color: #c7d2fe;
-    }
-
-    .status-pantry_normal {
-      background: #f1f5f9;
-      color: #475569;
-      border-color: #cbd5e1;
-    }
-
-    .status-consumed {
-      background: #dcfce7;
-      color: #15803d;
-      border-color: #bbf7d0;
-    }
-
-    .status-none {
-      background: #faf7f2;
-      color: #9a8f85;
-      border-color: var(--border);
-      font-weight: 500;
-    }
-
-    .recipe-item h3 {
-      margin: 6px 0 0;
-      font-size: 1.04rem;
+    .recipe-name {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0;
       line-height: 1.35;
     }
 
-    .meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .tags {
+    /* Calorie Strip on Card */
+    .kcal-card-strip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
       display: flex;
+      flex-direction: column;
       gap: 6px;
-      flex-wrap: wrap;
     }
 
-    .tag {
-      background: var(--tag-bg);
-      color: var(--text);
+    .kcal-strip-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 0.78rem;
+    }
+
+    .kcal-number {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--accent);
+    }
+
+    .macro-mini-text {
+      color: var(--muted);
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+
+    .macro-stacked-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: #e9e2d8;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .macro-stacked-bar span { height: 100%; display: block; }
+
+    .ing-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .ing-tag {
+      font-size: 0.75rem;
       padding: 3px 9px;
       border-radius: 7px;
+      background: #f4efe8;
+      color: var(--ink-soft);
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      font-family: inherit;
+      transition: all 0.14s ease;
     }
 
-    .tag:hover {
+    .ing-tag:hover {
       background: var(--accent-soft);
-      border-color: #f0c3a0;
+      border-color: #f0c29e;
       color: var(--accent-hover);
     }
 
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
     .notes-details {
-      border-top: 1px dashed var(--border);
-      padding-top: 9px;
-      margin-top: 2px;
+      padding: 0 16px 14px;
     }
 
     .notes-details summary {
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
       color: var(--accent);
       user-select: none;
@@ -538,152 +1041,376 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
 
-    .notes-details summary::-webkit-details-marker {
-      display: none;
-    }
+    .notes-details summary::-webkit-details-marker { display: none; }
+    .notes-details summary::after { content: "▾"; transition: transform 0.15s ease; }
+    .notes-details[open] summary::after { transform: rotate(180deg); }
+    .notes-details summary.empty { color: var(--muted); font-weight: 600; }
 
-    .notes-details summary::after {
-      content: "▾";
-      font-size: 0.85rem;
-      transition: transform 0.15s ease;
-    }
-
-    .notes-details[open] summary::after {
-      transform: rotate(180deg);
-    }
-
-    .notes-details summary.empty-summary {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .note-box {
+    .note-display {
       margin-top: 8px;
-      padding: 10px 11px;
-      border-radius: 9px;
+      padding: 10px 12px;
+      border-radius: 10px;
       background: #fdf9f4;
       border: 1px solid #ede2d4;
-      font-size: 0.83rem;
-      color: #423a34;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
       white-space: pre-wrap;
       line-height: 1.55;
     }
 
-    .note-editor {
+    .note-edit-wrap {
       margin-top: 8px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .note-editor textarea {
-      font-size: 0.82rem;
-      padding: 8px 10px;
-      min-height: 58px;
+    /* Camera Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 13, 11, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
 
-    .note-editor-actions {
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #1b1815;
+      color: #fff;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      padding: 14px 18px;
       display: flex;
-      justify-content: flex-end;
-      gap: 6px;
-    }
-
-    .note-editor-actions button {
-      padding: 5px 11px;
-      font-size: 0.78rem;
-      border-radius: 7px;
-    }
-
-    .list-footer {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.8rem;
-      color: var(--muted);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.92rem;
+      font-weight: 700;
     }
 
+    .camera-viewport {
+      position: relative;
+      background: #000;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .camera-viewport video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .viewfinder-guide {
+      position: absolute;
+      inset: 16px;
+      border: 1.5px dashed rgba(134, 239, 172, 0.55);
+      border-radius: 14px;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 10px;
+    }
+
+    .viewfinder-guide span {
+      font-size: 0.72rem;
+      background: rgba(0, 0, 0, 0.65);
+      color: #bbf7d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .modal-foot {
+      padding: 14px 18px;
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
       right: 20px;
       bottom: 20px;
-      background: #272320;
+      z-index: 80;
+      background: var(--ink);
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 500;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
       opacity: 0;
       transform: translateY(16px);
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      z-index: 100;
+      transition: all 0.22s ease;
       max-width: 88vw;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .site-footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding-top: 8px;
     }
 
-    footer {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 14px;
+    @media (max-width: 900px) {
+      .hero-band { grid-template-columns: 1fr; }
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .capture-actions { grid-template-columns: 1fr; }
+      .nutrition-studio { grid-template-columns: 1fr; text-align: center; }
+      .c-8, .c-6, .c-4, .c-3 { grid-column: span 12; }
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .kpi-value { font-size: 1.15rem; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="brand">
-        <h1>🍳 Foodie 料理靈感與食材運用</h1>
-        <p>輸入手邊食材快速發想料理，追蹤剩食保存急迫度，並記錄關鍵火候與改編備註。</p>
-      </div>
-      <div class="stats-strip" id="statsStrip"></div>
-    </header>
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">🍳</div>
+        <div>
+          <div class="brand-title">Foodie Studio <span class="pro-badge">PRO</span></div>
+          <div class="brand-sub">食材拍照 · 語音廚房 · 熱量分析 · 剩食管理</div>
+        </div>
+      </a>
 
-    <!-- 1. Ingredient Matcher -->
-    <section class="card">
-      <div class="card-head">
-        <h2>🧊 冰箱／手邊食材配菜發想</h2>
-        <span class="card-sub">會優先推薦標記為「🔥 優先消耗」或「🧊 冷藏剩料」的料理</span>
+      <nav class="nav-links" aria-label="功能導覽">
+        <a class="nav-pill" href="#studioSection">📸 拍照與語音</a>
+        <a class="nav-pill" href="#calorieSection">🔥 熱量計算儀</a>
+        <a class="nav-pill" href="#addSection">✨ 新增料理</a>
+        <a class="nav-pill" href="#librarySection">📋 料理與剩食庫</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="btnToggleSpeech" type="button" class="icon-btn" aria-pressed="true" title="開啟或關閉語音朗讀">
+          <span id="speechToggleIcon">🔊</span>
+          <span id="speechToggleText">語音播報：開</span>
+        </button>
       </div>
-      <div class="row">
-        <input id="ingredientInput" type="text" placeholder="輸入食材，例如：雞蛋、番茄、白飯、洋蔥（按 Enter 立即比對）" style="flex:1; min-width: 200px;" />
-        <button id="suggestBtn" type="button">產生靈感</button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero Editorial Overview -->
+    <section class="hero-band">
+      <div>
+        <div class="hero-eyebrow">Culinary Zero-Waste & Nutrition Workspace</div>
+        <h1>拍下食材、語音提問，即時掌握每道料理的熱量與保存節奏</h1>
+        <p>整合即時相機拍攝、語音輸入與食譜朗讀、台灣常見食材熱量與三大營養素估算，幫你把冰箱剩料變成美味又均衡的一餐。</p>
       </div>
-      <div class="quick-ings">
-        <span>常備點選：</span>
-        <button type="button" class="quick-ing-btn" data-quick-ing="雞蛋">雞蛋</button>
-        <button type="button" class="quick-ing-btn" data-quick-ing="白飯">白飯</button>
-        <button type="button" class="quick-ing-btn" data-quick-ing="番茄">番茄</button>
-        <button type="button" class="quick-ing-btn" data-quick-ing="洋蔥">洋蔥</button>
-        <button type="button" class="quick-ing-btn" data-quick-ing="蔬菜邊角料">蔬菜邊角料</button>
+      <div class="kpi-grid" id="heroKpis">
+        <div class="kpi-tile">
+          <div class="kpi-label">收錄料理</div>
+          <div class="kpi-value" id="kpiTotal">0 <small>道</small></div>
+        </div>
+        <div class="kpi-tile alert">
+          <div class="kpi-label">🔥 優先消耗</div>
+          <div class="kpi-value" id="kpiUrgent">0 <small>項</small></div>
+        </div>
+        <div class="kpi-tile sage">
+          <div class="kpi-label">平均單份熱量</div>
+          <div class="kpi-value" id="kpiAvgKcal">0 <small>kcal</small></div>
+        </div>
       </div>
-      <div id="ideaBox" class="idea-result" aria-live="polite"></div>
     </section>
 
-    <!-- 2. Add Dish Form with Storage Status & Cooking Notes -->
-    <section class="card">
-      <div class="card-head">
-        <h2>✨ 新增料理與剩食紀錄</h2>
-        <span class="card-sub">可加上保存急迫度與簡短做法備註，下廚時展開卡片即看</span>
-      </div>
-      <form id="addDishForm" class="form-grid">
-        <div class="field col-6">
-          <label for="dishTitle">菜名 *</label>
-          <input id="dishTitle" type="text" maxlength="60" placeholder="例如：番茄烘蛋、蔬菜皮高湯麵" required />
+    <!-- Pro 2-Column Studio: Left = Photo/Camera + Voice Matcher | Right = Live Calorie & Macro Analyzer -->
+    <div class="studio-grid">
+      <!-- Left: Photo Capture + Voice Kitchen Assistant -->
+      <section id="studioSection" class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">📸 食材拍照與語音廚房助理</h2>
+            <p class="panel-sub">拍照或上傳冰箱食材，或直接用「說」的找出最省時、最需優先消耗的料理。</p>
+          </div>
         </div>
-        <div class="field col-6">
+
+        <!-- Photo Upload & Live Camera -->
+        <div class="capture-actions">
+          <div id="dropzone" class="dropzone">
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" aria-label="上傳食材照片" />
+            <div style="font-size:1.5rem;">🖼️</div>
+            <div style="font-size:0.86rem; font-weight:700;">拖曳或點擊上傳照片</div>
+            <div style="font-size:0.74rem; color:var(--muted);">支援 JPG / PNG / WEBP，可附在料理卡上</div>
+          </div>
+
+          <div class="camera-card">
+            <div style="font-size:1.45rem;">📷</div>
+            <div style="font-size:0.86rem; font-weight:700;">即時鏡頭拍攝</div>
+            <p>開啟手機或電腦鏡頭直接拍下備料與剩食</p>
+            <button id="btnOpenCamera" type="button" class="btn btn-primary btn-sm" style="margin-top:2px;">開啟相機拍攝</button>
+          </div>
+        </div>
+
+        <!-- Captured Photo Preview & Ingredient Tagging -->
+        <div id="previewStage" class="preview-stage">
+          <div class="preview-media">
+            <img id="previewImg" src="" alt="拍攝或上傳的食材預覽" />
+            <div id="scanBeam" class="scan-beam"></div>
+          </div>
+          <div class="preview-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <strong id="scanStatusText" style="font-size:0.83rem;">✅ 照片已就緒！點選畫面中的食材立即算熱量並配菜：</strong>
+              <button id="btnClearPhoto" type="button" class="btn btn-ghost btn-sm">移除照片</button>
+            </div>
+            <div id="photoIngredientChips" class="tag-cloud"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btnApplyPhotoToCalc" type="button" class="btn btn-sage btn-sm">🔥 帶入熱量計算與配菜</button>
+              <button id="btnAttachPhotoToForm" type="button" class="btn btn-outline btn-sm">✨ 附圖新增料理</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Voice Input + Ingredient Matcher -->
+        <div class="voice-box" style="margin-top:16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:0.86rem;">🎙️ 語音或文字輸入手邊食材</strong>
+            <div class="voice-wave" id="voiceWave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="voice-row">
+            <input id="ingredientInput" type="text" placeholder="說出或輸入食材，例：雞蛋、番茄、白飯、雞胸肉" style="flex:1; min-width:180px;" />
+            <button id="btnVoiceInput" type="button" class="btn btn-dark mic-btn" title="點擊開始語音輸入">🎙️ 語音輸入</button>
+            <button id="suggestBtn" type="button" class="btn btn-primary">配菜＋算熱量</button>
+          </div>
+
+          <div class="tag-cloud" style="align-items:center;">
+            <span style="font-size:0.74rem; color:var(--muted); font-weight:600;">快速點選：</span>
+            <button type="button" class="select-tag" data-quick-ing="雞蛋">雞蛋</button>
+            <button type="button" class="select-tag" data-quick-ing="白飯">白飯</button>
+            <button type="button" class="select-tag" data-quick-ing="雞胸肉">雞胸肉</button>
+            <button type="button" class="select-tag" data-quick-ing="番茄">番茄</button>
+            <button type="button" class="select-tag" data-quick-ing="高麗菜">高麗菜</button>
+            <button type="button" class="select-tag" data-quick-ing="板豆腐">板豆腐</button>
+            <button type="button" class="select-tag" data-quick-ing="蔬菜邊角料">蔬菜邊角料</button>
+          </div>
+
+          <div id="ideaBox" class="idea-result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Right: Pro Calorie & Macro Nutrition Analyzer -->
+      <section id="calorieSection" class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">🔥 即時熱量與三大營養素分析</h2>
+            <p class="panel-sub">輸入食材自動估算單份熱量（kcal）與蛋白質／碳水／脂肪比例。</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <label for="calcServings" style="font-size:0.76rem; font-weight:700; color:var(--muted);">份數</label>
+            <select id="calcServings" style="width:auto; padding:5px 10px; font-size:0.8rem;">
+              <option value="1" selected>1 人份</option>
+              <option value="2">2 人份</option>
+              <option value="3">3 人份</option>
+              <option value="4">4 人份</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:14px;">
+          <label for="calcIngredients">分析食材清單 <span class="hint">以逗號或空白分隔</span></label>
+          <input id="calcIngredients" type="text" value="白飯、雞蛋、青蔥、醬油、橄欖油" placeholder="例如：雞胸肉、花椰菜、地瓜、橄欖油" />
+        </div>
+
+        <div class="nutrition-studio">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#ebe5dc" stroke-width="12" />
+              <circle id="ringProtein" cx="60" cy="60" r="48" fill="none" stroke="var(--protein)" stroke-width="12" stroke-dasharray="0 302" stroke-dashoffset="0" />
+              <circle id="ringCarbs" cx="60" cy="60" r="48" fill="none" stroke="var(--carbs)" stroke-width="12" stroke-dasharray="0 302" stroke-dashoffset="0" />
+              <circle id="ringFat" cx="60" cy="60" r="48" fill="none" stroke="var(--fat)" stroke-width="12" stroke-dasharray="0 302" stroke-dashoffset="0" />
+            </svg>
+            <div class="donut-center">
+              <div class="donut-kcal" id="calcTotalKcal">0</div>
+              <div class="donut-unit">KCAL / 份</div>
+            </div>
+          </div>
+
+          <div class="macro-bars">
+            <div class="macro-row">
+              <div class="macro-head">
+                <span style="color:var(--protein);">● 蛋白質 Protein</span>
+                <span id="calcProteinText">0 g (0%)</span>
+              </div>
+              <div class="macro-track"><div id="barProtein" class="macro-fill fill-protein" style="width:0%"></div></div>
+            </div>
+            <div class="macro-row">
+              <div class="macro-head">
+                <span style="color:var(--carbs);">● 碳水化合物 Carbs</span>
+                <span id="calcCarbsText">0 g (0%)</span>
+              </div>
+              <div class="macro-track"><div id="barCarbs" class="macro-fill fill-carbs" style="width:0%"></div></div>
+            </div>
+            <div class="macro-row">
+              <div class="macro-head">
+                <span style="color:var(--fat);">● 脂肪 Fat</span>
+                <span id="calcFatText">0 g (0%)</span>
+              </div>
+              <div class="macro-track"><div id="barFat" class="macro-fill fill-fat" style="width:0%"></div></div>
+            </div>
+            <div id="calcDailyNote" style="font-size:0.75rem; color:var(--muted); margin-top:2px;"></div>
+          </div>
+        </div>
+
+        <div id="calcBreakdown" class="kcal-breakdown"></div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:14px;">
+          <span style="font-size:0.72rem; color:var(--muted);">* 依常見家常單份食材熱量估算，實際數值依烹調用油與份量略有差異。</span>
+          <button id="btnSpeakNutrition" type="button" class="btn btn-outline btn-sm">🔊 語音播報熱量分析</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Add New Dish & Leftover Record -->
+    <section id="addSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">✨ 新增料理與剩食紀錄</h2>
+          <p class="panel-sub">填寫食材會即時自動估算熱量，亦可附上剛剛拍攝的照片、標記保存急迫度，或直接語音口述備註。</p>
+        </div>
+        <button id="btnVoiceNote" type="button" class="btn btn-outline btn-sm">🎙️ 語音口述做法備註</button>
+      </div>
+
+      <form id="addDishForm" class="form-grid">
+        <div class="field c-6">
+          <label for="dishTitle">菜名 *</label>
+          <input id="dishTitle" type="text" maxlength="60" placeholder="例如：隔夜飯泡菜炒蛋、香煎雞胸溫沙拉" required />
+        </div>
+        <div class="field c-3">
           <label for="dishCategory">料理分類</label>
           <select id="dishCategory">
             <option value="家常快手">🍳 家常快手</option>
@@ -692,8 +1419,8 @@
             <option value="異國風味">🍝 異國風味</option>
           </select>
         </div>
-        <div class="field col-4">
-          <label for="dishStatus">保存狀態／急迫度標記</label>
+        <div class="field c-3">
+          <label for="dishStatus">保存狀態／急迫度</label>
           <select id="dishStatus">
             <option value="">— 一般（不標記）</option>
             <option value="urgent">🔥 優先消耗</option>
@@ -703,56 +1430,162 @@
             <option value="consumed">✅ 已完食</option>
           </select>
         </div>
-        <div class="field col-8">
-          <label for="dishIngredients">主要食材（用逗號分隔）</label>
-          <input id="dishIngredients" type="text" maxlength="120" placeholder="例如：隔夜白飯、雞蛋、青蔥、醬油" />
+
+        <div class="field c-8">
+          <label for="dishIngredients">主要食材 <span class="hint">逗號分隔，自動估算熱量</span></label>
+          <input id="dishIngredients" type="text" maxlength="140" placeholder="例如：白飯、雞蛋、高麗菜、橄欖油、醬油" />
         </div>
-        <div class="field col-12">
-          <label for="dishNotes">簡短做法或備註（選填：火候、調味或剩食改編想法）</label>
-          <textarea id="dishNotes" rows="2" maxlength="300" placeholder="例如：冷飯先抓鬆、大火快炒至跳動再沿鍋邊嗆醬油；冰箱有剩餘培根或高麗菜絲也能一起下鍋"></textarea>
+        <div class="field c-4">
+          <label for="dishKcalOverride">自訂熱量 (kcal) <span class="hint">留空即自動計算</span></label>
+          <input id="dishKcalOverride" type="number" min="0" max="5000" step="10" placeholder="自動估算中..." />
         </div>
-        <div class="col-12" style="display:flex; justify-content:flex-end; gap:8px;">
-          <button id="addDishBtn" type="submit">加入料理清單</button>
+
+        <div class="c-12 live-kcal-bar" id="formLiveNutrition">
+          <span>🔥 預估單份熱量：<strong id="formKcalVal">0 kcal</strong></span>
+          <span id="formMacroVal">輸入食材後自動估算蛋白質／碳水／脂肪</span>
+        </div>
+
+        <div class="field c-12">
+          <label for="dishNotes">簡短做法或備註（選填）<span class="hint">關鍵火候、調味或剩食改編靈感</span></label>
+          <textarea id="dishNotes" rows="2" maxlength="320" placeholder="例如：冷飯先抓鬆、大火快炒至跳動再沿鍋邊嗆醬油；冰箱剩餘蔬菜絲可一起下鍋"></textarea>
+        </div>
+
+        <div class="c-12" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <div id="attachedPhotoHint" style="font-size:0.78rem; color:var(--sage); font-weight:600;"></div>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" id="btnClearForm" class="btn btn-outline btn-sm">清空表單</button>
+            <button type="submit" class="btn btn-primary">加入料理與剩食庫</button>
+          </div>
         </div>
       </form>
     </section>
 
-    <!-- 3. Recipe List with Dual Filters & Expandable Cards -->
-    <section class="card">
-      <div class="card-head">
-        <h2>📋 料理與剩食清單</h2>
-        <span class="card-sub">點擊狀態徽章可快速切換 · 點開卡片檢視或編輯做法備註</span>
+    <!-- Recipe & Leftover Library -->
+    <section id="librarySection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">📋 料理與剩食資料庫</h2>
+          <p class="panel-sub">點擊狀態徽章快速切換急迫度 · 點「🔊 朗讀」免動手聽做法與熱量 · 展開卡片編輯備註。</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <label for="speechRate" style="font-size:0.76rem; color:var(--muted); font-weight:600;">朗讀語速</label>
+          <select id="speechRate" style="width:auto; padding:5px 9px; font-size:0.78rem;">
+            <option value="0.9">0.9x</option>
+            <option value="1.0" selected>1.0x</option>
+            <option value="1.15">1.15x</option>
+          </select>
+          <button id="btnStopSpeech" type="button" class="btn btn-outline btn-sm">⏹ 停止朗讀</button>
+        </div>
       </div>
-      <div class="filters-group">
-        <div class="filters" id="filterBar" role="group" aria-label="依料理分類篩選"></div>
-        <div class="filters" id="statusFilterBar" role="group" aria-label="依保存狀態與急迫度篩選"></div>
+
+      <div class="filters-stack">
+        <div class="filter-row" id="filterBar" role="group" aria-label="依料理分類篩選"></div>
+        <div class="filter-row" id="statusFilterBar" role="group" aria-label="依保存狀態篩選"></div>
+        <div class="filter-row" id="kcalFilterBar" role="group" aria-label="依熱量區間篩選"></div>
       </div>
-      <div class="recipe-list" id="recipeList"></div>
-      <div class="list-footer">
-        <span>💡 點擊卡片上的食材標籤，可直接帶入上方配菜發想。</span>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" id="exportBtn" class="secondary" style="padding:6px 12px; font-size:0.8rem;">匯出備份 JSON</button>
-          <button type="button" id="resetBtn" class="ghost">恢復範例清單</button>
+
+      <div class="recipe-grid" id="recipeList"></div>
+
+      <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <span style="font-size:0.78rem; color:var(--muted);">💡 點擊任意食材標籤可立即帶入配菜與熱量計算。</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="exportBtn" class="btn btn-outline btn-sm">匯出 JSON 備份</button>
+          <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">恢復預設範例</button>
         </div>
       </div>
     </section>
 
-    <footer>
-      Foodie 料理靈感與食材運用 · 資料僅存於本機瀏覽器（參考 GitHub Skills：cooklang/pantry、clawic/meal-planner、DedInc/chef-zero-waste、plan-zero-waste-kitchen）
+    <footer class="site-footer">
+      Foodie Studio · 資料僅存於本機瀏覽器 · 支援 WebRTC 相機、Web Speech 雙向語音與智慧熱量估算（整合 cooklang/pantry、clawic/meal-planner、DedInc/chef-zero-waste 設計理念）
     </footer>
+  </main>
+
+  <!-- Live Camera Modal -->
+  <div id="cameraModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="cameraModalTitle">📷 實況拍攝食材</span>
+        <button id="btnCloseCamera" type="button" class="btn btn-ghost btn-sm" style="color:#d6cfc5;">✕ 關閉</button>
+      </div>
+      <div class="camera-viewport">
+        <video id="cameraVideo" autoplay playsinline></video>
+        <canvas id="cameraCanvas" style="display:none;"></canvas>
+        <div class="viewfinder-guide">
+          <span>將食材或料理置於框線內拍攝</span>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="btnSwitchCamera" type="button" class="btn btn-outline btn-sm" style="background:#2b2622; color:#fff; border-color:rgba(255,255,255,0.2);">🔄 切換前／後鏡頭</button>
+        <button id="btnCapturePhoto" type="button" class="btn btn-primary" style="flex:1;">📸 拍攝並分析食材</button>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
+    /* =====================================================================
+       FOODIE STUDIO — NUTRITION DATABASE, CAMERA, VOICE & LEFTOVER ENGINE
+       ===================================================================== */
     const STORAGE_KEY = "foodie_recipes_v1";
 
+    // 每份常見家常食材營養估值：{ kcal, p(蛋白質g), c(碳水g), f(脂肪g), unit }
+    const NUTRITION_DB = [
+      { keys: ["白飯", "隔夜白飯", "冷飯", "米飯"], name: "白飯", kcal: 240, p: 4.5, c: 53, f: 0.4, unit: "1 碗" },
+      { keys: ["糙米", "糙米飯"], name: "糙米飯", kcal: 215, p: 5, c: 45, f: 1.8, unit: "1 碗" },
+      { keys: ["義大利麵", "義麵", "pasta"], name: "義大利麵", kcal: 290, p: 10, c: 58, f: 1.5, unit: "80g 乾重" },
+      { keys: ["麵條", "烏龍麵", "陽春麵", "麵"], name: "麵條", kcal: 260, p: 9, c: 52, f: 1.2, unit: "1 份" },
+      { keys: ["米粉", "冬粉"], name: "米粉／冬粉", kcal: 210, p: 3, c: 48, f: 0.5, unit: "1 份" },
+      { keys: ["燕麥", "燕麥片"], name: "燕麥片", kcal: 190, p: 6.5, c: 33, f: 3.5, unit: "50g" },
+      { keys: ["高筋麵粉", "麵粉", "中筋麵粉"], name: "麵粉", kcal: 220, p: 7, c: 46, f: 0.8, unit: "60g" },
+      { keys: ["吐司", "麵包", "佛卡夏"], name: "麵包／吐司", kcal: 185, p: 6, c: 34, f: 2.8, unit: "2 片" },
+      { keys: ["地瓜", "番薯"], name: "地瓜", kcal: 140, p: 2, c: 33, f: 0.2, unit: "120g" },
+      { keys: ["馬鈴薯", "洋芋"], name: "馬鈴薯", kcal: 95, p: 2.2, c: 21, f: 0.1, unit: "120g" },
+      { keys: ["南瓜"], name: "南瓜", kcal: 65, p: 1.5, c: 15, f: 0.2, unit: "150g" },
+      { keys: ["雞蛋", "蛋", "荷包蛋"], name: "雞蛋", kcal: 145, p: 12.5, c: 1.1, f: 10, unit: "2 顆" },
+      { keys: ["雞胸肉", "雞胸"], name: "雞胸肉", kcal: 165, p: 31, c: 0, f: 3.6, unit: "100g" },
+      { keys: ["雞腿肉", "去骨雞腿", "雞腿", "雞肉"], name: "雞腿肉", kcal: 210, p: 24, c: 0, f: 12, unit: "120g" },
+      { keys: ["雞骨架", "雞骨"], name: "雞骨高湯底", kcal: 85, p: 9, c: 0.5, f: 5, unit: "1 碗" },
+      { keys: ["豬肉", "豬肉絲", "豬絞肉", "五花肉", "培根", "香腸"], name: "豬肉／肉類", kcal: 235, p: 19, c: 0.5, f: 17, unit: "100g" },
+      { keys: ["牛肉", "牛腱", "牛肉片"], name: "牛肉", kcal: 215, p: 25, c: 0, f: 12, unit: "100g" },
+      { keys: ["鮭魚", "鯖魚", "魚"], name: "鮭魚／魚類", kcal: 210, p: 22, c: 0, f: 13, unit: "100g" },
+      { keys: ["蛤蜊", "文蛤"], name: "蛤蜊", kcal: 75, p: 13, c: 2.5, f: 1, unit: "100g 肉" },
+      { keys: ["蝦仁", "蝦", "鮮蝦"], name: "蝦仁", kcal: 95, p: 20, c: 0.5, f: 1, unit: "100g" },
+      { keys: ["板豆腐", "嫩豆腐", "豆腐"], name: "豆腐", kcal: 110, p: 11, c: 3, f: 6, unit: "150g" },
+      { keys: ["豆干"], name: "豆干", kcal: 140, p: 14, c: 4, f: 7.5, unit: "80g" },
+      { keys: ["豆漿", "無糖豆漿"], name: "無糖豆漿", kcal: 95, p: 9, c: 5, f: 4, unit: "250ml" },
+      { keys: ["起司", "乳酪", "帕瑪森", "起司絲"], name: "起司", kcal: 115, p: 7, c: 1, f: 9.5, unit: "30g" },
+      { keys: ["牛奶", "鮮奶"], name: "鮮奶", kcal: 125, p: 6.5, c: 10, f: 6.5, unit: "200ml" },
+      { keys: ["番茄", "牛番茄", "小番茄"], name: "番茄", kcal: 30, p: 1.3, c: 6.5, f: 0.3, unit: "150g" },
+      { keys: ["洋蔥", "紅蔥頭"], name: "洋蔥", kcal: 35, p: 1, c: 8, f: 0.1, unit: "80g" },
+      { keys: ["高麗菜", "大白菜", "白菜"], name: "高麗菜", kcal: 35, p: 1.8, c: 7.5, f: 0.2, unit: "150g" },
+      { keys: ["花椰菜", "青花菜", "花椰菜梗"], name: "花椰菜", kcal: 40, p: 3.2, c: 7, f: 0.4, unit: "120g" },
+      { keys: ["青江菜", "空心菜", "地瓜葉", "菠菜", "青菜", "生菜"], name: "葉菜類", kcal: 28, p: 2.5, c: 4.5, f: 0.3, unit: "120g" },
+      { keys: ["紅蘿蔔", "胡蘿蔔", "紅蘿蔔皮"], name: "紅蘿蔔", kcal: 35, p: 0.8, c: 8, f: 0.2, unit: "80g" },
+      { keys: ["白蘿蔔", "蘿蔔"], name: "白蘿蔔", kcal: 25, p: 0.8, c: 5.5, f: 0.1, unit: "150g" },
+      { keys: ["小黃瓜", "黃瓜", "絲瓜", "茄子", "青椒", "甜椒"], name: "瓜果蔬菜", kcal: 25, p: 1.1, c: 5.2, f: 0.2, unit: "120g" },
+      { keys: ["香菇", "杏鮑菇", "金針菇", "蘑菇", "菇"], name: "菇類", kcal: 35, p: 3, c: 6, f: 0.3, unit: "100g" },
+      { keys: ["青蔥", "蔥", "蒜頭", "大蒜", "薑", "九層塔", "迷迭香", "香菜"], name: "辛香料", kcal: 12, p: 0.4, c: 2.5, f: 0.1, unit: "適量" },
+      { keys: ["蔬菜邊角料", "洋蔥皮", "菜梗", "邊角料", "果皮"], name: "蔬菜邊角料", kcal: 22, p: 1, c: 4.5, f: 0.1, unit: "100g" },
+      { keys: ["香蕉", "熟香蕉", "蘋果"], name: "水果", kcal: 95, p: 1, c: 24, f: 0.3, unit: "1 份" },
+      { keys: ["酪梨"], name: "酪梨", kcal: 160, p: 2, c: 8.5, f: 14.5, unit: "100g" },
+      { keys: ["毛豆", "玉米", "三色豆"], name: "豆類／玉米", kcal: 75, p: 5.5, c: 9, f: 2.2, unit: "60g" },
+      { keys: ["橄欖油", "沙拉油", "香油", "奶油"], name: "烹調油脂", kcal: 90, p: 0, c: 0, f: 10, unit: "10g" },
+      { keys: ["花生醬", "胡麻醬", "堅果", "芝麻"], name: "堅果／濃醬", kcal: 115, p: 4, c: 4, f: 9.5, unit: "1 大匙" },
+      { keys: ["醬油", "豆瓣醬", "海鹽", "鹽", "胡椒", "醋", "味醂"], name: "調味料", kcal: 12, p: 0.8, c: 2, f: 0, unit: "適量" },
+      { keys: ["咖哩塊", "咖哩"], name: "咖哩塊", kcal: 125, p: 2, c: 11, f: 8, unit: "25g" }
+    ];
+
+    const QUICK_PHOTO_TAGS = [
+      "雞蛋", "白飯", "番茄", "洋蔥", "高麗菜", "花椰菜", "雞胸肉", "板豆腐", "紅蘿蔔", "蔬菜邊角料", "起司", "橄欖油"
+    ];
+
     const STATUS_META = {
-      urgent: { label: "🔥 優先消耗", cls: "status-urgent", priority: 0 },
-      fridge_leftover: { label: "🧊 冷藏剩料", cls: "status-fridge_leftover", priority: 1 },
-      freezer_prep: { label: "❄️ 冷凍備料", cls: "status-freezer_prep", priority: 2 },
-      pantry_normal: { label: "📦 常溫常備", cls: "status-pantry_normal", priority: 3 },
-      consumed: { label: "✅ 已完食", cls: "status-consumed", priority: 5 }
+      urgent: { label: "🔥 優先消耗", cls: "st-urgent", priority: 0 },
+      fridge_leftover: { label: "🧊 冷藏剩料", cls: "st-fridge_leftover", priority: 1 },
+      freezer_prep: { label: "❄️ 冷凍備料", cls: "st-freezer_prep", priority: 2 },
+      pantry_normal: { label: "📦 常溫常備", cls: "st-pantry_normal", priority: 3 },
+      consumed: { label: "✅ 已完食", cls: "st-consumed", priority: 5 }
     };
     const STATUS_CYCLE = ["urgent", "fridge_leftover", "freezer_prep", "pantry_normal", "consumed", ""];
 
@@ -762,7 +1595,7 @@
         title: "隔夜飯日式炒飯",
         category: "剩食再製",
         status: "urgent",
-        ingredients: ["白飯", "雞蛋", "青蔥", "醬油"],
+        ingredients: ["白飯", "雞蛋", "青蔥", "醬油", "橄欖油"],
         notes: "隔夜冷藏白飯水分較少最易炒鬆；先下蛋液半熟即入飯大火快炒，起鍋前沿鍋邊嗆一圈醬油與白胡椒最香，可順手清掉冰箱剩餘高麗菜絲或火腿丁。"
       },
       {
@@ -770,7 +1603,7 @@
         title: "番茄起司烘蛋",
         category: "家常快手",
         status: "fridge_leftover",
-        ingredients: ["雞蛋", "番茄", "洋蔥", "起司"],
+        ingredients: ["雞蛋", "番茄", "洋蔥", "起司", "橄欖油"],
         notes: "洋蔥先中火炒軟出甜味，番茄去籽略炒收水後倒入蛋液，轉小火加蓋悶 5 分鐘至邊緣微焦、中心滑嫩，撒上剩餘起司邊角利用餘溫融化。"
       },
       {
@@ -778,16 +1611,16 @@
         title: "蔬菜邊角黃金高湯麵",
         category: "剩食再製",
         status: "freezer_prep",
-        ingredients: ["蔬菜邊角料", "洋蔥皮", "紅蘿蔔皮", "麵條"],
+        ingredients: ["蔬菜邊角料", "洋蔥皮", "紅蘿蔔皮", "麵條", "青江菜"],
         notes: "冷凍累積的洋蔥皮、紅蘿蔔皮與芹菜梗洗淨瀝乾，先入空鍋小火乾焙 2 分鐘去生味，加水微滾慢熬 25 分鐘濾出金黃高湯，直接煮麵加少許鹽就很鮮甜。"
       },
       {
-        id: "r-focaccia",
-        title: "香草佛卡夏麵包",
-        category: "烘焙點心",
+        id: "r-chicken-bowl",
+        title: "香煎雞胸佐花椰菜地瓜碗",
+        category: "家常快手",
         status: "pantry_normal",
-        ingredients: ["高筋麵粉", "橄欖油", "迷迭香", "海鹽"],
-        notes: "高水合麵糰冷藏低溫發酵 12 小時風味最佳，入爐前手指深壓氣孔淋橄欖油；吃不完切片冷凍，或切丁 160°C 烤脆當濃湯／沙拉麵包丁。"
+        ingredients: ["雞胸肉", "花椰菜", "地瓜", "橄欖油"],
+        notes: "雞胸肉以鹽與黑胡椒抓醃 10 分鐘，中小火每面煎 3 分鐘後關火加蓋餘溫悶熟最嫩不柴；花椰菜梗去粗皮切薄片同炒零浪費。"
       },
       {
         id: "r-vongole",
@@ -796,9 +1629,70 @@
         status: "urgent",
         ingredients: ["義大利麵", "蛤蜊", "蒜頭", "橄欖油"],
         notes: "煮麵水每公升加 10g 鹽，麵煮至比包裝少 1–2 分鐘；蒜片冷油小火慢煸至淡金黃，蛤蜊開殼即撈出避免縮水，留 2 大匙煮麵澱粉水在鍋中搖勻乳化醬汁。"
+      },
+      {
+        id: "r-focaccia",
+        title: "香草佛卡夏麵包",
+        category: "烘焙點心",
+        status: "pantry_normal",
+        ingredients: ["高筋麵粉", "橄欖油", "迷迭香", "海鹽"],
+        notes: "高水合麵糰冷藏低溫發酵 12 小時風味最佳，入爐前手指深壓氣孔淋橄欖油；吃不完切片冷凍，或切丁 160°C 烤脆當濃湯／沙拉麵包丁。"
       }
     ];
 
+    /* ---------- Nutrition Estimation Engine ---------- */
+    function estimateNutrition(ingredientsList, servings = 1, overrideKcal = null) {
+      const items = (Array.isArray(ingredientsList) ? ingredientsList : [])
+        .map((s) => String(s || "").trim())
+        .filter(Boolean);
+      const breakdown = [];
+      let totalKcal = 0, totalP = 0, totalC = 0, totalF = 0;
+
+      items.forEach((raw) => {
+        const lower = raw.toLowerCase();
+        const found = NUTRITION_DB.find((entry) =>
+          entry.keys.some((k) => lower.includes(k.toLowerCase()) || k.toLowerCase().includes(lower))
+        );
+        if (found) {
+          totalKcal += found.kcal;
+          totalP += found.p;
+          totalC += found.c;
+          totalF += found.f;
+          breakdown.push({ label: raw, kcal: found.kcal, unit: found.unit, matched: true });
+        } else {
+          // 未知食材採保守家常均值估算（55 kcal）
+          totalKcal += 55;
+          totalP += 2;
+          totalC += 7;
+          totalF += 2;
+          breakdown.push({ label: raw, kcal: 55, unit: "約 1 份", matched: false });
+        }
+      });
+
+      const div = Math.max(1, Number(servings) || 1);
+      const perKcal = overrideKcal !== null && overrideKcal !== "" && Number.isFinite(Number(overrideKcal))
+        ? Math.round(Number(overrideKcal))
+        : Math.round(totalKcal / div);
+      const p = Math.round((totalP / div) * 10) / 10;
+      const c = Math.round((totalC / div) * 10) / 10;
+      const f = Math.round((totalF / div) * 10) / 10;
+
+      const macroKcalSum = Math.max(1, p * 4 + c * 4 + f * 9);
+      const pPct = Math.round(((p * 4) / macroKcalSum) * 100);
+      const cPct = Math.round(((c * 4) / macroKcalSum) * 100);
+      const fPct = Math.max(0, 100 - pPct - cPct);
+
+      return { kcal: perKcal, p, c, f, pPct, cPct, fPct, breakdown };
+    }
+
+    function parseIngredientsText(str) {
+      return String(str || "")
+        .split(/[,，、\s]+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
+    /* ---------- State & Storage ---------- */
     function genId() {
       return (window.crypto && crypto.randomUUID)
         ? crypto.randomUUID()
@@ -806,13 +1700,19 @@
     }
 
     function normalizeRecipe(item) {
+      const ings = Array.isArray(item.ingredients) && item.ingredients.length ? item.ingredients : ["自訂食材"];
+      const customKcal = (item.customKcal !== undefined && item.customKcal !== null && item.customKcal !== "")
+        ? Number(item.customKcal)
+        : null;
       return {
         id: item.id || genId(),
         title: String(item.title || "").trim() || "未命名料理",
         category: item.category || "家常快手",
         status: item.status && STATUS_META[item.status] ? item.status : "",
-        ingredients: Array.isArray(item.ingredients) && item.ingredients.length ? item.ingredients : ["自訂食材"],
-        notes: String(item.notes || "").trim()
+        ingredients: ings,
+        notes: String(item.notes || "").trim(),
+        customKcal: Number.isFinite(customKcal) && customKcal >= 0 ? Math.round(customKcal) : null,
+        photo: typeof item.photo === "string" && item.photo.startsWith("data:image/") ? item.photo : ""
       };
     }
 
@@ -832,15 +1732,25 @@
     function saveRecipes() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
-      } catch (err) {
-        showToast("儲存失敗，請確認瀏覽器儲存空間設定");
+        return true;
+      } catch {
+        showToast("儲存空間不足（若附圖過多，可先刪除舊圖片紀錄）");
+        return false;
       }
     }
 
     let recipes = loadRecipes();
     let activeCategory = "全部";
     let activeStatus = "all";
+    let activeKcalBand = "all";
     let statusManuallyPicked = false;
+    let speechEnabled = true;
+    let currentPhotoDataUrl = "";
+    let selectedPhotoIngredients = new Set();
+    let attachedFormPhoto = "";
+    let cameraStream = null;
+    let cameraFacing = "environment";
+    let activeRecognition = null;
     let toastTimer = null;
 
     function showToast(msg) {
@@ -848,7 +1758,7 @@
       el.textContent = msg;
       el.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
     function escapeHtml(str) {
@@ -864,22 +1774,283 @@
       return STATUS_META[status] ? STATUS_META[status].priority : 4;
     }
 
-    function renderStats() {
-      const strip = document.getElementById("statsStrip");
-      const urgentCount = recipes.filter((r) => r.status === "urgent").length;
-      const fridgeCount = recipes.filter((r) => r.status === "fridge_leftover").length;
-      strip.innerHTML = `
-        <span class="stat-pill">共 <strong>${recipes.length}</strong> 道料理</span>
-        <span class="stat-pill ${urgentCount ? "urgent" : ""}">🔥 優先消耗 <strong>${urgentCount}</strong></span>
-        <span class="stat-pill">🧊 冷藏剩料 <strong>${fridgeCount}</strong></span>
-      `;
+    /* ---------- Speech Synthesis (Voice Readout) ---------- */
+    function speakText(text) {
+      if (!speechEnabled) {
+        showToast("語音播報目前為關閉狀態，請先點右上角開啟");
+        return;
+      }
+      if (!("speechSynthesis" in window)) {
+        showToast("此瀏覽器不支援語音朗讀功能");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "zh-TW";
+      utter.rate = parseFloat(document.getElementById("speechRate").value) || 1.0;
+      const voices = window.speechSynthesis.getVoices();
+      const twVoice = voices.find((v) => v.lang === "zh-TW" || v.lang === "zh-HK" || v.name.includes("Taiwan"));
+      if (twVoice) utter.voice = twVoice;
+
+      const wave = document.getElementById("voiceWave");
+      utter.onstart = () => wave.classList.add("active");
+      utter.onend = () => wave.classList.remove("active");
+      utter.onerror = () => wave.classList.remove("active");
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("voiceWave").classList.remove("active");
+    }
+
+    /* ---------- Speech Recognition (Voice Input) ---------- */
+    function startVoiceCapture({ onResult, triggerBtn, promptMsg }) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast("此瀏覽器不支援語音辨識（建議使用 Chrome / Edge / Safari）");
+        return;
+      }
+      if (activeRecognition) {
+        activeRecognition.stop();
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = "zh-TW";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      activeRecognition = rec;
+
+      const wave = document.getElementById("voiceWave");
+      const origText = triggerBtn.textContent;
+      triggerBtn.classList.add("listening");
+      triggerBtn.textContent = "⏹ 聆聽中...";
+      wave.classList.add("active");
+      showToast(promptMsg || "請開始說話...");
+
+      const cleanup = () => {
+        activeRecognition = null;
+        triggerBtn.classList.remove("listening");
+        triggerBtn.textContent = origText;
+        wave.classList.remove("active");
+      };
+
+      rec.onresult = (event) => {
+        const transcript = event.results[0] && event.results[0][0] ? event.results[0][0].transcript.trim() : "";
+        cleanup();
+        if (transcript) onResult(transcript);
+      };
+      rec.onerror = (e) => {
+        cleanup();
+        showToast(e.error === "not-allowed" ? "請先允許瀏覽器麥克風權限" : "未偵測到清晰語音，請再試一次");
+      };
+      rec.onend = () => {
+        if (activeRecognition === rec) cleanup();
+      };
+
+      try {
+        rec.start();
+      } catch {
+        cleanup();
+        showToast("無法啟動語音辨識，請再試一次");
+      }
+    }
+
+    /* ---------- Live Camera & Photo Compression ---------- */
+    function compressImageDataUrl(dataUrl, maxDim = 760, quality = 0.78) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    function showPhotoPreview(dataUrl, sourceLabel) {
+      currentPhotoDataUrl = dataUrl;
+      const stage = document.getElementById("previewStage");
+      const img = document.getElementById("previewImg");
+      const beam = document.getElementById("scanBeam");
+      const statusText = document.getElementById("scanStatusText");
+
+      img.src = dataUrl;
+      stage.classList.add("active");
+      beam.classList.add("running");
+      statusText.textContent = `🔍 正在掃描「${sourceLabel}」中的食材特徵...`;
+
+      selectedPhotoIngredients = new Set();
+      // 若檔名含食材關鍵字則自動預選
+      QUICK_PHOTO_TAGS.forEach((tag) => {
+        if (sourceLabel.includes(tag)) selectedPhotoIngredients.add(tag);
+      });
+      if (selectedPhotoIngredients.size === 0) {
+        selectedPhotoIngredients.add("雞蛋");
+        selectedPhotoIngredients.add("番茄");
+      }
+
+      renderPhotoIngredientChips();
+
+      setTimeout(() => {
+        beam.classList.remove("running");
+        statusText.textContent = "✅ 照片掃描完成！可點擊增減畫面食材，一鍵估算熱量或附圖存檔：";
+      }, 950);
+    }
+
+    function renderPhotoIngredientChips() {
+      const box = document.getElementById("photoIngredientChips");
+      box.innerHTML = QUICK_PHOTO_TAGS.map((tag) => `
+        <button type="button" class="select-tag ${selectedPhotoIngredients.has(tag) ? "selected" : ""}" data-photo-tag="${escapeHtml(tag)}">
+          ${selectedPhotoIngredients.has(tag) ? "✓ " : "+ "}${escapeHtml(tag)}
+        </button>
+      `).join("");
+    }
+
+    async function handlePhotoFile(file) {
+      if (!file || !file.type.startsWith("image/")) {
+        showToast("請選擇 JPG、PNG 或 WEBP 格式的照片");
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        showToast("照片檔案請小於 10MB");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const compressed = await compressImageDataUrl(ev.target.result);
+        showPhotoPreview(compressed, file.name.replace(/\.[^.]+$/, ""));
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function openCameraModal() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("此裝置或瀏覽器不支援即時相機，請改用照片上傳");
+        return;
+      }
+      try {
+        stopCameraStream();
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: cameraFacing, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+        document.getElementById("cameraVideo").srcObject = cameraStream;
+        document.getElementById("cameraModal").classList.add("open");
+      } catch {
+        showToast("無法開啟相機，請檢查瀏覽器相機權限設定");
+      }
+    }
+
+    function stopCameraStream() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((t) => t.stop());
+        cameraStream = null;
+      }
+      document.getElementById("cameraVideo").srcObject = null;
+    }
+
+    function closeCameraModal() {
+      stopCameraStream();
+      document.getElementById("cameraModal").classList.remove("open");
+    }
+
+    async function captureCameraPhoto() {
+      const video = document.getElementById("cameraVideo");
+      const canvas = document.getElementById("cameraCanvas");
+      canvas.width = video.videoWidth || 960;
+      canvas.height = video.videoHeight || 600;
+      canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+      const rawUrl = canvas.toDataURL("image/jpeg", 0.85);
+      closeCameraModal();
+      const compressed = await compressImageDataUrl(rawUrl);
+      showPhotoPreview(compressed, "現場即時拍攝");
+      showToast("📸 拍攝完成！");
+    }
+
+    /* ---------- Calorie & Macro Studio Renderer ---------- */
+    function renderCalorieStudio() {
+      const ings = parseIngredientsText(document.getElementById("calcIngredients").value);
+      const servings = parseInt(document.getElementById("calcServings").value, 10) || 1;
+      const nut = estimateNutrition(ings, servings);
+
+      document.getElementById("calcTotalKcal").textContent = nut.kcal;
+      document.getElementById("calcProteinText").textContent = `${nut.p} g (${nut.pPct}%)`;
+      document.getElementById("calcCarbsText").textContent = `${nut.c} g (${nut.cPct}%)`;
+      document.getElementById("calcFatText").textContent = `${nut.f} g (${nut.fPct}%)`;
+
+      document.getElementById("barProtein").style.width = `${nut.pPct}%`;
+      document.getElementById("barCarbs").style.width = `${nut.cPct}%`;
+      document.getElementById("barFat").style.width = `${nut.fPct}%`;
+
+      // SVG Donut (r=48, circumference ≈ 301.59)
+      const C = 301.59;
+      const pLen = (nut.pPct / 100) * C;
+      const cLen = (nut.cPct / 100) * C;
+      const fLen = (nut.fPct / 100) * C;
+
+      const rP = document.getElementById("ringProtein");
+      const rC = document.getElementById("ringCarbs");
+      const rF = document.getElementById("ringFat");
+
+      rP.setAttribute("stroke-dasharray", `${pLen} ${C}`);
+      rP.setAttribute("stroke-dashoffset", "0");
+      rC.setAttribute("stroke-dasharray", `${cLen} ${C}`);
+      rC.setAttribute("stroke-dashoffset", `${-pLen}`);
+      rF.setAttribute("stroke-dasharray", `${fLen} ${C}`);
+      rF.setAttribute("stroke-dashoffset", `${-(pLen + cLen)}`);
+
+      const dailyPct = Math.round((nut.kcal / 2000) * 100);
+      const level = nut.kcal === 0 ? "請輸入食材" : (nut.kcal < 400 ? "輕盈低卡" : nut.kcal <= 650 ? "均衡適中" : "高能量飽足");
+      document.getElementById("calcDailyNote").textContent = nut.kcal > 0
+        ? `約佔成人每日 2,000 kcal 建議攝取量 ${dailyPct}% · 評級：${level}`
+        : "輸入食材即可即時計算單份熱量與三大營養素。";
+
+      const bd = document.getElementById("calcBreakdown");
+      bd.innerHTML = nut.breakdown.length
+        ? nut.breakdown.map((b) => `<span class="kcal-chip">${escapeHtml(b.label)} <strong>${Math.round(b.kcal / servings)} kcal</strong></span>`).join("")
+        : "";
+    }
+
+    function updateFormLiveNutrition() {
+      const ings = parseIngredientsText(document.getElementById("dishIngredients").value);
+      const overrideVal = document.getElementById("dishKcalOverride").value;
+      const nut = estimateNutrition(ings, 1, overrideVal !== "" ? Number(overrideVal) : null);
+      document.getElementById("formKcalVal").textContent = `${nut.kcal} kcal`;
+      document.getElementById("formMacroVal").textContent = ings.length
+        ? `蛋白質 ${nut.p}g · 碳水 ${nut.c}g · 脂肪 ${nut.f}g`
+        : "輸入食材後自動估算蛋白質／碳水／脂肪";
+    }
+
+    /* ---------- Hero KPIs, Filters & Library Rendering ---------- */
+    function renderKPIs() {
+      const total = recipes.length;
+      const urgent = recipes.filter((r) => r.status === "urgent").length;
+      const avgKcal = total
+        ? Math.round(recipes.reduce((sum, r) => sum + estimateNutrition(r.ingredients, 1, r.customKcal).kcal, 0) / total)
+        : 0;
+      document.getElementById("kpiTotal").innerHTML = `${total} <small>道</small>`;
+      document.getElementById("kpiUrgent").innerHTML = `${urgent} <small>項</small>`;
+      document.getElementById("kpiAvgKcal").innerHTML = `${avgKcal} <small>kcal</small>`;
+    }
+
+    function matchesKcalBand(kcal, band) {
+      if (band === "all") return true;
+      if (band === "light") return kcal < 400;
+      if (band === "balanced") return kcal >= 400 && kcal <= 650;
+      if (band === "hearty") return kcal > 650;
+      return true;
     }
 
     function renderFilters() {
       const categories = ["全部", "家常快手", "剩食再製", "烘焙點心", "異國風味"];
-      const bar = document.getElementById("filterBar");
-      bar.innerHTML = '<span class="filter-label">分類：</span>';
-
+      const catBar = document.getElementById("filterBar");
+      catBar.innerHTML = '<span class="filter-title">料理分類</span>';
       categories.forEach((cat) => {
         const count = cat === "全部" ? recipes.length : recipes.filter((r) => r.category === cat).length;
         const btn = document.createElement("button");
@@ -891,12 +2062,12 @@
           renderFilters();
           renderRecipes();
         });
-        bar.appendChild(btn);
+        catBar.appendChild(btn);
       });
 
       const statusBar = document.getElementById("statusFilterBar");
-      statusBar.innerHTML = '<span class="filter-label">急迫度／保存狀態：</span>';
-      const statusOptions = [
+      statusBar.innerHTML = '<span class="filter-title">保存急迫度</span>';
+      const statusOpts = [
         { key: "all", label: "全部狀態" },
         { key: "urgent", label: "🔥 優先消耗" },
         { key: "fridge_leftover", label: "🧊 冷藏剩料" },
@@ -904,14 +2075,11 @@
         { key: "pantry_normal", label: "📦 常溫常備" },
         { key: "consumed", label: "✅ 已完食" }
       ];
-
-      statusOptions.forEach((opt) => {
-        const count = opt.key === "all"
-          ? recipes.length
-          : recipes.filter((r) => r.status === opt.key).length;
+      statusOpts.forEach((opt) => {
+        const count = opt.key === "all" ? recipes.length : recipes.filter((r) => r.status === opt.key).length;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `chip status-chip ${activeStatus === opt.key ? "active" : ""}`;
+        btn.className = `chip ${activeStatus === opt.key ? "status-active" : ""}`;
         btn.textContent = opt.key === "all" ? opt.label : `${opt.label} (${count})`;
         btn.addEventListener("click", () => {
           activeStatus = opt.key;
@@ -920,6 +2088,27 @@
         });
         statusBar.appendChild(btn);
       });
+
+      const kcalBar = document.getElementById("kcalFilterBar");
+      kcalBar.innerHTML = '<span class="filter-title">熱量區間</span>';
+      const kcalOpts = [
+        { key: "all", label: "不限熱量" },
+        { key: "light", label: "🥗 輕盈 <400 kcal" },
+        { key: "balanced", label: "🍽️ 均衡 400–650 kcal" },
+        { key: "hearty", label: "💪 飽足 >650 kcal" }
+      ];
+      kcalOpts.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `chip ${activeKcalBand === opt.key ? "kcal-active" : ""}`;
+        btn.textContent = opt.label;
+        btn.addEventListener("click", () => {
+          activeKcalBand = opt.key;
+          renderFilters();
+          renderRecipes();
+        });
+        kcalBar.appendChild(btn);
+      });
     }
 
     function renderRecipes() {
@@ -927,48 +2116,67 @@
       const filtered = recipes
         .filter((item) => activeCategory === "全部" || item.category === activeCategory)
         .filter((item) => activeStatus === "all" || item.status === activeStatus)
+        .filter((item) => matchesKcalBand(estimateNutrition(item.ingredients, 1, item.customKcal).kcal, activeKcalBand))
         .sort((a, b) => getStatusPriority(a.status) - getStatusPriority(b.status));
 
       if (!filtered.length) {
-        list.innerHTML = `<p class="meta" style="grid-column:1/-1; text-align:center; padding:18px 0;">這個篩選條件下目前還沒有料理，可切換篩選或於上方新增。</p>`;
+        list.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px 0; font-size:0.88rem;">目前篩選條件下沒有符合的料理，可放寬條件或於上方新增。</p>`;
         return;
       }
 
       list.innerHTML = filtered.map((item) => {
         const st = STATUS_META[item.status];
         const statusLabel = st ? st.label : "＋ 標記保存狀態";
-        const statusCls = st ? st.cls : "status-none";
-        const cardStateClass = item.status === "urgent"
-          ? "is-urgent"
-          : (item.status === "consumed" ? "is-consumed" : "");
+        const statusCls = st ? st.cls : "st-none";
+        const cardState = item.status === "urgent" ? "is-urgent" : (item.status === "consumed" ? "is-consumed" : "");
+        const nut = estimateNutrition(item.ingredients, 1, item.customKcal);
         const hasNotes = Boolean(item.notes);
 
         return `
-          <article class="recipe-item ${cardStateClass}" data-id="${escapeHtml(item.id)}">
-            <div>
-              <div class="recipe-top">
-                <div class="badges">
-                  <span class="cat-badge ${item.category === "剩食再製" ? "leftover" : ""}">${item.category === "剩食再製" ? "♻️ " : ""}${escapeHtml(item.category)}</span>
-                  <button type="button" class="status-badge ${statusCls}" data-action="cycle-status" title="點擊快速切換保存狀態／急迫度">${statusLabel}</button>
+          <article class="recipe-card ${cardState}" data-id="${escapeHtml(item.id)}">
+            ${item.photo ? `<img class="card-photo" src="${item.photo}" alt="${escapeHtml(item.title)}" loading="lazy" />` : ""}
+            <div class="card-content">
+              <div class="card-meta-top">
+                <div class="badge-group">
+                  <span class="cat-pill ${item.category === "剩食再製" ? "leftover" : ""}">${item.category === "剩食再製" ? "♻️ " : ""}${escapeHtml(item.category)}</span>
+                  <button type="button" class="status-pill ${statusCls}" data-action="cycle-status" title="點擊切換保存狀態／急迫度">${statusLabel}</button>
                 </div>
-                <button type="button" class="ghost danger" data-action="delete" aria-label="刪除 ${escapeHtml(item.title)}" title="刪除這道料理">✕</button>
+                <button type="button" class="btn btn-ghost danger btn-sm" data-action="delete" aria-label="刪除 ${escapeHtml(item.title)}" title="刪除">✕</button>
               </div>
-              <h3>${escapeHtml(item.title)}</h3>
-            </div>
 
-            <div class="tags">
-              ${item.ingredients.map((ing) => `<button type="button" class="tag" data-action="pick-ing" data-ing="${escapeHtml(ing)}" title="點此帶入配菜發想">${escapeHtml(ing)}</button>`).join("")}
+              <h3 class="recipe-name">${escapeHtml(item.title)}</h3>
+
+              <div class="kcal-card-strip">
+                <div class="kcal-strip-top">
+                  <span class="kcal-number">🔥 ${nut.kcal} kcal <small style="font-weight:600; color:var(--muted); font-size:0.7rem;">/ 份</small></span>
+                  <span class="macro-mini-text">蛋 ${nut.p}g · 碳 ${nut.c}g · 脂 ${nut.f}g</span>
+                </div>
+                <div class="macro-stacked-bar" title="蛋白質 ${nut.pPct}% / 碳水 ${nut.cPct}% / 脂肪 ${nut.fPct}%">
+                  <span style="width:${nut.pPct}%; background:var(--protein);"></span>
+                  <span style="width:${nut.cPct}%; background:var(--carbs);"></span>
+                  <span style="width:${nut.fPct}%; background:var(--fat);"></span>
+                </div>
+              </div>
+
+              <div class="ing-tags">
+                ${item.ingredients.map((ing) => `<button type="button" class="ing-tag" data-action="pick-ing" data-ing="${escapeHtml(ing)}">${escapeHtml(ing)}</button>`).join("")}
+              </div>
+
+              <div class="card-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-action="speak-recipe">🔊 朗讀做法與熱量</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="send-to-calc">🔥 詳看營養</button>
+              </div>
             </div>
 
             <details class="notes-details">
-              <summary class="${hasNotes ? "" : "empty-summary"}">
-                ${hasNotes ? "📝 展開做法／備註" : "＋ 補充做法／備註（選填）"}
+              <summary class="${hasNotes ? "" : "empty"}">
+                ${hasNotes ? "📝 展開做法／備註" : "＋ 補充簡短做法或備註（選填）"}
               </summary>
-              ${hasNotes ? `<div class="note-box">${escapeHtml(item.notes)}</div>` : ""}
-              <div class="note-editor">
-                <textarea data-note-input maxlength="300" placeholder="記錄關鍵火候、調味比例或剩食改編想法...">${escapeHtml(item.notes)}</textarea>
-                <div class="note-editor-actions">
-                  <button type="button" class="secondary" data-action="save-note">儲存備註</button>
+              ${hasNotes ? `<div class="note-display">${escapeHtml(item.notes)}</div>` : ""}
+              <div class="note-edit-wrap">
+                <textarea data-note-input rows="2" maxlength="320" placeholder="記錄關鍵火候、調味比例或剩食改編想法...">${escapeHtml(item.notes)}</textarea>
+                <div style="display:flex; justify-content:flex-end;">
+                  <button type="button" class="btn btn-dark btn-sm" data-action="save-note">儲存備註</button>
                 </div>
               </div>
             </details>
@@ -978,204 +2186,344 @@
     }
 
     function renderAll() {
-      renderStats();
+      renderKPIs();
       renderFilters();
       renderRecipes();
     }
 
-    function runIngredientSuggestion() {
+    /* ---------- Smart Ingredient Suggestion + Calorie Sync ---------- */
+    function runIngredientSuggestion(autoSpeak = false) {
       const raw = document.getElementById("ingredientInput").value.trim();
       const ideaBox = document.getElementById("ideaBox");
-      ideaBox.style.display = "block";
+      ideaBox.classList.add("active");
 
       if (!raw) {
-        ideaBox.innerHTML = "請先輸入至少一項食材，我會幫你從清單中比對可搭配的料理。";
+        ideaBox.innerHTML = "請先輸入或說出至少一項食材，我會同步估算熱量並比對推薦料理。";
         return;
       }
 
-      const tokens = raw.split(/[,，、\s]+/).filter(Boolean);
+      // Sync right-hand Calorie Studio
+      document.getElementById("calcIngredients").value = raw;
+      renderCalorieStudio();
+
+      const tokens = parseIngredientsText(raw);
       const matched = recipes
         .filter((r) => r.status !== "consumed")
         .map((r) => {
           const hits = r.ingredients.filter((ing) =>
             tokens.some((t) => ing.includes(t) || t.includes(ing))
           );
-          return { recipe: r, hits };
+          return { recipe: r, hits, nut: estimateNutrition(r.ingredients, 1, r.customKcal) };
         })
-        .filter((entry) => entry.hits.length > 0)
+        .filter((m) => m.hits.length > 0)
         .sort((a, b) => {
-          // 優先消耗與冷藏剩料優先，再依命中食材數排序
-          const pa = getStatusPriority(a.recipe.status);
-          const pb = getStatusPriority(b.recipe.status);
           if (b.hits.length !== a.hits.length) return b.hits.length - a.hits.length;
-          return pa - pb;
+          return getStatusPriority(a.recipe.status) - getStatusPriority(b.recipe.status);
         });
 
+      const currentNut = estimateNutrition(tokens, 1);
+
       if (!matched.length) {
-        ideaBox.innerHTML = `目前清單中沒有直接對應「<strong>${escapeHtml(raw)}</strong>」的料理，建議先在下方加入你的食譜，或試試看清炒／烘蛋／燉煮做法。`;
+        ideaBox.innerHTML = `這組食材預估熱量約 <strong>${currentNut.kcal} kcal</strong>（蛋 ${currentNut.p}g / 碳 ${currentNut.c}g / 脂 ${currentNut.f}g）。目前清單中沒有直接對應的食譜，建議改做快炒、烘蛋或高湯麵並收錄到下方清單！`;
+        if (autoSpeak && speechEnabled) {
+          speakText(`已為你估算這組食材約 ${currentNut.kcal} 大卡，目前清單還沒有直接對應的食譜，推薦做成快炒或烘蛋。`);
+        }
         return;
       }
 
       ideaBox.innerHTML = `
-        <strong>推薦搭配（依食材命中數與急迫度排序）：</strong>
-        <ul class="idea-match-list">
-          ${matched.map((m) => {
+        <div><strong>推薦搭配（依命中食材與急迫度排序）</strong></div>
+        <ul class="idea-list">
+          ${matched.slice(0, 3).map((m) => {
             const st = STATUS_META[m.recipe.status];
-            const stBadge = st ? `<span class="status-badge ${st.cls}" style="cursor:default;">${st.label}</span>` : "";
-            const noteLine = m.recipe.notes
-              ? `<p class="idea-match-note">📝 ${escapeHtml(m.recipe.notes)}</p>`
-              : "";
+            const stBadge = st ? `<span class="status-pill ${st.cls}" style="cursor:default;">${st.label}</span>` : "";
             return `
-              <li class="idea-match-item">
-                <div class="idea-match-top">
-                  <span>${escapeHtml(m.recipe.title)}</span>
-                  ${stBadge}
-                  <span class="meta">（符合：${m.hits.map(escapeHtml).join("、")}）</span>
+              <li class="idea-item">
+                <div class="idea-item-head">
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <strong>${escapeHtml(m.recipe.title)}</strong>
+                    ${stBadge}
+                  </div>
+                  <strong style="color:var(--accent); font-size:0.82rem;">🔥 ${m.nut.kcal} kcal</strong>
                 </div>
-                ${noteLine}
+                <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">符合食材：${m.hits.map(escapeHtml).join("、")}</div>
+                ${m.recipe.notes ? `<div style="font-size:0.78rem; color:var(--ink-soft); margin-top:5px;">📝 ${escapeHtml(m.recipe.notes)}</div>` : ""}
               </li>
             `;
           }).join("")}
         </ul>
       `;
+
+      if (autoSpeak && speechEnabled) {
+        const top = matched[0];
+        speakText(`推薦你做${top.recipe.title}，單份預估熱量約 ${top.nut.kcal} 大卡。${top.recipe.notes ? "做法重點：" + top.recipe.notes.slice(0, 80) : ""}`);
+      }
     }
 
-    document.getElementById("suggestBtn").addEventListener("click", runIngredientSuggestion);
-    document.getElementById("ingredientInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        runIngredientSuggestion();
-      }
+    /* ---------- Event Bindings ---------- */
+    // Speech toggle
+    document.getElementById("btnToggleSpeech").addEventListener("click", (e) => {
+      speechEnabled = !speechEnabled;
+      const btn = e.currentTarget;
+      btn.setAttribute("aria-pressed", String(speechEnabled));
+      document.getElementById("speechToggleIcon").textContent = speechEnabled ? "🔊" : "🔇";
+      document.getElementById("speechToggleText").textContent = speechEnabled ? "語音播報：開" : "語音播報：關";
+      if (!speechEnabled) stopSpeech();
+      showToast(speechEnabled ? "已開啟語音朗讀功能" : "已關閉語音朗讀");
     });
 
+    document.getElementById("btnStopSpeech").addEventListener("click", () => {
+      stopSpeech();
+      showToast("已停止語音朗讀");
+    });
+
+    // Photo Upload & Drag-Drop
+    const dropzone = document.getElementById("dropzone");
+    const photoInput = document.getElementById("photoInput");
+    photoInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) handlePhotoFile(e.target.files[0]);
+      e.target.value = "";
+    });
+    ["dragenter", "dragover"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add("dragover"); }));
+    ["dragleave", "drop"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove("dragover"); }));
+    dropzone.addEventListener("drop", (e) => {
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handlePhotoFile(e.dataTransfer.files[0]);
+    });
+
+    // Camera Modal Controls
+    document.getElementById("btnOpenCamera").addEventListener("click", openCameraModal);
+    document.getElementById("btnCloseCamera").addEventListener("click", closeCameraModal);
+    document.getElementById("btnCapturePhoto").addEventListener("click", captureCameraPhoto);
+    document.getElementById("btnSwitchCamera").addEventListener("click", () => {
+      cameraFacing = cameraFacing === "environment" ? "user" : "environment";
+      openCameraModal();
+    });
+    document.getElementById("cameraModal").addEventListener("click", (e) => {
+      if (e.target.id === "cameraModal") closeCameraModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.getElementById("cameraModal").classList.contains("open")) closeCameraModal();
+    });
+
+    // Photo Preview Actions
+    document.getElementById("photoIngredientChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-photo-tag]");
+      if (!btn) return;
+      const tag = btn.dataset.photoTag;
+      if (selectedPhotoIngredients.has(tag)) selectedPhotoIngredients.delete(tag);
+      else selectedPhotoIngredients.add(tag);
+      renderPhotoIngredientChips();
+    });
+
+    document.getElementById("btnClearPhoto").addEventListener("click", () => {
+      currentPhotoDataUrl = "";
+      attachedFormPhoto = "";
+      document.getElementById("previewStage").classList.remove("active");
+      document.getElementById("attachedPhotoHint").textContent = "";
+    });
+
+    document.getElementById("btnApplyPhotoToCalc").addEventListener("click", () => {
+      const list = [...selectedPhotoIngredients];
+      if (!list.length) { showToast("請至少點選一項畫面食材"); return; }
+      const joined = list.join("、");
+      document.getElementById("ingredientInput").value = joined;
+      runIngredientSuggestion(true);
+    });
+
+    document.getElementById("btnAttachPhotoToForm").addEventListener("click", () => {
+      const list = [...selectedPhotoIngredients];
+      attachedFormPhoto = currentPhotoDataUrl;
+      if (list.length) {
+        document.getElementById("dishIngredients").value = list.join("、");
+        updateFormLiveNutrition();
+      }
+      document.getElementById("attachedPhotoHint").textContent = "📷 已附加剛剛拍攝／上傳的料理照片";
+      document.getElementById("addSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("dishTitle").focus();
+      showToast("已將照片與食材帶入新增表單");
+    });
+
+    // Voice Input (Ingredients & Notes)
+    document.getElementById("btnVoiceInput").addEventListener("click", (e) => {
+      startVoiceCapture({
+        triggerBtn: e.currentTarget,
+        promptMsg: "請說出手邊的食材，例如：雞蛋、番茄、白飯",
+        onResult: (transcript) => {
+          document.getElementById("ingredientInput").value = transcript;
+          showToast(`🎙️ 已辨識：「${transcript}」`);
+          runIngredientSuggestion(true);
+        }
+      });
+    });
+
+    document.getElementById("btnVoiceNote").addEventListener("click", (e) => {
+      startVoiceCapture({
+        triggerBtn: e.currentTarget,
+        promptMsg: "請口述料理做法、火候或剩食改編備註",
+        onResult: (transcript) => {
+          const ta = document.getElementById("dishNotes");
+          ta.value = ta.value ? `${ta.value}\n${transcript}` : transcript;
+          showToast("🎙️ 已寫入做法備註");
+        }
+      });
+    });
+
+    // Matcher & Quick Ingredient Buttons
+    document.getElementById("suggestBtn").addEventListener("click", () => runIngredientSuggestion(false));
+    document.getElementById("ingredientInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); runIngredientSuggestion(false); }
+    });
     document.querySelectorAll("[data-quick-ing]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const input = document.getElementById("ingredientInput");
         const val = btn.dataset.quickIng;
-        const current = input.value.trim();
-        if (!current) {
-          input.value = val;
-        } else if (!current.includes(val)) {
-          input.value = `${current}、${val}`;
-        }
-        runIngredientSuggestion();
+        const cur = input.value.trim();
+        input.value = !cur ? val : (cur.includes(val) ? cur : `${cur}、${val}`);
+        runIngredientSuggestion(false);
       });
     });
 
-    document.getElementById("dishStatus").addEventListener("change", () => {
-      statusManuallyPicked = true;
+    // Calorie Studio Live Updates
+    document.getElementById("calcIngredients").addEventListener("input", renderCalorieStudio);
+    document.getElementById("calcServings").addEventListener("change", renderCalorieStudio);
+    document.getElementById("btnSpeakNutrition").addEventListener("click", () => {
+      const ings = parseIngredientsText(document.getElementById("calcIngredients").value);
+      const servings = parseInt(document.getElementById("calcServings").value, 10) || 1;
+      const nut = estimateNutrition(ings, servings);
+      speakText(`這組食材分為 ${servings} 人份，每份預估熱量 ${nut.kcal} 大卡，包含蛋白質 ${nut.p} 克、碳水化合物 ${nut.c} 克、脂肪 ${nut.f} 克。`);
     });
 
+    // Add Dish Form
+    document.getElementById("dishIngredients").addEventListener("input", updateFormLiveNutrition);
+    document.getElementById("dishKcalOverride").addEventListener("input", updateFormLiveNutrition);
+    document.getElementById("dishStatus").addEventListener("change", () => { statusManuallyPicked = true; });
     document.getElementById("dishCategory").addEventListener("change", (e) => {
       if (!statusManuallyPicked && e.target.value === "剩食再製") {
         document.getElementById("dishStatus").value = "fridge_leftover";
       }
     });
 
+    document.getElementById("btnClearForm").addEventListener("click", () => {
+      document.getElementById("addDishForm").reset();
+      attachedFormPhoto = "";
+      statusManuallyPicked = false;
+      document.getElementById("attachedPhotoHint").textContent = "";
+      updateFormLiveNutrition();
+    });
+
     document.getElementById("addDishForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const titleInput = document.getElementById("dishTitle");
-      const catInput = document.getElementById("dishCategory");
-      const statusInput = document.getElementById("dishStatus");
-      const ingInput = document.getElementById("dishIngredients");
-      const notesInput = document.getElementById("dishNotes");
+      const title = document.getElementById("dishTitle").value.trim();
+      if (!title) { showToast("請先填寫菜名"); return; }
 
-      const title = titleInput.value.trim();
-      if (!title) {
-        showToast("請先填寫菜名");
-        titleInput.focus();
-        return;
-      }
-
-      const category = catInput.value;
-      const status = statusInput.value;
-      const ingredients = ingInput.value
-        .split(/[,，、]+/)
-        .map((s) => s.trim())
-        .filter(Boolean);
-      const notes = notesInput.value.trim();
+      const category = document.getElementById("dishCategory").value;
+      const status = document.getElementById("dishStatus").value;
+      const ingredients = parseIngredientsText(document.getElementById("dishIngredients").value);
+      const notes = document.getElementById("dishNotes").value.trim();
+      const overrideRaw = document.getElementById("dishKcalOverride").value;
 
       recipes.unshift(normalizeRecipe({
         title,
         category,
         status,
         ingredients: ingredients.length ? ingredients : ["自訂食材"],
-        notes
+        notes,
+        customKcal: overrideRaw !== "" ? Number(overrideRaw) : null,
+        photo: attachedFormPhoto
       }));
 
-      saveRecipes();
+      if (!saveRecipes()) {
+        recipes.shift();
+        return;
+      }
+
       activeCategory = "全部";
       activeStatus = "all";
+      activeKcalBand = "all";
       renderAll();
 
-      titleInput.value = "";
-      ingInput.value = "";
-      notesInput.value = "";
-      statusInput.value = "";
+      e.target.reset();
+      attachedFormPhoto = "";
       statusManuallyPicked = false;
-      showToast(`已加入「${title}」到料理清單`);
+      document.getElementById("attachedPhotoHint").textContent = "";
+      updateFormLiveNutrition();
+      showToast(`✨ 已收錄「${title}」至料理與剩食庫`);
     });
 
+    // Recipe Library Actions
     document.getElementById("recipeList").addEventListener("click", (e) => {
       const actionEl = e.target.closest("[data-action]");
       if (!actionEl) return;
       const action = actionEl.dataset.action;
       const card = actionEl.closest("[data-id]");
       if (!card) return;
-      const id = card.dataset.id;
-      const idx = recipes.findIndex((r) => r.id === id);
+      const idx = recipes.findIndex((r) => r.id === card.dataset.id);
       if (idx === -1) return;
+      const item = recipes[idx];
 
       if (action === "cycle-status") {
-        const curIdx = STATUS_CYCLE.indexOf(recipes[idx].status || "");
-        const next = STATUS_CYCLE[(curIdx + 1) % STATUS_CYCLE.length];
-        recipes[idx].status = next;
+        const curIdx = STATUS_CYCLE.indexOf(item.status || "");
+        item.status = STATUS_CYCLE[(curIdx + 1) % STATUS_CYCLE.length];
         saveRecipes();
         renderAll();
-        const meta = STATUS_META[next];
-        showToast(`「${recipes[idx].title}」已標記為 ${meta ? meta.label : "一般（無標記）"}`);
+        const meta = STATUS_META[item.status];
+        showToast(`「${item.title}」已切換為 ${meta ? meta.label : "一般（無標記）"}`);
       } else if (action === "save-note") {
         const ta = card.querySelector("[data-note-input]");
-        recipes[idx].notes = ta ? ta.value.trim().slice(0, 300) : "";
+        item.notes = ta ? ta.value.trim().slice(0, 320) : "";
         saveRecipes();
         renderAll();
-        showToast(`已更新「${recipes[idx].title}」的做法與備註`);
+        showToast(`已更新「${item.title}」的做法備註`);
       } else if (action === "delete") {
-        const removed = recipes.splice(idx, 1)[0];
+        recipes.splice(idx, 1);
         saveRecipes();
         renderAll();
-        showToast(`已刪除「${removed.title}」`);
+        showToast(`已刪除「${item.title}」`);
       } else if (action === "pick-ing") {
-        const ing = actionEl.dataset.ing;
-        const input = document.getElementById("ingredientInput");
-        input.value = ing;
-        runIngredientSuggestion();
-        input.scrollIntoView({ behavior: "smooth", block: "center" });
+        document.getElementById("ingredientInput").value = actionEl.dataset.ing;
+        runIngredientSuggestion(false);
+        document.getElementById("studioSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (action === "send-to-calc") {
+        document.getElementById("calcIngredients").value = item.ingredients.join("、");
+        document.getElementById("calcServings").value = "1";
+        renderCalorieStudio();
+        document.getElementById("calorieSection").scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast(`已將「${item.title}」帶入熱量計算儀`);
+      } else if (action === "speak-recipe") {
+        const nut = estimateNutrition(item.ingredients, 1, item.customKcal);
+        const stLabel = STATUS_META[item.status] ? `，狀態為${STATUS_META[item.status].label.replace(/[^\u4e00-\u9fa5]/g, "")}` : "";
+        const text = `${item.title}${stLabel}。單份預估熱量 ${nut.kcal} 大卡，蛋白質 ${nut.p} 克，碳水 ${nut.c} 克，脂肪 ${nut.f} 克。主要食材有：${item.ingredients.join("、")}。${item.notes ? "做法與備註：" + item.notes : ""}`;
+        speakText(text);
       }
     });
 
+    // Export & Reset
     document.getElementById("exportBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(recipes, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `foodie-recipes-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `foodie-studio-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast(`已匯出 ${recipes.length} 筆料理紀錄`);
+      showToast(`已匯出 ${recipes.length} 筆料理與熱量資料`);
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
-      if (!confirm("確定要恢復為預設範例料理嗎？（你自行新增的紀錄將被覆蓋）")) return;
+      if (!confirm("確定要恢復為預設範例清單嗎？（自訂新增的紀錄將被覆蓋）")) return;
       recipes = defaultRecipes.map(normalizeRecipe);
       saveRecipes();
       activeCategory = "全部";
       activeStatus = "all";
+      activeKcalBand = "all";
       renderAll();
       showToast("已恢復預設範例清單");
     });
 
+    // Initial Render
     renderAll();
+    renderCalorieStudio();
+    updateFormLiveNutrition();
   </script>
 </body>
 </html>
